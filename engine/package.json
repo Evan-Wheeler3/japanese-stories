@@ -1,0 +1,21 @@
+{
+  "name": "japanese-stories-engine",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "typecheck": "tsc --noEmit",
+    "proof": "remotion render src/index.ts PilotProof ../out/pilot-proof.mp4 --scale=0.5",
+    "render": "remotion render src/index.ts PilotProof ../out/pilot.mp4"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.544",
+    "remotion": "4.0.544",
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "18.3.12",
+    "typescript": "5.6.3"
+  }
+}
