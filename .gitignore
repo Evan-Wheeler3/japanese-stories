@@ -1,0 +1,12 @@
+node_modules/
+.venv/
+__pycache__/
+.env
+.env.*
+!.env.example
+out/
+renders/
+voices/private/
+*.wav
+*.mp4
+.DS_Store
