@@ -1,0 +1,3 @@
+# Landscape engine
+
+Node 20+; install with npm install in engine, then npm run typecheck, npm run studio, npm run proof. The first install requires internet. 15-second silent draft composition, 1920x1080 at 30 fps. Original SVG rig with hierarchical shoulders/elbows, head tilt, blink, breath and eased expression changes. Mouth is intentionally closed until audio timing is available. No actual lip sync, full pilot, or native approval yet. Dependency installation and render have not been tested in the GitHub connector environment. Generate and commit package-lock.json after first successful install. Proof is not a final production look.
