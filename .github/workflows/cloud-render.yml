@@ -1,0 +1,98 @@
+name: Cloud render
+on:
+  push:
+    paths:
+      - 'engine/**'
+      - 'episodes/**'
+      - '.github/workflows/cloud-render.yml'
+  workflow_dispatch:
+    inputs:
+      mode:
+        type: choice
+        options: [preview, full]
+        default: preview
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: engine
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: sudo apt-get update && sudo apt-get install -y fonts-noto-cjk ffmpeg
+      - run: npm install --no-audit --no-fund
+      - run: npm run typecheck
+      - run: mkdir -p ../out && npx remotion render src/index.ts FullPilot ../out/preview.mp4 --frames=0-449 --scale=0.5 --codec=h264 --muted --concurrency=2
+      - run: ffprobe -v error -show_streams ../out/preview.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pilot-preview
+          path: out/preview.mp4
+          if-no-files-found: error
+          retention-days: 7
+  chunks:
+    if: github.event_name == 'workflow_dispatch' && inputs.mode == 'full'
+    needs: preview
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        part: [0, 1, 2, 3, 4]
+    defaults:
+      run:
+        working-directory: engine
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: sudo apt-get update && sudo apt-get install -y fonts-noto-cjk
+      - run: npm install --no-audit --no-fund
+      - name: Render one minute
+        env:
+          PART: ${{ matrix.part }}
+        run: |
+          mkdir -p ../out
+          start=$((PART*1800))
+          end=$((start+1799))
+          npx remotion render src/index.ts FullPilot "../out/part-$PART.mp4" --frames="$start-$end" --codec=h264 --muted --concurrency=2
+      - uses: actions/upload-artifact@v4
+        with:
+          name: part-${{ matrix.part }}
+          path: out/part-*.mp4
+          if-no-files-found: error
+          retention-days: 7
+  stitch:
+    needs: chunks
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: part-*
+          path: parts
+          merge-multiple: true
+      - run: |
+          sudo apt-get update && sudo apt-get install -y ffmpeg
+          cd parts
+          for i in 0 1 2 3 4; do
+            test -s "part-$i.mp4"
+            printf "file 'part-%s.mp4'\n" "$i" >> concat.txt
+          done
+          ffmpeg -v error -f concat -safe 0 -i concat.txt -c copy -movflags +faststart pilot.mp4
+          frames=$(ffprobe -v error -select_streams v:0 -show_entries stream=nb_frames -of csv=p=0 pilot.mp4)
+          test "$frames" = 9000
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pilot-full-silent
+          path: parts/pilot.mp4
+          if-no-files-found: error
+          retention-days: 7
