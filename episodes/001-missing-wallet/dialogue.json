@@ -1,0 +1,303 @@
+{
+  "status": "draft-needs-fluent-review",
+  "timing": "provisional scene windows, not audio timings",
+  "lines": [
+    {
+      "id": 1,
+      "start": 0,
+      "end": 7,
+      "speaker": "Haru",
+      "ja": "お腹がすいたなあ。",
+      "en": "I'm hungry.",
+      "action": "Rub belly"
+    },
+    {
+      "id": 2,
+      "start": 7,
+      "end": 14,
+      "speaker": "Haru",
+      "ja": "コンビニに行こう。",
+      "en": "I'll go to the convenience store.",
+      "action": "Stand and reach for bag"
+    },
+    {
+      "id": 3,
+      "start": 14,
+      "end": 21,
+      "speaker": "Haru",
+      "ja": "携帯、鍵、財布……。",
+      "en": "Phone, keys, wallet…",
+      "action": "Check pockets; place phone and keys on desk"
+    },
+    {
+      "id": 4,
+      "start": 21,
+      "end": 28,
+      "speaker": "Haru",
+      "ja": "あれ？ 財布がない！",
+      "en": "Huh? My wallet is missing!",
+      "action": "Show empty pocket"
+    },
+    {
+      "id": 5,
+      "start": 28,
+      "end": 35,
+      "speaker": "Haru",
+      "ja": "どこだろう？",
+      "en": "Where could it be?",
+      "action": "Scan room"
+    },
+    {
+      "id": 6,
+      "start": 35,
+      "end": 45,
+      "speaker": "Haru",
+      "ja": "机の上かな？",
+      "en": "Maybe it's on the desk?",
+      "action": "Move notebook"
+    },
+    {
+      "id": 7,
+      "start": 45,
+      "end": 55,
+      "speaker": "Haru",
+      "ja": "ないなあ。鍵はあるけど……。",
+      "en": "It's not here. My keys are here, though…",
+      "action": "Pick up keys"
+    },
+    {
+      "id": 8,
+      "start": 55,
+      "end": 65,
+      "speaker": "Haru",
+      "ja": "かばんの中は？",
+      "en": "What about inside my bag?",
+      "action": "Open bag"
+    },
+    {
+      "id": 9,
+      "start": 65,
+      "end": 75,
+      "speaker": "Haru",
+      "ja": "ここにもない。",
+      "en": "It's not here either.",
+      "action": "Empty bag; doorbell"
+    },
+    {
+      "id": 10,
+      "start": 75,
+      "end": 85,
+      "speaker": "Yui",
+      "ja": "おはようございます、ハルさん。",
+      "en": "Good morning, Haru.",
+      "action": "Open door; wave"
+    },
+    {
+      "id": 11,
+      "start": 85,
+      "end": 95,
+      "speaker": "Haru",
+      "ja": "あ、ユイさん。おはようございます。",
+      "en": "Oh, Yui. Good morning.",
+      "action": "Return greeting"
+    },
+    {
+      "id": 12,
+      "start": 95,
+      "end": 105,
+      "speaker": "Yui",
+      "ja": "どうしましたか？",
+      "en": "What's wrong?",
+      "action": "Notice mess"
+    },
+    {
+      "id": 13,
+      "start": 105,
+      "end": 113,
+      "speaker": "Haru",
+      "ja": "財布がないんです。",
+      "en": "I can't find my wallet.",
+      "action": "Show pockets"
+    },
+    {
+      "id": 14,
+      "start": 113,
+      "end": 120,
+      "speaker": "Yui",
+      "ja": "一緒に探しましょうか？",
+      "en": "Shall we look for it together?",
+      "action": "Invite neighbor inside"
+    },
+    {
+      "id": 15,
+      "start": 120,
+      "end": 130,
+      "speaker": "Yui",
+      "ja": "机の上にありますか？",
+      "en": "Is it on the desk?",
+      "action": "Point at desk"
+    },
+    {
+      "id": 16,
+      "start": 130,
+      "end": 140,
+      "speaker": "Haru",
+      "ja": "いいえ、机の上にはありません。",
+      "en": "No, it's not on the desk.",
+      "action": "Look at desk"
+    },
+    {
+      "id": 17,
+      "start": 140,
+      "end": 150,
+      "speaker": "Yui",
+      "ja": "じゃあ、椅子の下は？",
+      "en": "Then what about under the chair?",
+      "action": "Crouch by chair"
+    },
+    {
+      "id": 18,
+      "start": 150,
+      "end": 160,
+      "speaker": "Haru",
+      "ja": "あ、ペンがありました。",
+      "en": "Oh, I found a pen.",
+      "action": "Retrieve pen"
+    },
+    {
+      "id": 19,
+      "start": 160,
+      "end": 170,
+      "speaker": "Yui",
+      "ja": "財布は？",
+      "en": "What about the wallet?",
+      "action": "Raise eyebrows"
+    },
+    {
+      "id": 20,
+      "start": 170,
+      "end": 180,
+      "speaker": "Haru",
+      "ja": "ありませんね。",
+      "en": "It's not there.",
+      "action": "Shake head"
+    },
+    {
+      "id": 21,
+      "start": 180,
+      "end": 190,
+      "speaker": "Yui",
+      "ja": "あれ？ モモちゃんだ。",
+      "en": "Oh, it's Momo.",
+      "action": "Cat enters with sock"
+    },
+    {
+      "id": 22,
+      "start": 190,
+      "end": 200,
+      "speaker": "Haru",
+      "ja": "モモ！ 何を持ってるの？",
+      "en": "Momo! What have you got?",
+      "action": "Cat drops sock"
+    },
+    {
+      "id": 23,
+      "start": 200,
+      "end": 210,
+      "speaker": "Yui",
+      "ja": "靴下ですね。",
+      "en": "It's a sock.",
+      "action": "Pick up sock"
+    },
+    {
+      "id": 24,
+      "start": 210,
+      "end": 220,
+      "speaker": "Haru",
+      "ja": "モモ、財布はどこ？",
+      "en": "Momo, where's my wallet?",
+      "action": "Crouch by cat"
+    },
+    {
+      "id": 25,
+      "start": 220,
+      "end": 230,
+      "speaker": "Yui",
+      "ja": "モモちゃん、どこに行くの？",
+      "en": "Momo, where are you going?",
+      "action": "Follow cat"
+    },
+    {
+      "id": 26,
+      "start": 230,
+      "end": 240,
+      "speaker": "Haru",
+      "ja": "あ、毛布の上にいる。",
+      "en": "Oh, she's on the blanket.",
+      "action": "Cat settles on blanket"
+    },
+    {
+      "id": 27,
+      "start": 240,
+      "end": 250,
+      "speaker": "Yui",
+      "ja": "ハルさん、毛布の下を見てください。",
+      "en": "Haru, look under the blanket.",
+      "action": "Point at wallet corner"
+    },
+    {
+      "id": 28,
+      "start": 250,
+      "end": 260,
+      "speaker": "Haru",
+      "ja": "あっ、財布だ！",
+      "en": "Oh, my wallet!",
+      "action": "Lift blanket"
+    },
+    {
+      "id": 29,
+      "start": 260,
+      "end": 270,
+      "speaker": "Haru",
+      "ja": "毛布の下にありました！",
+      "en": "It was under the blanket!",
+      "action": "Hold wallet up"
+    },
+    {
+      "id": 30,
+      "start": 270,
+      "end": 280,
+      "speaker": "Yui",
+      "ja": "よかったですね。",
+      "en": "That's a relief!",
+      "action": "Smile"
+    },
+    {
+      "id": 31,
+      "start": 280,
+      "end": 287,
+      "speaker": "Haru",
+      "ja": "ありがとうございます！ 行ってきます！",
+      "en": "Thank you! I'm off!",
+      "action": "Bow and leave"
+    },
+    {
+      "id": 32,
+      "start": 287,
+      "end": 294,
+      "speaker": "Yui",
+      "ja": "あれ？ 鍵が机の上にありますよ。",
+      "en": "Wait, your keys are on the desk.",
+      "action": "Show keys on desk"
+    },
+    {
+      "id": 33,
+      "start": 294,
+      "end": 300,
+      "speaker": "Haru",
+      "ja": "あっ、鍵！",
+      "en": "Oh, my keys!",
+      "action": "Rush back"
+    }
+  ]
+}
