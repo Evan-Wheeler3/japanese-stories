@@ -70,6 +70,7 @@ jobs:
           if-no-files-found: error
           retention-days: 7
       - name: Publish standalone preview MP4
+        continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -143,6 +144,7 @@ jobs:
           if-no-files-found: error
           retention-days: 7
       - name: Publish standalone full MP4
+        continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
