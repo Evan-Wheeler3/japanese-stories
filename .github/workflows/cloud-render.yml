@@ -12,7 +12,7 @@ on:
         options: [preview, full]
         default: preview
 permissions:
-  contents: read
+  contents: write
 jobs:
   preview:
     runs-on: ubuntu-latest
@@ -36,6 +36,12 @@ jobs:
           path: out/preview.mp4
           if-no-files-found: error
           retention-days: 7
+      - name: Publish standalone preview MP4
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="render-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          gh release create "$tag" ../out/preview.mp4 --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Render $GITHUB_RUN_ID" --notes "Silent draft preview; not an approved episode." --prerelease
   chunks:
     if: github.event_name == 'workflow_dispatch' && inputs.mode == 'full'
     needs: preview
@@ -96,3 +102,9 @@ jobs:
           path: parts/pilot.mp4
           if-no-files-found: error
           retention-days: 7
+      - name: Publish standalone full MP4
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="render-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          gh release upload "$tag" parts/pilot.mp4 --repo "$GITHUB_REPOSITORY" --clobber
