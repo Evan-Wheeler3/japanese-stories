@@ -15,3 +15,5 @@ export function musicGain(t: number, speech: [number, number][]): number {
   return g * Math.max(0, Math.min(1, t / MUSIC.fadeIn, (TOTAL - t) / MUSIC.fadeOut));
 }
 
+/** 0..1 fade at the edges of a clip window (0.6 s in, 0.8 s out), used by Shorts; 1 when there is no window. */
+export const edgeFade = (t: number, w?: [number, number]) => w ? Math.max(0, Math.min(1, (t - w[0]) / 0.6, (w[1] - t) / 0.8)) : 1;

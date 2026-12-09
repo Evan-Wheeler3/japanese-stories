@@ -2,7 +2,7 @@ import React, {useMemo} from 'react';
 import {AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {CUES, DURATION as STORY_END, FPS, SFX, frameSvg, speechEnd} from './ep1.ts';
 import {recapSpeech} from './recap.ts';
-import {MUSIC, TOTAL, musicGain} from './mix.ts';
+import {MUSIC, TOTAL, musicGain, edgeFade} from './mix.ts';
 export {TOTAL};
 import {RecapAudio, RecapLayer} from './Recap.tsx';
 import {voiceFromTiming, type VoiceLine} from '../sequence/catClue.ts';
@@ -50,6 +50,4 @@ export const Episode1: React.FC<Episode1Props> = ({timing, recapTiming = null, a
     </AbsoluteFill>
   );
 };
-/** 0..1 fade at the edges of a clip window (0.6 s in, 0.8 s out); 1 when there is no window. */
-const edgeFade = (t: number, w?: [number, number]) => w ? Math.max(0, Math.min(1, (t - w[0]) / 0.6, (w[1] - t) / 0.8)) : 1;
 export const EPISODE1_FRAMES = Math.round(TOTAL * FPS);

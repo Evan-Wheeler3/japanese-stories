@@ -1,0 +1,47 @@
+# Reusable assets
+
+Owner decision 2026-12-09: assets are shared across videos. Build each new episode from what is here first, and add anything new so the next episode can use it too. Everything is original (drawn in code or synthesised), so it can be reused on the monetised channel without licences, except the VOICEVOX voices, which need the credit block in every description (voices/LICENSING.md).
+
+Binaries (audio, music, renders) are not in Git: each has a script that regenerates it. Paths below are under engine/ unless they start with a top-level folder.
+
+## Characters (src/rig/)
+| Asset | Where | Notes |
+|---|---|---|
+| Haru, Yui | `drawHuman('haru' \| 'yui', HumanOptions)` in body.ts | turn, headTurn, headTilt, lean, crouch, walk, expr (`neutral`, `happy`, `surprised`, `worried`), mouth shapes, blink, bob, `pocketOut`, `apron` (shop uniform colour), `held` items per hand. Arms: `arm(upper, fore, swing, foreSwing, hand)` and `POSES` in src/sequence/catClue.ts; `solveReach` aims a hand at a point; `handPosition` finds it. |
+| Momo the cat | `drawCat(CatOptions)` in cat.ts | sit or stand, walk cycle, turn, headTurn, expr, blink, `carry`. |
+| Look rules | docs/CHARACTER-STYLE.md | Sheets: `node --experimental-strip-types scripts/character-sheets.ts`. |
+
+## Sets
+| Set | Where | Contents |
+|---|---|---|
+| Haru's room (Episode 1) | src/rig/set.ts | room, door (opens), doorbell, `contactShadow`. Props in props.ts: desk, chair (back/front layers), blanket (lift, fold), wallet, keys, phone, notebook, pen, tissues, sock, bag (open, tip). |
+| Konbini, inside and street (Episode 2) | src/rig/store.ts | `drawStoreExterior(doorOpen)` (automatic doors, vending machine, bikes, pole), `drawStore(chime)`, onigiri shelf (`drawShelf(taken, from)`), drinks fridge (`drawFridge(open, teaTaken)`), counter back/front layers, register (`drawRegister(total, beep)`), onigiri, tea, price tag, coin, shop bag. Original branding only: no real chain's name, logo or stripes. Stills: `scripts/store-sheet.ts`. |
+| Haru's cross-body bag | `shoulderBagParts(flapOpen)` / `drawShoulderBag` in props.ts | Back layer, contents (clip them, e.g. Momo), front layer; the flap hinges open. The Episode 2 helper `haruAndBag` in src/episode/ep2.ts shows the layering and strap. |
+
+## Learning layer
+| Asset | Where | Notes |
+|---|---|---|
+| Captions | `Caption` in src/sequence/Captions.tsx | kana-first, furigana, keyword underline in Japanese and English. QA: src/captionQA.ts (`auditCaptions`), docs/CAPTION-QA.md. |
+| Object highlight | `outlined(nodes, strength)` + `highlightFilter()` in props.ts | Light-blue outline timed with `highlight(t, target, voice, cues)` / `wordTime` (catClue.ts) from the voice morae. |
+| Caption hold rule | episode files (`cue(...)` helpers) | 0.6 s lead; hold = max(3 s, speech + 1.8 s, reading time), rounded up to 0.5 s. |
+| Recap (cards, say-it phrases, quiz) | src/episode/Recap.tsx (`RecapKit`), recap.ts / recap2.ts | A new episode adds `recapN.ts` (WORDS, PHRASE_IDS, QUIZ, illustrations) and a `recap.kana-draft.json`. |
+| Manga "Japanese feel" | src/fx/manga.ts | `exclaim`, `questions`, `sweat`, `sparkles`, `hearts` (world space); `soundWord` (katakana onomatopoeia), `focusLines`, `titleBanner`, `wordCard` with `onigiriIcon` (screen space). New sound words or card words are new on-screen Japanese: fluent review. |
+
+## Sound
+| Asset | Script | Notes |
+|---|---|---|
+| Voices | voices/build_episode.py + voices/cast.json | VOICEVOX (Docker, port 50021). Approved settings: Haru speaker 11 at 0.9 speed, intonation 1.6, no gaps; Yui speaker 2 with `--speed 0.85 --phrase-gap 0.25`. A line can carry a `tts` text when the kana reading parses badly. |
+| Effects | `python3 scripts/make-sfx.py` | doorbell, door-open, store-chime, auto-door, register-beep, coins (public/sfx/). |
+| Music | `scripts/make-music.py` (piano, Episode 1), `scripts/make-music-ep2.py` (konbini pluck tune, yo pentatonic) | Both original; ducked under speech by the `MUSIC` rule in src/episode/mix.ts. A new episode can reuse either track or add a new script. |
+| Loudness | `python3 scripts/loudness.py in.mp4 out.mp4` | Every upload file: about −16 LUFS, true peak under −1 dBTP. |
+
+## Packaging
+| Asset | Where |
+|---|---|
+| Shorts | src/shorts/Short.tsx (shared layout) + `epNShorts.ts` (five clips, hooks, crop that follows the characters); register `EpNShort` in Root.tsx; tests in tests/shorts.test.ts. |
+| Thumbnails | scripts/channel-art.ts (Episode 1, channel art), scripts/thumbnail-ep2.ts (Episode 2: an episode frame plus text; copy it for the next episode). |
+| Publish copy | episodes/00N-*/PUBLISH.md (template: Episode 2's), formulas in docs/CHANNEL.md. |
+| CI | .github/workflows/cloud-render.yml: tests, voices, masters and Shorts as artifacts (Episode 1 in `preview`, Episode 2 in `episode2`). |
+
+## When a shared asset changes
+Shared code also draws the published episodes. Keep changes backward compatible (new options with defaults that keep the old look), run `npm test` and tests/shorts.test.ts, and compare a still of Episode 1 and Episode 2 before and after.

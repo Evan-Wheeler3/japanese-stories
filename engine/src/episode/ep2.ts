@@ -10,7 +10,7 @@ import {contactShadow} from '../rig/set.ts';
 import type {HumanKey} from '../rig/style.ts';
 import {STORE, TUNA, drawCoin, drawCounterBack, drawCounterFront, drawFridge, drawOnigiri, drawPriceTag, drawRegister, drawShelf, drawShopBag, drawStore, drawStoreExterior, drawTea} from '../rig/store.ts';
 import type {Expression, MouthShape} from '../rig/head.ts';
-import {exclaim, focusLines, hearts, questions, soundWord, sparkles, sweat, titleBanner, wordCard, backOut, type WordCard} from './ep2fx.ts';
+import {exclaim, focusLines, hearts, questions, soundWord, sparkles, sweat, titleBanner, wordCard, backOut, type WordCard} from '../fx/manga.ts';
 import {plainText, readingText} from '../kanjiPolicy.ts';
 import {mouthAtLocal, spokenSeconds} from '../visemes.ts';
 import {k, step, smoother, walking, blinkAt, arm, POSES, mixArm, wordTime, highlight as hlFor, type Keys, type Cue, type Keyword, type Voice} from '../sequence/catClue.ts';
@@ -219,7 +219,7 @@ export function sceneAt(t: number, voice?: Voice): SvgNode {
   return g(world, {transform: `translate(${WIDTH / 2} ${HEIGHT / 2}) scale(${cam.zoom.toFixed(4)}) translate(${(-cam.x).toFixed(1)} ${(-cam.y).toFixed(1)})`});
 }
 
-// ---------- manga marks and the screen overlay (ep2fx.ts) ----------
+// ---------- manga marks and the screen overlay (src/fx/manga.ts) ----------
 const HEAD_TOP = {haru: -690, yui: -640};
 const popIn = (t: number, a: number, b: number) => t < a || t > b ? 0 : backOut((t - a) / 0.3) * Math.min(1, (b - t) / 0.25);
 function marks(t: number, H: Actor, Y: Actor | null): SvgNode[] {

@@ -4,7 +4,7 @@ import {g, h, label, toSvg, type SvgNode} from '../rig/svg.ts';
 import {highlightFilter, outlined} from '../rig/props.ts';
 import {drawHuman, HUMAN_HEIGHT} from '../rig/body.ts';
 import {drawCoin, drawOnigiri, drawPriceTag, drawShelf, drawShopBag, drawTea, TUNA} from '../rig/store.ts';
-import {onigiriIcon} from './ep2fx.ts';
+import {onigiriIcon} from '../fx/manga.ts';
 import {POSES, arm, type Voice} from '../sequence/catClue.ts';
 import {spokenSeconds} from '../visemes.ts';
 import {APRON} from './ep2.ts';

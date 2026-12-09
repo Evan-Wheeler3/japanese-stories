@@ -36,7 +36,7 @@ The Japanese line was flagged for fluent review.
 
 ## Packaging rules
 - **Title formula:** `Japanese Listening Practice for Beginners | <Story hook>`. Search words first, story last; keep it to about 60 characters so it isn't cut on phones. Revisit the order once suggested/home traffic grows (owner discussion 2026-12-09).
-- **Thumbnail formula (owner feedback 2026-12-09):** one character with a big emotion, nobody's head cut off; a big English hook in yellow with a dark outline; at most one small Japanese word; little other text; the story's object visible. Same layout every episode so the series is recognisable.
+- **Thumbnail formula (owner feedback 2026-12-09):** one character with a big emotion, nobody's head cut off; a big English hook in yellow with a dark outline; at most one small Japanese word; little other text; the story's object visible. Same layout every episode so the series is recognisable. Owner feedback 2026-12-09 (Episode 2): the big text says what the whole video is about ("GOING SHOPPING!"), not a phrase from the script; the title carries the phrase.
 - **Description template:** a 2-sentence story hook with the target words in English → how the video teaches (subtitles, pace, recap) → word list (kana, romaji, English) → 3–4 key phrases → chapters (first at 0:00) → audience line + 3 hashtags → the voice credit block (required).
 - **Tags:** start from Episode 1's list and swap in the episode's words and story.
 - **Every new Japanese string** (description, comments, thumbnail) gets fluent review before posting.

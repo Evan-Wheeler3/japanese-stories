@@ -1,6 +1,7 @@
-// Episode 2 "Japanese feel" layer (owner request after the first Gate D preview): manga-style marks on the
-// characters, on-screen sound words, a title banner, focus lines on the double take, and a word card that
-// pops up with a picture when a word we keep in Japanese (おにぎり = onigiri) is first spoken.
+// Shared "Japanese feel" layer for every episode (owner request during Episode 2, 2026-12-09): manga-style marks
+// on the characters (!, ?, sweat, sparkles, hearts), on-screen katakana sound words, an episode title banner,
+// focus lines for big reactions, and a word card that pops up with a picture when a word kept in Japanese
+// (おにぎり = onigiri) is first spoken. New sound words are new on-screen Japanese: they need fluent review.
 import {h, g, label, type SvgNode} from '../rig/svg.ts';
 import {smoother} from '../sequence/catClue.ts';
 

@@ -22,6 +22,9 @@ These rules apply to all future episodes and Claude/Codex handoffs. The existing
 - Use smooth lateral camera movement, pans, push-ins, pullbacks and reframing to direct attention. Camera motion must serve comprehension, not distract or make captions hard to read. No mandatory arbitrary cut interval.
 - Use stable screen-space captions independent of world-camera movement.
 - When a sentence or target vocabulary refers to a visible object, consider a light-blue outline with a soft drop shadow around that specific object. Time the emphasis to the relevant spoken word and reading window. Track the object as it moves; avoid highlighting unrelated objects or obscuring silhouettes. Suggested starting color #8ED8FF; tune contrast to scene.
+- Owner decision 2026-12-09 (Episode 2): give episodes a Japanese feel and some drama: manga-style marks on reactions, katakana sound words near their source, a title banner at the start and focus lines on big moments (src/fx/manga.ts). They must not cover faces, captions or each other. New on-screen Japanese needs fluent review.
+- Owner decision 2026-12-09: when a word kept in Japanese (e.g. onigiri) is first spoken, a picture card pops up in a corner with a large, instantly recognisable drawing and the word, for about 3 seconds.
+- Props must read as the real object and sit where it would in life (e.g. a cross-body bag at the hip; a cat peeks out of the bag opening, never floats over a face).
 - Coordinate text emphasis, object emphasis, gaze, gesture and camera direction so they reinforce the same meaning.
 
 ## Claude handoff and acceptance

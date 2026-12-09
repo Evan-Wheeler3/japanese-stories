@@ -1,0 +1,34 @@
+# Lessons from Episodes 1 and 2
+
+What worked, what the owner corrected, and the technical traps found while making Episodes 1 and 2. Read this with docs/LEARNING-VISUAL-DIRECTION.md before starting an episode. Owner decisions are dated; the rules they set are also recorded in the doc named.
+
+## Episode workflow that worked (Episode 2: script to approved Shorts in one day)
+1. Brief and kana-first script with target words (episodes/00N-*/BRIEF.md, dialogue.kana-draft.json), review sheet. Gate A.
+2. Voices with voices/cast.json; one review MP3 of every line in order. Lines the engine misreads get a `tts` text (Episode 2: 二百円 read ni/hyaku, ふくろは いりますか read fukuro hairimasuka, なにか いますよ read nani kaimasu). Gate B.
+3. Set and props as a stills sheet (scripts/store-sheet.ts) before any animation. Gate C.
+4. SHOT-PLAN.md (per line: learning target, caption hold, action, camera, highlight), then a 30–35 s sequence with audio, loudness-normalised. Gate D. Expect several rounds; send a stills sheet of the changed moments with each round.
+5. Build the rest from the approved sequence, then the recap, then a full-length check sheet of 9 frames before rendering.
+6. Final render with `final: true` (it refuses to render without voices, recap voices, SFX and music), then `scripts/loudness.py`.
+7. Publish copy (PUBLISH.md), thumbnail, Shorts. Each needs the owner's yes before posting.
+
+Habits: commit and push after each approved step; record every render (file, commit, length, LUFS) and every approval in PROJECT-STATUS.md; never record an approval the owner did not give.
+
+## Owner feedback that became rules
+- **Real names for foods** (2026-12-09): おにぎり is "onigiri" in English captions, cards, recap and titles, never "rice ball". (LEARNING-VISUAL-DIRECTION.md)
+- **More Japanese feel, more drama** (2026-12-09, Episode 2 first preview): manga marks (!, ?, sweat, sparkles, hearts), katakana sound words near their source (ウィーン, ピンポーン, ピッ, ゴソゴソ, ニャー, ゴロゴロ), an episode title banner at the start, focus lines on big reactions. Reusable in src/fx/manga.ts.
+- **Picture card for words kept in Japanese** (2026-12-09): when a word with no English translation is first spoken (onigiri), a card with a large, instantly recognisable drawing pops up in the corner. First drawing was too small and vague; the approved one is a big classic onigiri with nori. About 3 s on screen ("doesn't need to stay up so long").
+- **Props must read as real objects** (2026-12-09): Haru's bag was a handbag floating at chest height; it is now a cross-body messenger bag at the hip with a diagonal strap. Momo must peek out of the bag (drawn between the bag's back and front layers, clipped to the opening, flap hinged open), never float over a face.
+- **Staging checks**: a pointing arm must point at the thing (pick the arm on the target's side); a held object must not cover the face; characters must not overlap at a prop; a lean goes toward what the character looks at; marks and sound words must not cover faces or each other or leave the frame.
+- **Thumbnail text is about the whole video** (2026-12-09): "GOING SHOPPING!", not a phrase from the script ("HOW MUCH IS IT?" was rejected). The title carries the phrase, so the two don't repeat. Keep heads uncut and text off faces. (CHANNEL.md)
+- **Shorts** (Episode 1 and 2 approved): five parts covering the whole story in order, English-only hooks, same layout. (CHANNEL.md)
+- **Konbini look**: typical Japanese konbini features and a street outside, but original branding (no real chain's name, logo or stripe pattern).
+
+## Technical traps
+- Caption keywords must match the caption text exactly, spaces included (`'もう 一つ'`, not `'もう一つ'`); caption QA fails otherwise. Run `npm test` before every full render.
+- build_episode.py drops caption word spaces before synthesis, except after sentence punctuation.
+- Camera framing: keep the camera inside the set bounds (tested); pick the outside camera so the set edge never shows.
+- Render with `--browser-executable` pointing at the pre-installed headless shell in cloud sessions; full 1080p Episode 2 (6420 frames) takes several minutes at `--concurrency=4`.
+- Remotion masters come out around −25 to −29 LUFS; always run scripts/loudness.py on upload files.
+- ffmpeg `hstack` needs equal heights: scale the inputs first.
+- Node tests cannot import `.tsx` files with `--experimental-strip-types`; keep test-facing logic in `.ts`.
+- Treat new on-screen Japanese (sound words, banners, card labels, thumbnail words, description romaji) like script text: it needs fluent review.

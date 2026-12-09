@@ -6,7 +6,7 @@ import {createRequire} from 'node:module';
 import {h, toSvg} from '../src/rig/svg.ts';
 import {highlightFilter} from '../src/rig/props.ts';
 import {sceneAt, WIDTH, HEIGHT} from '../src/episode/ep2.ts';
-import {onigiriIcon, FX_FONT} from '../src/episode/ep2fx.ts';
+import {onigiriIcon, FX_FONT} from '../src/fx/manga.ts';
 
 const T = Number(process.argv[2] ?? 110.4);   // Momo has just popped out of Haru's bag at the till
 const OUT = new URL('../../out/ep2-thumb/', import.meta.url).pathname;

@@ -74,4 +74,4 @@ if __name__ == '__main__':
     write('doorbell.wav', doorbell()); write('door-open.wav', door_open())
     write('store-chime.wav', store_chime()); write('auto-door.wav', auto_door())
     write('register-beep.wav', register_beep()); write('coins.wav', coins())
-    print(f'wrote doorbell.wav, door-open.wav, store-chime.wav and auto-door.wav to {OUT}')
+    print(f'wrote doorbell.wav, door-open.wav, store-chime.wav, auto-door.wav, register-beep.wav and coins.wav to {OUT}')
