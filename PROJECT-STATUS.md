@@ -7,6 +7,7 @@
 - Phase 22: GitHub Actions run 48204591778 completed successfully: preview/typecheck/caption regression, all five one-minute render workers, stitch and standalone full MP4 publication. https://github.com/Evan-Wheeler3/japanese-stories/actions/runs/48204591778 . Technical workflow success only; independent playback and human approvals remain pending.
 - 2026-12-09: Run 48340079491 (commit 74a65d1) passed: typecheck, caption, kanji and rig tests, voiced 15 s preview and release. Runs 48336987390 and 48339713060 were cancelled after apt hung 14+ minutes; apt installs now retry with timeouts.
 - 2026-12-09: First Gate D preview of the cat-clue sequence (`CatClueSequence`, 33.5 s, 960x540, silent, estimated lip sync), rendered locally. Gate D was approved by the owner on 2026-12-09 for the preview at commit 8281b61, with all three plan changes accepted. A voiced re-check, fluent Japanese review and publication approval are still pending.
+- 2026-12-09: CI run 48344557717 (commit 8281b61) passed every step. A voiced cat-clue preview using draft VOICEVOX voices (Haru 13, Yui 2) was rendered locally; it awaits the owner's quick re-check, and the voice licence terms still need confirming.
 - Owner considers preview a good starting point but animation quality lackluster. No creative approval for production.
 
 ## Next

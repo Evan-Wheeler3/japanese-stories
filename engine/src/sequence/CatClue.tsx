@@ -1,6 +1,6 @@
 import React, {useMemo} from 'react';
-import {AbsoluteFill, useCurrentFrame, useVideoConfig} from 'remotion';
-import {CUES, FPS, frameSvg, type Cue, type Keyword} from './catClue.ts';
+import {AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
+import {CUES, FPS, frameSvg, voiceFromTiming, type Cue, type Keyword, type VoiceLine} from './catClue.ts';
 import {rubySegments} from '../kanjiPolicy.ts';
 import {HIGHLIGHT, PALETTE} from '../rig/style.ts';
 
@@ -64,15 +64,22 @@ const Caption: React.FC<{cue: Cue; t: number}> = ({cue, t}) => {
   );
 };
 
-export const CatClueSequence: React.FC = () => {
+export type CatClueProps = {timing: {lines: VoiceLine[]} | null; audioDir?: string};
+export const CatClueSequence: React.FC<CatClueProps> = ({timing, audioDir = 'audio/cat-clue'}) => {
   const frame = useCurrentFrame(), {fps} = useVideoConfig(), t = frame / fps;
-  const svg = useMemo(() => frameSvg(t), [t]);
+  const voice = useMemo(() => timing ? voiceFromTiming(timing) : undefined, [timing]);
+  const svg = useMemo(() => frameSvg(t, voice), [t, voice]);
   const cue = CUES.find(c => t >= c.start && t < c.end);
   return (
     <AbsoluteFill style={{background: '#FCEBD2'}}>
       <div style={{position: 'absolute', inset: 0}} dangerouslySetInnerHTML={{__html: svg}} />
       {cue ? <Caption cue={cue} t={t} /> : null}
-      <div style={{position: 'absolute', top: 24, right: 32, fontFamily: JA_FONT, fontSize: 22, color: 'rgba(58,53,50,0.55)'}}>DRAFT · kana script pending fluent review · no audio</div>
+      {voice ? CUES.filter(c => voice[c.id]).map(c => (
+        <Sequence key={c.id} from={Math.round(c.speech * fps)} durationInFrames={Math.ceil(voice[c.id].duration * fps) + 2}>
+          <Audio src={staticFile(`${audioDir}/${voice[c.id].audio}`)} />
+        </Sequence>
+      )) : null}
+      <div style={{position: 'absolute', top: 24, right: 32, fontFamily: JA_FONT, fontSize: 22, color: 'rgba(58,53,50,0.55)'}}>{voice ? 'DRAFT · kana script and synthetic voices pending fluent review' : 'DRAFT · kana script pending fluent review · no audio'}</div>
     </AbsoluteFill>
   );
 };

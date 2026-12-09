@@ -41,3 +41,6 @@ What remains open:
 - A quick re-check of the voiced version once VOICEVOX timing replaces the estimated lip sync.
 - Native or fluent Japanese review of the script and audio.
 - Owner approval before publication.
+
+## Voiced preview
+The draft VOICEVOX voices (see voices/README.md) are rendered with `--props` built from the cat-clue timing.json. Lip sync comes from the synthesis query's vowel timings, and each keyword highlight starts on the first mora of its word. Caption windows are unchanged, and every line fits inside its caption (checked by `CAT_CLUE_TIMING=… tests/catClue.test.ts`). Measured speech onsets in the local render were 2.7, 7.5, 12.9, 18.5, 24.7 and 29.3 s, against planned starts of 2.6, 7.4, 12.8, 18.4, 24.6 and 29.2 s. CI generates the same voices and uploads the `cat-clue-voiced-preview` artifact. This version is waiting for the owner's quick voiced re-check.

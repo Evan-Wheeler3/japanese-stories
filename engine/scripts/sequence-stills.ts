@@ -12,7 +12,7 @@ const {chromium} = createRequire(import.meta.url)('playwright');
 const browser = await chromium.launch();
 const page = await browser.newPage({viewport: {width: 960, height: 540}});
 for (const t of times) {
-  const svg = frameSvg(t, 960, 540), name = `t${t.toFixed(1).padStart(4, '0')}`;
+  const svg = frameSvg(t, undefined, 960, 540), name = `t${t.toFixed(1).padStart(4, '0')}`;
   writeFileSync(`${OUT}/${name}.svg`, svg);
   await page.setContent(`<body style="margin:0">${svg}</body>`);
   await page.screenshot({path: `${OUT}/${name}.png`});

@@ -1,0 +1,107 @@
+{
+  "accent_phrases": [
+    {
+      "moras": [
+        {
+          "text": "モ",
+          "consonant": "m",
+          "consonant_length": 0.05484813451766968,
+          "vowel": "o",
+          "vowel_length": 0.09053449332714081,
+          "pitch": 4.45198917388916
+        },
+        {
+          "text": "モ",
+          "consonant": "m",
+          "consonant_length": 0.044239342212677,
+          "vowel": "o",
+          "vowel_length": 0.211268350481987,
+          "pitch": 4.481006145477295
+        }
+      ],
+      "accent": 2,
+      "pause_mora": {
+        "text": "、",
+        "consonant": null,
+        "consonant_length": null,
+        "vowel": "pau",
+        "vowel_length": 0.30197736620903015,
+        "pitch": 0.0
+      },
+      "is_interrogative": false
+    },
+    {
+      "moras": [
+        {
+          "text": "サ",
+          "consonant": "s",
+          "consonant_length": 0.12287841737270355,
+          "vowel": "a",
+          "vowel_length": 0.07672353833913803,
+          "pitch": 4.699227809906006
+        },
+        {
+          "text": "イ",
+          "consonant": null,
+          "consonant_length": null,
+          "vowel": "i",
+          "vowel_length": 0.07299394905567169,
+          "pitch": 4.80478048324585
+        },
+        {
+          "text": "フ",
+          "consonant": "f",
+          "consonant_length": 0.08613727241754532,
+          "vowel": "u",
+          "vowel_length": 0.04081744700670242,
+          "pitch": 4.7807393074035645
+        },
+        {
+          "text": "ワ",
+          "consonant": "w",
+          "consonant_length": 0.03553656488656998,
+          "vowel": "a",
+          "vowel_length": 0.07289762794971466,
+          "pitch": 4.68423318862915
+        }
+      ],
+      "accent": 4,
+      "pause_mora": null,
+      "is_interrogative": false
+    },
+    {
+      "moras": [
+        {
+          "text": "ド",
+          "consonant": "d",
+          "consonant_length": 0.05612433701753616,
+          "vowel": "o",
+          "vowel_length": 0.07073208689689636,
+          "pitch": 4.525411605834961
+        },
+        {
+          "text": "コ",
+          "consonant": "k",
+          "consonant_length": 0.09896767884492874,
+          "vowel": "o",
+          "vowel_length": 0.14347630739212036,
+          "pitch": 4.386541366577148
+        }
+      ],
+      "accent": 1,
+      "pause_mora": null,
+      "is_interrogative": true
+    }
+  ],
+  "speedScale": 1.0,
+  "pitchScale": 0.0,
+  "intonationScale": 1.0,
+  "volumeScale": 1.0,
+  "prePhonemeLength": 0.1,
+  "postPhonemeLength": 0.1,
+  "pauseLength": null,
+  "pauseLengthScale": 1.0,
+  "outputSamplingRate": 24000,
+  "outputStereo": false,
+  "kana": "モモ'、サイフワ'/ド'コ？"
+}

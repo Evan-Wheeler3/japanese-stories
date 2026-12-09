@@ -9,7 +9,7 @@ import {drawBlanket, drawWallet, highlightFilter, outlined, BLANKET} from '../ri
 import {drawRoom, contactShadow} from '../rig/set.ts';
 import {CAT_SCALE, type HumanKey} from '../rig/style.ts';
 import type {Expression, MouthShape} from '../rig/head.ts';
-import {mouthAtLocal, spokenSeconds, wordOffset} from '../visemes.ts';
+import {morae, mouthAtLocal, spokenSeconds, wordOffset} from '../visemes.ts';
 import {plainText, readingText} from '../kanjiPolicy.ts';
 
 export const FPS = 30, DURATION = 33.5;
@@ -56,25 +56,40 @@ export const CUES: Cue[] = [
   cue(28, 'Haru', 'あっ、さいふだ！', 'Oh, my wallet!', 23.6, 27.6, 24.6, [{ja: 'さいふ', en: 'wallet', target: 'wallet'}]),
   cue(29, 'Haru', 'もうふの{下|した}にありました！', 'It was under the blanket!', 28.3, 32.8, 29.2, [{ja: 'もうふ', en: 'blanket', target: 'blanket'}, {ja: '下', en: 'under', reading: 'した'}]),
 ];
-export const speechEnd = (c: Cue) => c.speech + spokenSeconds(readingText(c.jaRuby));
+/** Synthesised line timing (voices/build_episode.py timing.json); without it, timing is estimated from the kana. */
+export type VoiceLine = {id: number; audio: string; duration: number; mouth: {start: number; end: number; shape: MouthShape}[]; moras: {text: string; start: number; end: number}[]};
+export type Voice = Record<number, VoiceLine> | undefined;
+export const voiceFromTiming = (timing: {lines: VoiceLine[]}): Voice => Object.fromEntries(timing.lines.map(l => [l.id, l]));
+
+export const speechEnd = (c: Cue, voice?: Voice) => c.speech + (voice?.[c.id]?.duration ?? spokenSeconds(readingText(c.jaRuby)));
 export const activeCue = (t: number) => CUES.find(c => t >= c.start && t < c.end);
 
-/** When the word is (estimated to be) spoken. */
-export function wordTime(c: Cue, kw: Keyword): number {
-  return c.speech + wordOffset(readingText(c.jaRuby), kw.reading ?? kw.ja);
+/** When the word is spoken: from the synthesis morae when available, else estimated. */
+export function wordTime(c: Cue, kw: Keyword, voice?: Voice): number {
+  const reading = readingText(c.jaRuby), word = kw.reading ?? kw.ja, v = voice?.[c.id];
+  if (v) {
+    const i = reading.indexOf(word);
+    if (i < 0) throw new Error(`"${word}" not in "${reading}"`);
+    const index = morae(reading.slice(0, i)).filter(m => !m.pause).length;
+    if (index < v.moras.length) return c.speech + v.moras[index].start;
+  }
+  return c.speech + wordOffset(reading, word);
 }
 /** Outline strength for an object: fades in when its word is spoken and out when the caption ends. */
-export function highlight(t: number, target: 'blanket' | 'wallet'): number {
+export function highlight(t: number, target: 'blanket' | 'wallet', voice?: Voice): number {
   let v = 0;
   for (const c of CUES) for (const kw of c.keywords) if (kw.target === target) {
-    const on = wordTime(c, kw);
+    const on = wordTime(c, kw, voice);
     if (t >= on - 0.05 && t <= c.end + 0.3) v = Math.max(v, Math.min(1, (t - on + 0.05) / 0.25, (c.end + 0.3 - t) / 0.3));
   }
   return v;
 }
-function mouthFor(speaker: Cue['speaker'], t: number): MouthShape | undefined {
-  const c = CUES.find(c => c.speaker === speaker && t >= c.speech && t < speechEnd(c) + 0.05);
-  return c ? mouthAtLocal(readingText(c.jaRuby), t - c.speech) : undefined;
+function mouthFor(speaker: Cue['speaker'], t: number, voice?: Voice): MouthShape | undefined {
+  const c = CUES.find(c => c.speaker === speaker && t >= c.speech && t < speechEnd(c, voice) + 0.05);
+  if (!c) return undefined;
+  const v = voice?.[c.id], local = t - c.speech;
+  if (!v) return mouthAtLocal(readingText(c.jaRuby), local);
+  return v.mouth.find(m => local >= m.start && local < m.end)?.shape ?? 'closed';
 }
 
 // ---------- poses ----------
@@ -108,7 +123,7 @@ const HARU_X: Keys = [[0, 720], [2.3, 340], [11.0, 340], [13.0, -250], [22.8, -2
 const YUI_X: Keys = [[6.0, 1350], [10.6, 20], [16.6, 20], [18.2, -400], [23.0, -400], [24.0, -120], [26.0, -120], [27.2, -10]];
 const MOMO_X: Keys = [[0, 190], [6.4, 190], [10.0, -640], [10.6, -730], [24.4, -730], [25.0, -1010]];
 
-function haru(t: number): {x: number; o: HumanOptions} {
+function haru(t: number, voice?: Voice): {x: number; o: HumanOptions} {
   const walk = walking(t, HARU_X), x = k(t, HARU_X);
   const crouch = k(t, [[2.2, 0], [3.0, 1], [9.8, 1], [10.6, 0], [23.5, 0], [24.0, 1], [28.4, 1], [29.3, 0]]);
   const turn = t < 2.3 ? -90 : t < 11 ? k(t, [[2.3, -90], [2.9, -55]]) : t < 13.0 ? -90 : t < 22.6 ? k(t, [[13.0, -90], [13.5, -65]]) : t < 28.4 ? k(t, [[22.6, -65], [23.0, -90]]) : k(t, [[28.4, -90], [29.4, -35]]);
@@ -119,10 +134,10 @@ function haru(t: number): {x: number; o: HumanOptions} {
   const expr = step<Expression>(t, [[0, 'neutral'], [4.6, 'worried'], [7.0, 'neutral'], [12.6, 'happy'], [16.6, 'neutral'], [21.4, 'worried'], [24.4, 'surprised'], [25.8, 'happy']]);
   const phase = -x * Math.sign(Math.sin(turn * Math.PI / 180) || -1) * Math.PI / 70;
   const lean = k(t, [[2.4, 0], [3.0, 14], [9.6, 14], [10.4, 0], [23.5, 0], [24.0, 30], [24.3, 30], [24.9, 4], [26.4, 4], [27.2, 32], [28.4, 32], [29.2, 0]]);
-  return {x, o: {turn, headTurn, crouch, lean, walk, walkPhase: phase, pose: {left, right}, expr, mouth: mouthFor('Haru', t), blink: blinkAt(t, 0.4), bob: walk > 0.1 ? 0 : Math.sin(t * 2.1) * 2.5, headTilt: t > 3 && t < 5.4 ? 6 : 0}};
+  return {x, o: {turn, headTurn, crouch, lean, walk, walkPhase: phase, pose: {left, right}, expr, mouth: mouthFor('Haru', t, voice), blink: blinkAt(t, 0.4), bob: walk > 0.1 ? 0 : Math.sin(t * 2.1) * 2.5, headTilt: t > 3 && t < 5.4 ? 6 : 0}};
 }
 
-function yui(t: number): {x: number; o: HumanOptions} {
+function yui(t: number, voice?: Voice): {x: number; o: HumanOptions} {
   const walk = walking(t, YUI_X), x = k(t, YUI_X);
   const crouch = k(t, [[18.2, 0], [18.8, 1], [22.6, 1], [23.0, 0]]);
   const turn = t < 10.6 ? -90 : t < 16.6 ? k(t, [[10.6, -90], [11.1, -60]]) : t < 22.8 ? -90 : t < 24.0 ? k(t, [[22.8, -90], [23.1, 90]]) : k(t, [[24.0, 90], [24.5, -55], [29.3, -55], [29.9, -20]]);
@@ -131,7 +146,7 @@ function yui(t: number): {x: number; o: HumanOptions} {
   const expr = step<Expression>(t, [[0, 'neutral'], [9.4, 'happy'], [16.6, 'neutral'], [18.0, 'happy'], [24.4, 'surprised'], [25.6, 'happy']]);
   const phase = -x * Math.sign(Math.sin(turn * Math.PI / 180) || -1) * Math.PI / 70;
   const lean = k(t, [[18.2, 0], [18.8, 16], [22.4, 16], [22.9, 0]]);
-  return {x, o: {turn, crouch, lean, walk, walkPhase: phase, pose: {left, right}, expr, mouth: mouthFor('Yui', t), blink: blinkAt(t, 1.9), bob: walk > 0.1 ? 0 : Math.sin(t * 2.1 + 1) * 2.5}};
+  return {x, o: {turn, crouch, lean, walk, walkPhase: phase, pose: {left, right}, expr, mouth: mouthFor('Yui', t, voice), blink: blinkAt(t, 1.9), bob: walk > 0.1 ? 0 : Math.sin(t * 2.1 + 1) * 2.5}};
 }
 
 function momo(t: number): {x: number; y: number; o: CatOptions} {
@@ -172,9 +187,9 @@ export function camera(t: number): {x: number; y: number; zoom: number} {
 export const WIDTH = 1920, HEIGHT = 1080;
 
 /** The whole world at time t, already transformed by the camera. */
-export function sceneAt(t: number): SvgNode {
-  const cam = camera(t), H = haru(t), Y = yui(t), M = momo(t);
-  const blanketHl = highlight(t, 'blanket'), walletHl = highlight(t, 'wallet');
+export function sceneAt(t: number, voice?: Voice): SvgNode {
+  const cam = camera(t), H = haru(t, voice), Y = yui(t, voice), M = momo(t);
+  const blanketHl = highlight(t, 'blanket', voice), walletHl = highlight(t, 'wallet', voice);
 
   // blanket lift follows Haru's hand while he grips it
   const handH = handPosition('haru', 'right', H.o);
@@ -202,8 +217,8 @@ export function sceneAt(t: number): SvgNode {
 }
 
 /** Full SVG document for one frame (no captions; those are HTML in screen space). */
-export function frameSvg(t: number, width = WIDTH, height = HEIGHT): string {
-  return toSvgDoc([h('defs', {}, [highlightFilter()]), sceneAt(t)], width, height);
+export function frameSvg(t: number, voice?: Voice, width = WIDTH, height = HEIGHT): string {
+  return toSvgDoc([h('defs', {}, [highlightFilter()]), sceneAt(t, voice)], width, height);
 }
 function toSvgDoc(children: SvgNode[], width: number, height: number): string {
   return toSvg(h('svg', {xmlns: 'http://www.w3.org/2000/svg', width, height, viewBox: `0 0 ${WIDTH} ${HEIGHT}`}, children));

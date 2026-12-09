@@ -5,3 +5,10 @@ Start a local VOICEVOX engine. Run `python3 voices/voice_audition.py --list` to 
 From repo root: `python3 voices/build_episode.py episodes/001-missing-wallet --speakers voices/speakers.json --out engine/public/audio/pilot`.
 
 The script produces WAV files, synthesis query JSON and timing.json. It measures actual WAV duration and rejects dialogue exceeding scene windows. Mouth timings are approximate synthesis-query timings, not verified phoneme alignment. The Remotion DialogueLayer supports audio and Japanese/bilingual subtitles; it is not yet connected to the pilot composition. No audio generated or heard in this session. No voice selected or licensed yet. Review naturalness, accent, pronunciation and speed before publishing.
+
+## Kana draft lines (cat-clue sequence)
+`--dialogue dialogue.kana-draft.json` reads the kana-first script. Text with furigana markup is synthesised from the marked reading (`{下|した}` is sent as した), so the engine never chooses a kanji reading itself. `--ids` limits generation to the listed lines. timing.json now also records each line's `duration`, the `spoken` text, and per-mora times (`moras`), which the sequence uses to time keyword highlights.
+
+From the repo root: `python3 voices/build_episode.py episodes/001-missing-wallet --dialogue dialogue.kana-draft.json --ids 24,25,26,27,28,29 --speakers voices/speakers.json --out engine/public/audio/cat-clue`
+
+Draft voices are the ones CI already uses: Haru is VOICEVOX speaker 13 (青山龍星, ノーマル) and Yui is speaker 2 (四国めたん, ノーマル). They are placeholders, not approved casting. Before publication, the owner must confirm each character's VOICEVOX terms of use (commercial use and the required credit, e.g. "VOICEVOX:青山龍星"), and a fluent reviewer must check pronunciation and accent.
