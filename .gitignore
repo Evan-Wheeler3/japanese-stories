@@ -10,3 +10,4 @@ voices/private/
 *.wav
 *.mp4
 .DS_Store
+engine/public/audio/
