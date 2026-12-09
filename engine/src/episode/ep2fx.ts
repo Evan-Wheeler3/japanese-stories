@@ -2,7 +2,6 @@
 // characters, on-screen sound words, a title banner, focus lines on the double take, and a word card that
 // pops up with a picture when a word we keep in Japanese (おにぎり = onigiri) is first spoken.
 import {h, g, label, type SvgNode} from '../rig/svg.ts';
-import {drawOnigiri, TUNA} from '../rig/store.ts';
 import {smoother} from '../sequence/catClue.ts';
 
 export const FX_FONT = "'Noto Sans CJK JP', 'Noto Sans JP', sans-serif";
@@ -80,7 +79,26 @@ export function titleBanner(t: number, a: number, b: number, ja: string, en: str
   ], {transform: `translate(${x.toFixed(1)} 90)`})];
 }
 export type WordCard = {ja: string; romaji: string; icon: 'onigiri'; at: number; until: number; pulses: number[]};
-const ICONS = {onigiri: () => drawOnigiri(TUNA)};
+/** Large, instantly readable onigiri for the word card (the classic shape: rounded rice triangle, nori wrap). ~200 px tall. */
+export function onigiriIcon(): SvgNode {
+  const tri = 'M0,-100 C18,-100 30,-88 44,-62 L96,34 C110,62 96,84 66,84 L-66,84 C-96,84 -110,62 -96,34 L-44,-62 C-30,-88 -18,-100 0,-100 Z';
+  const grains: SvgNode[] = [];
+  for (let i = 0; i < 26; i++) {
+    const a = i * 2.399, r = 18 + (i * 37) % 70, x = Math.cos(a) * r * 0.9, y = -20 + Math.sin(a) * r * 0.55 - 10;
+    if (y > 20 && Math.abs(x) < 52) continue; // under the nori
+    grains.push(h('ellipse', {cx: x.toFixed(1), cy: y.toFixed(1), rx: 7, ry: 4, fill: '#E8E4DA', transform: `rotate(${(i * 47) % 180} ${x.toFixed(1)} ${y.toFixed(1)})`}));
+  }
+  return g([
+    h('ellipse', {cx: 0, cy: 92, rx: 100, ry: 12, fill: '#000', opacity: 0.12}),
+    h('path', {d: tri, fill: '#FFFFFF', stroke: '#D9D3C7', 'stroke-width': 4}),
+    h('path', {d: 'M-30,-80 C-50,-50 -70,-10 -84,30', stroke: '#FFFFFF', 'stroke-width': 10, fill: 'none', 'stroke-linecap': 'round', opacity: 0.9}),
+    ...grains,
+    h('path', {d: 'M-52,8 L52,8 L60,84 L-60,84 Z', fill: '#1E2A24'}),
+    h('path', {d: 'M-52,8 L52,8 L54,22 L-54,22 Z', fill: '#2F4038'}),
+    h('path', {d: 'M-30,30 L-34,76 M0,30 L0,78 M30,30 L34,76', stroke: '#2F4038', 'stroke-width': 3}),
+  ]);
+}
+const ICONS = {onigiri: onigiriIcon};
 /** Picture card for a word kept in Japanese: bursts in at the top-left corner when the word is first spoken. */
 export function wordCard(c: WordCard, t: number): SvgNode[] {
   if (t < c.at || t > c.until) return [];
@@ -91,12 +109,11 @@ export function wordCard(c: WordCard, t: number): SvgNode[] {
   const burst = clamp01((t - c.at) / 0.6);
   return [g([
     g(rays, {opacity: (0.85 * (1 - 0.5 * burst)).toFixed(2), transform: `scale(${(0.5 + 0.5 * burst).toFixed(3)})`}),
-    h('rect', {x: -150, y: -150, width: 300, height: 330, rx: 28, fill: '#FFFFFF', stroke: '#2EB5A5', 'stroke-width': 10}),
-    h('circle', {cx: 0, cy: -40, r: 92, fill: '#EAF6FB'}),
-    g([ICONS[c.icon]()], {transform: 'translate(0 -36) scale(2.4)'}),
-    label(c.ja, {x: 0, y: 106, 'text-anchor': 'middle', 'font-family': FX_FONT, 'font-weight': 900, 'font-size': 56, fill: '#2B2440'}),
-    label(c.romaji, {x: 0, y: 152, 'text-anchor': 'middle', 'font-family': FX_FONT, 'font-weight': 800, 'font-size': 36, fill: '#2EB5A5'}),
+    h('rect', {x: -160, y: -175, width: 320, height: 390, rx: 28, fill: '#FFFFFF', stroke: '#2EB5A5', 'stroke-width': 10}),
+    g([ICONS[c.icon]()], {transform: 'translate(0 -62) scale(0.98)'}),
+    label(c.ja, {x: 0, y: 122, 'text-anchor': 'middle', 'font-family': FX_FONT, 'font-weight': 900, 'font-size': 56, fill: '#2B2440'}),
+    label(c.romaji, {x: 0, y: 176, 'text-anchor': 'middle', 'font-family': FX_FONT, 'font-weight': 800, 'font-size': 36, fill: '#2EB5A5'}),
     ...sparkles(0, -40, t, clamp01((t - c.at) / 0.3) * clamp01((c.at + 2.2 - t) / 0.4), 150),
-  ], {transform: `translate(230 260) rotate(${((1 - clamp01((t - c.at) / 0.45)) * -18).toFixed(1)}) scale(${(s * (1 + pulse)).toFixed(3)})`})];
+  ], {transform: `translate(240 280) rotate(${((1 - clamp01((t - c.at) / 0.45)) * -18).toFixed(1)}) scale(${(s * (1 + pulse)).toFixed(3)})`})];
 }
 export const screen = {W, H};
