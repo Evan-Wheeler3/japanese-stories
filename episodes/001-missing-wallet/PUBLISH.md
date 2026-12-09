@@ -81,16 +81,20 @@ Rendered by the `Ep1Short` composition (engine/src/shorts/) from the approved ma
 
 Audio: each Short is normalised to about -16 LUFS with engine/scripts/loudness.py (the master itself is about -29 LUFS; see docs/CHANNEL.md, Loudness).
 
-Shorts description (same for all five; no link, because links in Shorts descriptions aren't clickable; use "Related video" instead):
+Shorts description (owner's choice, same for all five; no link, because links in Shorts aren't clickable; use "Related video" instead):
 ```
-Japanese listening practice for beginners 🎧 Slow, clear Japanese with hiragana subtitles and English. Watch the full story, "Where's My Wallet?", on the channel!
-#shorts #learnjapanese #japaneselistening #japaneseforbeginners #easyjapanese
+Japanese listening practice for beginners 🎧
+
+#shorts #learnjapanese #japaneselistening #japaneseforbeginners
 ```
-Pinned comment on each Short:
-```
-🎬 Full episodes on our channel! Tap the channel name to watch the whole story.
-Where was the wallet? Answer in Japanese! 👇
-```
+Pinned comment for each Short: a quick question answered with a word from that Short (only Japanese already in the reviewed script), then a pointer to the channel.
+1. `Quick check 👀 What does さいふ mean? Answer below! 👇` (wallet)
+2. `Which one means "inside the bag"? A) つくえの上 B) かばんの中 👇` (B)
+3. `Yui asks: つくえの上にありますか？ What does 上 mean here? 👇` (on / on top of)
+4. `Where was the wallet? Answer in Japanese! 🐱👇` (もうふの下)
+5. `Haru found his wallet... and forgot his ___! 😂 Fill in the blank in Japanese 👇` (かぎ)
+Each ends with the line `🎬 Full episodes on our channel!`
+
 Shorts tags: reuse the episode tags. Link each Short to the full episode with YouTube's "Related video" field.
 
 Pinned comment idea for the episode: "Where was the wallet? Answer in Japanese! 👇" (answer: もうふの下). New Japanese in comments goes through fluent review like any other script text.
