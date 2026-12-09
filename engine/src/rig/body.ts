@@ -38,6 +38,8 @@ export type HumanOptions = {
   lean?: number;
   /** extra vertical offset of the upper body (breathing), in pixels */
   bob?: number;
+  /** shop apron colour (Yui at the convenience store); drawn over the shirt and skirt */
+  apron?: string;
   /** props drawn at the hands, centred on the hand */
   held?: {left?: SvgNode[]; right?: SvgNode[]};
 };
@@ -141,6 +143,15 @@ export function drawHuman(key: HumanKey, o: HumanOptions = {}): SvgNode {
     const px = project(f, sx * w / 2, 0, depth * 0.1)[0], k = o.pocketOut!;
     if (Math.abs(px) < 5) continue;
     torso.push(h('path', {d: roundedPoly([[px - sx * 10, B - 4], [px + sx * 34 * k, B + 2], [px + sx * 30 * k, B + 44 * k], [px - sx * 4, B + 40 * k]], 10), fill: '#FFFDF7'}));
+  }
+  if (o.apron) {
+    // bib apron: front panel over shirt and skirt, neck strap, a name badge; narrower when turned
+    const aw = (w * 0.78 * Math.abs(c) + depth * 0.25 * Math.abs(s)), cx = project(f, 0, 0, depth / 2)[0] * Math.min(1, Math.abs(c) * 1.5);
+    const y0 = T + bodyH * 0.16, y1 = B + legH * 0.32 * (1 - crouch * 0.5);
+    torso.push(h('path', {d: `M${cx - aw * 0.22},${T + 4} L${cx - aw * 0.3},${y0} M${cx + aw * 0.22},${T + 4} L${cx + aw * 0.3},${y0}`, stroke: darken(o.apron, 0.15), 'stroke-width': 7, 'stroke-linecap': 'round', fill: 'none'}));
+    torso.push(h('path', {d: roundedPoly([[cx - aw * 0.36, y0], [cx + aw * 0.36, y0], [cx + aw * 0.5, y1], [cx - aw * 0.5, y1]], 12), fill: o.apron}));
+    torso.push(h('rect', {x: cx - aw * 0.5, y: B - bodyH * 0.1, width: aw, height: 9, rx: 4, fill: darken(o.apron, 0.15)}));
+    if (Math.abs(c) > 0.4) torso.push(h('rect', {x: cx + aw * 0.06, y: y0 + 14, width: aw * 0.24, height: 15, rx: 4, fill: '#FFFDF7'}));
   }
   torso.push(h('rect', {x: -HEAD.rx * 0.18, y: T - neck - 6, width: HEAD.rx * 0.36, height: neck + 12, rx: 6, fill: pal.skin}));
 
