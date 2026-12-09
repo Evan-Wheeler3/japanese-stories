@@ -43,7 +43,7 @@ const scenes: Record<string, string> = {
     drawStore(1), drawShelf(), drawFridge(), drawCounterBack(), at(1500, -30, [yuiClerk({pose: {left: POSES.rest, right: arm(150, 150, 10, 10, 'open')}})]), drawCounterFront(),
     at(1760, STORE.counter.top, [drawRegister()]), ...haruWithBag(-1050, {turn: 40, expr: 'surprised', mouth: 'o'}),
   ], 1920, 1080),
-  // 2. at the shelf: これは なんですか？ (Haru holds the tuna rice ball, highlighted)
+  // 2. at the shelf: これは なんですか？ (Haru holds the tuna onigiri, highlighted)
   'store-shelf': view([-900, -900, 1700, 956], [
     drawStore(), drawShelf(1), drawFridge(),
     ...haruWithBag(-420, {turn: 25, expr: 'neutral', headTurn: 10, pose: {left: POSES.rest, right: arm(80, 120, 60, 70, 'grip')}, held: {right: outlined([drawOnigiri(TUNA)], 1)}}),

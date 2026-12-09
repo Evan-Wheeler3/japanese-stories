@@ -29,8 +29,8 @@ export const CUES: Cue[] = [
   cue(2, 'Haru', 'あれ？ ユイさん！', 'Huh? Yui!', 9.0, 12.5, [{ja: 'あれ', en: 'huh'}]),
   cue(3, 'Yui', 'あ、ハルさん！ さいふは ありますか？', 'Oh, Haru! Have you got your wallet?', 13.5, 20.0, [{ja: 'さいふ', en: 'wallet'}, {ja: 'ありますか', en: 'have you got'}]),
   cue(4, 'Haru', 'はい、ここに あります！', "Yes, it's right here!", 20.5, 24.5, [{ja: 'ここ', en: 'right here', target: 'wallet'}]),
-  cue(5, 'Haru', 'おにぎりは どこですか？', 'Where are the rice balls?', 25.0, 29.5, [{ja: 'おにぎり', en: 'rice balls'}, {ja: 'どこ', en: 'where'}]),
-  cue(6, 'Yui', 'おにぎりは あそこです。', 'The rice balls are over there.', 30.0, 34.5, [{ja: 'おにぎり', en: 'rice balls', target: 'shelf'}, {ja: 'あそこ', en: 'over there', target: 'shelf'}]),
+  cue(5, 'Haru', 'おにぎりは どこですか？', 'Where are the onigiri?', 25.0, 29.5, [{ja: 'おにぎり', en: 'onigiri'}, {ja: 'どこ', en: 'where'}]),
+  cue(6, 'Yui', 'おにぎりは あそこです。', 'The onigiri are over there.', 30.0, 34.5, [{ja: 'おにぎり', en: 'onigiri', target: 'shelf'}, {ja: 'あそこ', en: 'over there', target: 'shelf'}]),
 ];
 /** Draft synthesis lengths (public/audio/ep2/timing.json, 2026-12-09) used to plan caption holds without the audio present. */
 export const PLANNED_SPEECH: Record<number, number> = {1: 1.28, 2: 1.67, 3: 4.44, 4: 1.94, 5: 1.62, 6: 2.04};
@@ -123,7 +123,7 @@ export function yui(t: number, voice?: Voice): Actor {
   const ctxL: Ctx = {key: 'yui', side: 'left', x, o}, ctxR: Ctx = {key: 'yui', side: 'right', x, o};
   const right = armTrack(t, [[0, {reach: [x + 120, -520], hand: 'grip'}], [5.0, 'rest'], [5.8, 'bow'], [7.4, 'rest'], [14.0, 'wave'], [15.8, 'rest'], [16.8, 'ask'], [19.0, 'rest'],
   ], ctxR);
-  // line 6: points across the shop (screen left) toward the rice-ball shelf
+  // line 6: points across the shop (screen left) toward the onigiri shelf
   const left = armTrack(t, [[0, 'rest'], [5.8, 'bow'], [7.4, 'rest'], [30.8, arm(125, 135, 10, 10, 'point')], [34.2, 'rest']], ctxL);
   const wave = t > 14.1 && t < 15.8 ? osc(t, 14.1, 15.8, 1.6, 20) : 0;
   o.pose = {left, right: {...right, fore: right.fore + wave}};
@@ -132,7 +132,7 @@ export function yui(t: number, voice?: Voice): Actor {
 
 // ---------- camera ----------
 // Outside: follow Haru along the pavement to the door. Inside: a wide establishing shot, a push-in to the counter,
-// a closer shot on the wallet, then a pan left to the rice-ball shelf on あそこ.
+// a closer shot on the wallet, then a pan left to the onigiri shelf on あそこ.
 const CAM_OUT: [number, number, number][] = [[0, -650, 0.64], [3.6, 120, 0.7], [4.9, 280, 0.74]];
 const CAM_IN: [number, number, number][] = [
   [INSIDE_AT, 150, 0.58], [8.6, 150, 0.6], [10.2, 900, 0.95], [12.2, 920, 0.95], [13.8, 1225, 1.2], [20.6, 1225, 1.2], [21.6, 1180, 1.3], [24.4, 1180, 1.3],

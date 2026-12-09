@@ -5,7 +5,7 @@ import {darken} from './geometry.ts';
 
 const WALL = '#F3F6EF', WALL_LOW = '#E4ECE2', FLOOR = '#EDE7DD', TILE = '#DDD5C8', BRAND = '#2EB5A5', BRAND2 = '#FF8C32';
 export const STORE_BOUNDS = {x0: -1900, x1: 2300, top: -1300, bottom: 1000};
-/** Layout: entrance on the left, rice-ball shelf, drinks fridge, counter on the right. */
+/** Layout: entrance on the left, onigiri shelf, drinks fridge, counter on the right. */
 export const STORE = {
   door: {x: -1300, w: 420, h: 640},
   shelf: {x: -150, w: 620, top: -560, tiers: [-470, -350, -230]},
@@ -64,7 +64,7 @@ export function drawStore(chime = 0): SvgNode {
   return g(n);
 }
 
-/** One rice ball: white triangle, nori band, a coloured label (filling). Centred at the origin, about 70 px wide. */
+/** One onigiri: white triangle, nori band, a coloured label (filling). Centred at the origin, about 70 px wide. */
 export function drawOnigiri(label = '#5B8DEF'): SvgNode {
   return g([
     h('path', {d: 'M0,-34 Q6,-34 34,18 Q38,28 26,28 L-26,28 Q-38,28 -34,18 Q-6,-34 0,-34 Z', fill: '#FFFFFF'}),
@@ -78,10 +78,10 @@ export function drawPriceTag(price = 100): SvgNode {
     label(`¥${price}`, {x: 0, y: 9, 'text-anchor': 'middle', 'font-family': '"Noto Sans", sans-serif', 'font-weight': 800, 'font-size': 22, fill: '#2B2440'})]);
 }
 export const ONIGIRI_LABELS = ['#5B8DEF', '#E26D5C', '#F2C14E', '#6CC3A0'];
-/** Tuna rice ball label colour (the one Haru picks). */
+/** Tuna onigiri label colour (the one Haru picks). */
 export const TUNA = '#5B8DEF';
 
-/** Open refrigerated case (multi-deck chiller) for rice balls, konbini style: sloped shelves, light strip on top,
+/** Open refrigerated case (multi-deck chiller) for onigiri, konbini style: sloped shelves, light strip on top,
  * dark base and a coloured price rail. taken: how many from the front-left of the middle tier are gone. */
 export function drawShelf(taken = 0): SvgNode {
   const s = STORE.shelf, x0 = s.x - s.w / 2, n: SvgNode[] = [];

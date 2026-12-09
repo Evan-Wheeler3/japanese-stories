@@ -76,7 +76,7 @@
    "speaker": "Haru",
    "ja": "おにぎりは どこですか？",
    "jaRuby": "おにぎりは どこですか？",
-   "en": "Where are the rice balls?",
+   "en": "Where are the onigiri?",
    "action": "Looks around the shop"
   },
   {
@@ -86,7 +86,7 @@
    "speaker": "Yui",
    "ja": "おにぎりは あそこです。",
    "jaRuby": "おにぎりは あそこです。",
-   "en": "The rice balls are over there.",
+   "en": "The onigiri are over there.",
    "action": "Points across the shop to the far shelf"
   },
   {
@@ -107,7 +107,7 @@
    "ja": "ユイさん、これは なんですか？",
    "jaRuby": "ユイさん、これは なんですか？",
    "en": "Yui, what's this?",
-   "action": "Holds up a rice ball with an unfamiliar label"
+   "action": "Holds up an onigiri with an unfamiliar label"
   },
   {
    "id": 9,
@@ -116,7 +116,7 @@
    "speaker": "Yui",
    "ja": "それは ツナの おにぎりです。",
    "jaRuby": "それは ツナの おにぎりです。",
-   "en": "That's a tuna rice ball.",
+   "en": "That's a tuna onigiri.",
    "action": "Points at the one in Haru's hand"
   },
   {
@@ -127,7 +127,7 @@
    "ja": "いくらですか？",
    "jaRuby": "いくらですか？",
    "en": "How much is it?",
-   "action": "Turns the rice ball over looking for a price"
+   "action": "Turns the onigiri over looking for a price"
   },
   {
    "id": 11,
@@ -167,7 +167,7 @@
    "ja": "これと これを ください。",
    "jaRuby": "これと これを ください。",
    "en": "This and this, please.",
-   "action": "At the counter, puts down the rice ball and the tea"
+   "action": "At the counter, puts down the onigiri and the tea"
   },
   {
    "id": 15,
@@ -250,7 +250,7 @@
    "ja": "モモちゃん、ツナが すきですね。",
    "jaRuby": "モモちゃん、ツナが すきですね。",
    "en": "Momo likes tuna, doesn't she?",
-   "action": "Momo stares at the tuna rice ball and licks her lips; Yui laughs"
+   "action": "Momo stares at the tuna onigiri and licks her lips; Yui laughs"
   },
   {
    "id": 23,
@@ -259,7 +259,7 @@
    "speaker": "Haru",
    "ja": "おにぎりを もう 一つ ください。",
    "jaRuby": "おにぎりを もう {一|ひと}つ ください。",
-   "en": "One more rice ball, please.",
+   "en": "One more onigiri, please.",
    "action": "Sighs, holds up one finger"
   },
   {
