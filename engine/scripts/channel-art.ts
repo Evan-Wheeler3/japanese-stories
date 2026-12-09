@@ -1,4 +1,4 @@
-// Renders the YouTube thumbnail for Episode 1, the channel profile picture and the channel banner from the character rig.
+// Renders the YouTube thumbnail for Episode 1, three profile-picture options (plus a side-by-side preview) and the channel banner from the character rig.
 // Run from engine/: node --experimental-strip-types scripts/channel-art.ts ["Channel Name"]
 // Writes PNGs to out/channel-art/. Uses the pre-installed Playwright Chromium.
 import {mkdirSync} from 'node:fs';
@@ -56,13 +56,43 @@ async function shot(name: string, w: number, hgt: number, body: string) {
   `);
 }
 
-// ---------- profile picture 800x800 (shown as a circle) ----------
+// ---------- profile picture 800x800 (shown as a circle): three stylized options ----------
 {
-  const cat = drawCat({pose: 'sit', turn: 0, expr: 'happy'});
-  await shot('profile', 800, 800, `
-    <div style="position:absolute;inset:0;background:radial-gradient(circle at 50% 45%, #CFEFFF 0%, ${LIGHT} 60%, #6CC4F0 100%)"></div>
-    <div style="position:absolute;left:0;top:0;width:800px;height:800px">${svg([-130, -275, 260, 260], [cat], 800, 800)}</div>
-  `);
+  // Sticker outline: a white rim, then a dark ink rim, drawn around the art's silhouette.
+  const sticker = (white: number, ink: number) => h('filter', {id: 'sticker', x: '-20%', y: '-20%', width: '140%', height: '140%'}, [
+    // erode first so thin lines (whiskers) don't get their own rim
+    h('feMorphology', {in: 'SourceAlpha', operator: 'erode', radius: 3, result: 'core'}),
+    h('feMorphology', {in: 'core', operator: 'dilate', radius: white + ink + 3, result: 'outer'}),
+    h('feFlood', {'flood-color': '#2B2440'}), h('feComposite', {in2: 'outer', operator: 'in', result: 'inkRim'}),
+    h('feMorphology', {in: 'core', operator: 'dilate', radius: white + 3, result: 'inner'}),
+    h('feFlood', {'flood-color': '#FFFFFF'}), h('feComposite', {in2: 'inner', operator: 'in', result: 'whiteRim'}),
+    h('feMerge', {}, [h('feMergeNode', {in: 'inkRim'}), h('feMergeNode', {in: 'whiteRim'}), h('feMergeNode', {in: 'SourceGraphic'})]),
+  ]);
+  const art = (box: number[], nodes: SvgNode[], white = 5, ink = 4) =>
+    toSvg(h('svg', {xmlns: 'http://www.w3.org/2000/svg', width: 800, height: 800, viewBox: box.join(' '), preserveAspectRatio: 'xMidYMid meet'}, [h('defs', {}, [sticker(white, ink)]), g(nodes, {filter: 'url(#sticker)'})]));
+  const cat = (o = {}) => drawCat({pose: 'sit', turn: 0, expr: 'happy', ...o});
+  const rays = (a: string, b: string) => `repeating-conic-gradient(from 0deg at 50% 50%, ${a} 0deg 10deg, ${b} 10deg 20deg)`;
+  const options: Record<string, string> = {
+    // A: whole Momo as a die-cut sticker on a sunburst
+    sticker: `<div style="position:absolute;inset:0;background:${rays('#46C9B9', '#2EB5A5')}"></div>
+      <div style="position:absolute;inset:0;background:radial-gradient(circle, rgba(230,255,250,0.85) 0%, rgba(230,255,250,0) 55%)"></div>
+      <div style="position:absolute;inset:0">${art([-165, -282, 330, 330], [cat()])}</div>`,
+    // B: big head, popping up from the bottom edge, on bold blue with soft dots
+    peek: `<div style="position:absolute;inset:0;background:#3F7BEA"></div>
+      <div style="position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,0.16) 9px, transparent 10px);background-size:70px 70px;background-position:0 0"></div>
+      <div style="position:absolute;left:50%;top:50%;width:560px;height:560px;margin:-300px 0 0 -280px;border-radius:50%;background:#FFD84D"></div>
+      <div style="position:absolute;inset:0">${art([-108, -248, 216, 216], [cat({headTilt: -8})], 3, 3)}</div>`,
+    // C: Momo sitting on her teal blanket inside a cream badge ring
+    badge: `<div style="position:absolute;inset:0;background:#2EB5A5"></div>
+      <div style="position:absolute;left:60px;top:60px;width:680px;height:680px;border-radius:50%;background:${CREAM};box-shadow:inset 0 0 0 22px #FFB84D, inset 0 0 0 30px #2B2440"></div>
+      <div style="position:absolute;inset:0">${art([-180, -290, 360, 360], [cat({turn: -15})])}</div>`,
+  };
+  for (const [k, body] of Object.entries(options)) await shot(`profile-${k}`, 800, 800, body);
+  // side-by-side preview at YouTube's circular crop
+  const {readFileSync} = await import('node:fs');
+  const img = (k: string) => `data:image/png;base64,${readFileSync(`${OUT}profile-${k}.png`).toString('base64')}`;
+  await shot('profile-options', 1500, 600, `<div style="position:absolute;inset:0;background:#F2F2F2;display:flex;align-items:center;justify-content:space-around">${
+    Object.keys(options).map((k, i) => `<div style="text-align:center;font:700 34px sans-serif;color:#333"><img src="${img(k)}" style="width:400px;height:400px;border-radius:50%;display:block;margin-bottom:24px"/>${'ABC'[i]}: ${k}<br><img src="${img(k)}" style="width:88px;height:88px;border-radius:50%;margin-top:14px"/></div>`).join('')}</div>`);
 }
 
 // ---------- banner 2560x1440 (safe area: centre 1546x423) ----------
