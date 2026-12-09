@@ -82,8 +82,8 @@ export const ONIGIRI_LABELS = ['#5B8DEF', '#E26D5C', '#F2C14E', '#6CC3A0'];
 export const TUNA = '#5B8DEF';
 
 /** Open refrigerated case (multi-deck chiller) for onigiri, konbini style: sloped shelves, light strip on top,
- * dark base and a coloured price rail. taken: how many from the front-left of the middle tier are gone. */
-export function drawShelf(taken = 0): SvgNode {
+ * dark base and a coloured price rail. taken: how many from the middle tier are gone, starting at index `from` (default the front-left). */
+export function drawShelf(taken = 0, from = 0): SvgNode {
   const s = STORE.shelf, x0 = s.x - s.w / 2, n: SvgNode[] = [];
   n.push(h('rect', {x: x0 - 16, y: s.top - 40, width: s.w + 32, height: -s.top + 20, rx: 14, fill: '#D9DEE3'}));
   n.push(h('rect', {x: x0 - 16, y: s.top - 40, width: s.w + 32, height: 46, rx: 12, fill: BRAND}), h('rect', {x: x0 + 20, y: s.top + 14, width: s.w - 40, height: 10, rx: 5, fill: '#FFFDE8'}));
@@ -91,7 +91,7 @@ export function drawShelf(taken = 0): SvgNode {
   s.tiers.forEach((ty, ti) => {
     n.push(h('path', {d: `M${x0 + 4},${ty + 4} L${x0 + s.w - 4},${ty + 4} L${x0 + s.w - 4},${ty - 6} L${x0 + 4},${ty - 6} Z`, fill: '#8C99A6'}));
     for (let i = 0; i < 7; i++) {
-      if (ti === 1 && i < taken) continue;
+      if (ti === 1 && i >= from && i < from + taken) continue;
       n.push(g([drawOnigiri(ONIGIRI_LABELS[(i + ti) % 4])], {transform: `translate(${x0 + 60 + i * 84} ${ty - 34}) scale(0.92)`}));
     }
     n.push(h('rect', {x: x0 + 4, y: ty + 4, width: s.w - 8, height: 22, fill: BRAND2}));
@@ -124,7 +124,7 @@ export function drawFridge(open = 0, teaTaken = false): SvgNode {
   rows.forEach((ry, ri) => {
     n.push(h('rect', {x: x0, y: ry + 58, width: f.w, height: 8, fill: '#B9C2CC'}));
     for (let i = 0; i < 9; i++) {
-      if (ri === 1 && i === 1 && teaTaken) continue;
+      if (ri === 1 && i === 3 && teaTaken) continue; // the tea Haru takes, behind the second door
       const kind = ri === 1 ? (i % 3 === 1 ? 'tea' : i % 3 ? 'water' : 'tea') : ri === 0 ? (['tea', 'juice', 'water'][i % 3]) : (['juice', 'water', 'tea'][i % 3]);
       const b = kind === 'tea' ? drawTea() : kind === 'water' ? otherBottle('#CDEBF7', '#5B8DEF') : otherBottle('#FFC27A', '#E26D5C');
       n.push(g([b], {transform: `translate(${x0 + 44 + i * 84} ${ry}) scale(0.88)`}));

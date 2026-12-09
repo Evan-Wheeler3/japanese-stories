@@ -44,6 +44,16 @@ export function sparkles(x: number, y: number, t: number, s: number, spread = 70
   });
 }
 
+/** Little hearts floating up from a point (Momo, smitten with the tuna). */
+export function hearts(x: number, y: number, t: number, s: number): SvgNode[] {
+  if (s <= 0) return [];
+  return [0, 1, 2].map(i => {
+    const ph = ((t * 0.7 + i / 3) % 1), hx = x + (i - 1) * 40 + Math.sin(t * 3 + i) * 10, hy = y - ph * 120;
+    return g([h('path', {d: 'M0,10 C-26,-8 -14,-30 0,-16 C14,-30 26,-8 0,10 Z', fill: '#FF6F91', stroke: '#FFFFFF', 'stroke-width': 4, 'paint-order': 'stroke'})],
+      {transform: `translate(${hx.toFixed(1)} ${hy.toFixed(1)}) scale(${(s * (1.2 - 0.4 * ph)).toFixed(3)})`, opacity: (s * Math.min(1, (1 - ph) * 3)).toFixed(2)});
+  });
+}
+
 // ---------- screen-space overlay ----------
 /** A Japanese sound word (onomatopoeia) in bold outlined katakana, popping in at a screen point. */
 export function soundWord(text: string, x: number, y: number, t: number, a: number, b: number, color: string, rot = -8): SvgNode[] {

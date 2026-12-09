@@ -1,6 +1,6 @@
 # Episode 2 shot plan: いくらですか？ (How Much Is It?)
 
-Status: draft for Gate D. This covers the Gate D sequence (outside the shop, walking in, lines 1–6, 0:00–0:35.5). The rest of the episode (lines 7–24, then the recap) is planned in the same way only after the owner approves this sequence. The plan follows docs/LEARNING-VISUAL-DIRECTION.md and docs/KANJI-POLICY.md. Script: `dialogue.kana-draft.json` (Gate A); voices: local VOICEVOX audio (Gate B); set: engine/src/rig/store.ts (Gate C, commit d8c114a). Code: engine/src/episode/ep2.ts, composition `Episode2`. Tests: engine/tests/episode2.test.ts.
+Status: Gate D approved by the owner on 2026-12-09 for the sequence (outside the shop, walking in, lines 1–6, 0:00–0:34.5), with one change: the onigiri picture card stays up about 3 s, not until line 6 ends. Lines 7–24 and the recap below follow the same style. The full episode still needs owner review, fluent review of the new on-screen Japanese and the recap audio, and owner approval before publication. The plan follows docs/LEARNING-VISUAL-DIRECTION.md and docs/KANJI-POLICY.md. Script: `dialogue.kana-draft.json` (Gate A); voices: local VOICEVOX audio (Gate B); set: engine/src/rig/store.ts (Gate C, commit d8c114a). Code: engine/src/episode/ep2.ts, composition `Episode2`. Tests: engine/tests/episode2.test.ts.
 
 ## How the times were set
 - **Speech:** measured from the Gate B voices (Haru: speaker 11, 0.9 speed, intonation 1.6; Yui: speaker 2, 0.85 speed, 0.25 s gaps).
@@ -46,3 +46,37 @@ Code: engine/src/episode/ep2fx.ts.
 
 ## Gate D
 Owner review of the rendered sequence: readable captions, purposeful movement, camera that helps, correct highlights. Fluent review of the final audio and owner approval remain required before publication.
+
+## Lines 7–24 (0:34.5–2:09.0)
+| # | Caption | Line | Learning target | Hold | Action | Camera | Outline |
+|---|---|---|---|---|---|---|---|
+| 7 | 0:35.0–0:38.5 | Haru: ありがとうございます。 | ありがとうございます = thank you | 3.5 / 3.5 | Small bow to Yui; she comes out from behind the counter. Haru heads for the chiller. | Hold wide, then follow left. | None: no object. |
+| 8 | 0:41.5–0:46.0 | Haru: ユイさん、これは なんですか？ | **これ = this**, なん = what | 4.5 / 4.2 | He takes a tuna onigiri from the chiller and shows it near himself; "?" marks. | Push in on Haru and the onigiri. | Onigiri in his hand at これ. |
+| 9 | 0:46.5–0:51.0 | Yui: それは ツナの おにぎりです。 | **それ = that (near you)**, ツナ = tuna, おにぎり = onigiri | 4.5 / 4.4 | Yui points at the onigiri in Haru's hand. | Two-shot. | The same onigiri at それ and おにぎり. |
+| 10 | 0:51.5–0:54.5 | Haru: いくらですか？ | **いくら = how much** | 3.0 / 2.9 | He turns the onigiri over looking for a price; "?" marks. | Hold. | None: a question. |
+| 11 | 0:55.0–0:58.0 | Yui: {百\|ひゃく}{円\|えん}です。 | **百円 = 100 yen** | 3.0 / 3.0 | Yui points to the price tag on the chiller rail; the tag grows. | Ease left to the tag. | Price tag at 百円. |
+| 12 | 1:01.0–1:05.0 | Haru: おちゃは いくらですか？ | **おちゃ = tea**, いくら = how much | 4.0 / 4.0 | He opens the drinks fridge, takes a bottle of tea and holds it up. | Follow right, push in on the tea. | Tea at おちゃ. |
+| 13 | 1:05.5–1:09.5 | Yui: おちゃも {百\|ひゃく}{円\|えん}です。 | おちゃ = tea, も = too, 百円 = 100 yen | 4.0 / 4.0 | Yui nods and gestures at the tea. | Two-shot. | Tea at おちゃ. |
+| 14 | 1:12.5–1:16.5 | Haru: これと これを ください。 | **これ = this**, **ください = please** | 4.0 / 4.0 | At the counter he sets down the onigiri, then the tea. | Pan right to the counter. | Onigiri at the first これ, tea at the second. |
+| 15 | 1:17.0–1:21.5 | Yui: はい。{二百\|にひゃく}{円\|えん}です。 | **二百円 = 200 yen** | 4.5 / 4.1 | Yui scans both (two beeps, ピッ); the register shows ¥100, then ¥200. | Push in on the register. | Register at 二百円. |
+| 16 | 1:22.0–1:25.5 | Haru: はい、どうぞ。 | **どうぞ = here you go** | 3.5 / 3.4 | Wallet out; he puts coins on the counter (clink); Yui takes them. | Two-shot. | Coins at どうぞ. |
+| 17 | 1:26.0–1:33.0 | Yui: ありがとうございます。ふくろは いりますか？ | **ふくろ = (shop) bag**, いります = need | 7.0 / 6.6 | A small bow, then she holds up a shop bag. | Hold. | Shop bag at ふくろ. |
+| 18 | 1:33.5–1:38.0 | Haru: いいえ、かばんが あります。 | **かばん = bag**, あります = have | 4.5 / 4.2 | He pats his own bag; it twitches. | Hold. | Haru's bag at かばん. |
+| 19 | 1:38.5–1:45.0 | Yui: あれ？ かばんの {中\|なか}に なにか いますよ。 | かばん = bag, **中 = in**, なにか = something | 6.5 / 6.3 | The bag wiggles harder (ゴソゴソ); Yui leans over the counter and points; small "!" over Yui; Haru worried. | Push in on the bag. | Haru's bag at かばん. |
+| 20 | 1:45.5–1:48.5 | Haru: え？ | – (reaction) | 3.0 / 3.0 | He looks down at the bag; "?" marks. | Hold on the bag. | None: no keyword. |
+| 21 | 1:49.0–1:52.0 | Haru: モモ！ | – (name) | 3.0 / 3.0 | The flap swings up and Momo pops her head out (ニャー); focus lines. | Punch in. | None: a name. |
+| 22 | 1:52.5–1:57.5 | Yui: モモちゃん、ツナが すきですね。 | ツナ = tuna, **すき = like** | 5.0 / 4.7 | Momo stares at the tuna onigiri on the counter, hearts float up; Yui laughs. | Two-shot. | Onigiri on the counter at ツナ. |
+| 23 | 1:58.0–2:02.5 | Haru: おにぎりを もう {一\|ひと}つ ください。 | おにぎり = onigiri, **もう一つ = one more**, ください = please | 4.5 / 4.2 | Sweat drop, a sigh, one finger up. | Hold. | None: "one more" is the gesture. |
+| 24 | 2:03.0–2:07.0 | Yui: はい、{百\|ひゃく}{円\|えん}です！ | 百円 = 100 yen | 4.0 / 4.0 | Big smile, holds up another tuna onigiri; Momo closes her eyes, purring (ゴロゴロ). | Pull back for the ending. | None. |
+
+The story ends with a 2 s hold (to 2:09.0).
+
+## Recap (2:09.0–3:34.0)
+Same format as Episode 1 (code: engine/src/episode/recap2.ts, script: recap.kana-draft.json, voice: Yui).
+- **Title:** ふくしゅう / Review.
+- **12 word cards** (the Gate A target words, each with a picture, Yui says it, then "Your turn! Say it."): おにぎり (onigiri), おちゃ (tea), これ (this, near me), それ (that, near you), あそこ (over there), なん (what), いくら (how much), 百 (hundred), 円 (yen), ください (please, give me), ふくろ (shop bag), もう一つ (one more).
+- **3 phrases** replayed from the story with a repeat pause: line 8 これは なんですか？, line 12 おちゃは いくらですか？, line 23 おにぎりを もう 一つ ください。
+- **Quiz:** a tea bottle, おにぎり or おちゃ? Then Yui pointing at the far chiller, これ or あそこ?
+
+## For the fluent reviewer
+New on-screen Japanese not in the approved script: the sound words ウィーン (automatic door), ピンポーン (shop chime), ピッ (scanner), ゴソゴソ (rustling in the bag), ニャー (meow), ゴロゴロ (purring), the title いくらですか？, and the recap (ふくしゅう, the 12 word cards and Yui's recap audio).

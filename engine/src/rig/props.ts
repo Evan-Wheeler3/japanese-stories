@@ -143,17 +143,27 @@ export function drawBag(open = 0, tip = 0): SvgNode {
 }
 
 /** Haru's cross-body shoulder bag (Episode 2 on): a flat messenger bag with a flap and buckle, same purple as BAG.
- * Origin at the middle of the top edge; about 132 x 108. flapOpen 0..1 lifts the flap (Momo peeking out). */
-export function drawShoulderBag(flapOpen = 0): SvgNode {
-  const col = '#6C5BA8', w = 132, ht = 108;
-  return g([
-    h('rect', {x: -w / 2, y: 0, width: w, height: ht, rx: 16, fill: col}),
+ * Origin at the middle of the top edge; about 132 x 108. flapOpen 0..1 swings the flap up on its hinge at the top edge.
+ * Drawn in two layers so something (Momo) can sit inside: `back` (the open flap and the dark opening) goes behind it,
+ * `front` (the bag's front panel, and the flap while it is closed) goes in front of it. */
+export function shoulderBagParts(flapOpen = 0): {back: SvgNode[]; front: SvgNode[]} {
+  const col = '#6C5BA8', w = 132, ht = 108, c = Math.cos(Math.PI * Math.min(1, Math.max(0, flapOpen)));
+  const flapShape = `M${-w / 2},0 L${w / 2},0 L${w / 2},64 Q${w / 2},76 ${w / 2 - 14},76 L${-w / 2 + 14},76 Q${-w / 2},76 ${-w / 2},64 Z`;
+  // rotating about the hinge (y = 0) is a vertical scale by cos(angle): positive = closed over the front, negative = standing up behind
+  const flap = g([
+    h('path', {d: flapShape, fill: c >= 0 ? darken(col, 0.1) : darken(col, 0.3)}),
+    ...(c >= 0 ? [h('rect', {x: -14, y: 56, width: 28, height: 24, rx: 5, fill: '#F2C14E'}), h('rect', {x: -7, y: 63, width: 14, height: 10, rx: 3, fill: darken(col, 0.1)})] : []),
+  ], {transform: `scale(1 ${c.toFixed(3)})`});
+  const open = flapOpen > 0.05;
+  const back: SvgNode[] = [...(c < 0 ? [flap] : []), ...(open ? [h('ellipse', {cx: 0, cy: 6, rx: w / 2 - 4, ry: 14, fill: '#2B2440'})] : [])];
+  const front: SvgNode[] = [
+    h('path', {d: `M${-w / 2},6 Q0,${open ? 18 : 6} ${w / 2},6 L${w / 2},${ht - 16} Q${w / 2},${ht} ${w / 2 - 16},${ht} L${-w / 2 + 16},${ht} Q${-w / 2},${ht} ${-w / 2},${ht - 16} Z`, fill: col}),
     h('rect', {x: -w / 2 + 8, y: ht - 18, width: w - 16, height: 8, rx: 4, fill: darken(col, 0.14)}),
-    ...(flapOpen > 0.05 ? [h('ellipse', {cx: 0, cy: 4, rx: w * 0.42, ry: 10 * flapOpen, fill: '#3A3550'})] : []),
-    g([
-      h('path', {d: `M${-w / 2},4 Q${-w / 2},-4 ${-w / 2 + 12},-4 L${w / 2 - 12},-4 Q${w / 2},-4 ${w / 2},4 L${w / 2},62 Q${w / 2},74 ${w / 2 - 14},74 L${-w / 2 + 14},74 Q${-w / 2},74 ${-w / 2},62 Z`, fill: darken(col, 0.1)}),
-      h('rect', {x: -14, y: 54, width: 28, height: 24, rx: 5, fill: '#F2C14E'}),
-      h('rect', {x: -7, y: 61, width: 14, height: 10, rx: 3, fill: darken(col, 0.1)}),
-    ], {transform: `translate(0 ${(-4 - 70 * flapOpen).toFixed(1)}) scale(1 ${(1 - 0.85 * flapOpen).toFixed(3)})`}),
-  ]);
+    ...(c >= 0 ? [flap] : []),
+  ];
+  return {back, front};
+}
+export function drawShoulderBag(flapOpen = 0): SvgNode {
+  const p = shoulderBagParts(flapOpen);
+  return g([...p.back, ...p.front]);
 }

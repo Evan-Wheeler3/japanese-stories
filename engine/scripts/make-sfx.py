@@ -1,4 +1,4 @@
-"""Synthesise the original sound effects (no third-party samples): Episode 1 doorbell and door; Episode 2 shop chime and automatic door.
+"""Synthesise the original sound effects (no third-party samples): Episode 1 doorbell and door; Episode 2 shop chime, automatic door, register beep and coins.
 Writes 16-bit mono WAVs to engine/public/sfx/ (gitignored, regenerated in CI)."""
 import math, pathlib, random, struct, wave
 RATE = 44100
@@ -56,7 +56,22 @@ def auto_door():
         out[i] = env * (2.5 * lp + 0.25 * math.sin(2 * math.pi * 110 * t) + 0.12 * math.sin(2 * math.pi * 220 * t))
     return out
 
+def register_beep():
+    # Episode 2 register scanner: one short, clean high beep.
+    total = int(0.3 * RATE)
+    return [math.sin(2 * math.pi * 2400 * (i / RATE)) * min(1, i / 200, (int(0.14 * RATE) - i) / 400) if i < int(0.14 * RATE) else 0.0 for i in range(total)]
+
+def coins():
+    # Episode 2 coins set down on the counter: three small metallic clinks.
+    total = int(0.8 * RATE); out = [0.0] * total
+    for start, f in ((0.0, 3100), (0.09, 3700), (0.21, 2900)):
+        for i in range(int(0.35 * RATE)):
+            t = i / RATE; j = int(start * RATE) + i
+            if j < total: out[j] += math.exp(-t * 22) * (math.sin(2 * math.pi * f * t) + 0.5 * math.sin(2 * math.pi * f * 2.76 * t))
+    return out
+
 if __name__ == '__main__':
     write('doorbell.wav', doorbell()); write('door-open.wav', door_open())
     write('store-chime.wav', store_chime()); write('auto-door.wav', auto_door())
+    write('register-beep.wav', register_beep()); write('coins.wav', coins())
     print(f'wrote doorbell.wav, door-open.wav, store-chime.wav and auto-door.wav to {OUT}')

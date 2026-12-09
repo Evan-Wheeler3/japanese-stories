@@ -1,0 +1,133 @@
+{
+ "status": "draft-needs-fluent-review",
+ "timing": "one word per card; start/end are a generous window for build_episode.py, not scene times",
+ "note": "Episode 2 recap (after the story): Yui says each target word once on its card, followed by a pause for the learner to repeat it. Words are the Gate A target vocabulary. On-screen recap text also includes the title ふくしゅう (Review) and quiz choices made from these words. Same kana-first and furigana rules as the story.",
+ "onScreen": [
+  {
+   "ja": "ふくしゅう",
+   "en": "Review"
+  }
+ ],
+ "lines": [
+  {
+   "id": 201,
+   "start": 0,
+   "end": 10,
+   "speaker": "Yui",
+   "ja": "おにぎり",
+   "jaRuby": "おにぎり",
+   "en": "onigiri",
+   "action": "Recap keyword card"
+  },
+  {
+   "id": 202,
+   "start": 0,
+   "end": 10,
+   "speaker": "Yui",
+   "ja": "おちゃ",
+   "jaRuby": "おちゃ",
+   "en": "tea",
+   "action": "Recap keyword card"
+  },
+  {
+   "id": 203,
+   "start": 0,
+   "end": 10,
+   "speaker": "Yui",
+   "ja": "これ",
+   "jaRuby": "これ",
+   "en": "this (near me)",
+   "action": "Recap keyword card"
+  },
+  {
+   "id": 204,
+   "start": 0,
+   "end": 10,
+   "speaker": "Yui",
+   "ja": "それ",
+   "jaRuby": "それ",
+   "en": "that (near you)",
+   "action": "Recap keyword card"
+  },
+  {
+   "id": 205,
+   "start": 0,
+   "end": 10,
+   "speaker": "Yui",
+   "ja": "あそこ",
+   "jaRuby": "あそこ",
+   "en": "over there",
+   "action": "Recap keyword card"
+  },
+  {
+   "id": 206,
+   "start": 0,
+   "end": 10,
+   "speaker": "Yui",
+   "ja": "なん",
+   "jaRuby": "なん",
+   "en": "what",
+   "action": "Recap keyword card"
+  },
+  {
+   "id": 207,
+   "start": 0,
+   "end": 10,
+   "speaker": "Yui",
+   "ja": "いくら",
+   "jaRuby": "いくら",
+   "en": "how much",
+   "action": "Recap keyword card"
+  },
+  {
+   "id": 208,
+   "start": 0,
+   "end": 10,
+   "speaker": "Yui",
+   "ja": "百",
+   "jaRuby": "{百|ひゃく}",
+   "en": "hundred",
+   "action": "Recap keyword card"
+  },
+  {
+   "id": 209,
+   "start": 0,
+   "end": 10,
+   "speaker": "Yui",
+   "ja": "円",
+   "jaRuby": "{円|えん}",
+   "en": "yen",
+   "action": "Recap keyword card"
+  },
+  {
+   "id": 210,
+   "start": 0,
+   "end": 10,
+   "speaker": "Yui",
+   "ja": "ください",
+   "jaRuby": "ください",
+   "en": "please (give me)",
+   "action": "Recap keyword card"
+  },
+  {
+   "id": 211,
+   "start": 0,
+   "end": 10,
+   "speaker": "Yui",
+   "ja": "ふくろ",
+   "jaRuby": "ふくろ",
+   "en": "shop bag",
+   "action": "Recap keyword card"
+  },
+  {
+   "id": 212,
+   "start": 0,
+   "end": 10,
+   "speaker": "Yui",
+   "ja": "もう一つ",
+   "jaRuby": "もう{一|ひと}つ",
+   "en": "one more",
+   "action": "Recap keyword card"
+  }
+ ]
+}
