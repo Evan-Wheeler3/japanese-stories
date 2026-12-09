@@ -31,6 +31,7 @@ jobs:
       - run: npm install --no-audit --no-fund
       - run: npm run typecheck
       - run: node --experimental-strip-types tests/captionQA.test.ts
+      - run: node --experimental-strip-types tests/kanjiPolicy.test.ts
       - name: Start Japanese speech engine
         run: |
           docker run -d --name voicevox -p 127.0.0.1:50021:50021 voicevox/voicevox_engine:cpu-ubuntu20.04-latest

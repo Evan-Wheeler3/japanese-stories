@@ -14,6 +14,8 @@
 - Existing test video remains unchanged. Original prototype migration not verified. Repository is public; do not commit private recordings or secrets.
 
 ## Decisions
+- 2026-12-09: Owner chose kana-first Japanese with a small allowlist of basic kanji, always with furigana (docs/KANJI-POLICY.md). Pilot kana draft: episodes/001-missing-wallet/dialogue.kana-draft.json, needs fluent review (Gate A).
+- 2026-12-09: Owner wants better character design and animation, closer to Japarrot's simple style while staying original (docs/CHARACTER-STYLE.md). Order: character mockups → owner picks → turnarounds and Gate C → 30-second sequence.
 - Owner requested prominent Japanese and English text, reading holds, keyword emphasis, purposeful movement and camera direction, contextual light-blue object highlights.
 - Initial 3-second short bilingual cue baseline is a proposed QA starting point, not a fixed owner-approved threshold.
 

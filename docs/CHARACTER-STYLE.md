@@ -1,0 +1,16 @@
+# Character style brief
+
+Owner direction, 2026-12-09: better character design and animation, closer to the simple, friendly clarity of Japarrot. Designs stay original: no copying Japarrot characters, proportions, faces, palettes or layouts that are distinctive to that channel.
+
+## Goals
+- Flat colour shapes, rounded and friendly, readable at phone size and 960x540.
+- Big heads and faces. The face carries most of the acting: eyes, brows and mouth must read clearly in a medium shot.
+- Distinct silhouettes for each character (hair shape, height, body shape, colour).
+- Simple hands that can hold props, point and wave.
+- Plain, uncluttered backgrounds so captions and highlighted objects stand out.
+- Rigs built for movement: separate head, torso, upper arm, forearm, hand, legs; facial parts swappable per expression.
+
+## Mockup round 1
+Generator: `design/character-mockups/generate.mjs` renders five style directions (A–E) for Haru, Yui and Momo, each with a lineup and an expression set (neutral, happy, surprised, worried). Images are written to `out/character-mockups/` and are not committed.
+
+Status: awaiting owner choice. Mixing parts of options (e.g. one option's proportions with another's faces) is allowed. After a choice: turnaround (front, three-quarter, side), hand set, mouth shapes A/I/U/E/O/closed, then Gate C approval of stills before any animation.

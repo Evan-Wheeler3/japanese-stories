@@ -9,3 +9,5 @@
 - No paid APIs by default. No copying competitor characters, audio or artwork.
 
 - Mandatory learning typography, reading holds, keyword emphasis, purposeful camera movement and contextual object highlighting: see docs/LEARNING-VISUAL-DIRECTION.md. This supersedes any conflicting subtitle or motion defaults.
+- Kanji: kana-first scripts with only the allowlisted basic kanji, all with furigana. See docs/KANJI-POLICY.md; it supersedes kanji/furigana guidance above.
+- Character look: see docs/CHARACTER-STYLE.md.
