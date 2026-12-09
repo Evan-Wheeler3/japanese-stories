@@ -1,0 +1,19 @@
+# Mandatory learning visual direction
+
+These rules apply to all future episodes and Claude/Codex handoffs. The existing test video is a baseline, not a quality benchmark; do not rerender it merely to implement this document.
+
+## Text and reading time
+- Display Japanese prominently: kanji, hiragana, katakana and romaji where used must be large, high contrast and legible on a phone. Keep English translations clearly readable alongside the Japanese in bilingual segments. Preserve Japanese-only and recall modes when intentionally used.
+- Highlight and/or underline key learning words in Japanese and their corresponding English meaning. Use consistent emphasis, not color alone. Do not imply incorrect one-to-one translations.
+- Hold text long enough for a beginner to read the Japanese, any reading aid, and the English translation. Speech duration alone is not sufficient. Keep captions visible across camera cuts where necessary; extend the shot or add a reading hold instead of rushing. Check actual playback at normal speed on a phone.
+- Proposed initial QA baseline (tunable after learner testing): at least 3 seconds per short bilingual cue; longer cues require more time. No clipping, overlap, tiny type, or distracting motion behind text. Use reviewed furigana/romaji where appropriate, never invented readings.
+
+## Animation and camera
+- Avoid stagnant scenes and minimal token movements. Give characters purposeful actions, natural transitions, facial reactions and object interactions. Plan movement throughout each shot, including dialogue gaps.
+- Use smooth lateral camera movement, pans, push-ins, pullbacks and reframing to direct attention. Camera motion must serve comprehension, not distract or make captions hard to read. No mandatory arbitrary cut interval.
+- Use stable screen-space captions independent of world-camera movement.
+- When a sentence or target vocabulary refers to a visible object, consider a light-blue outline with a soft drop shadow around that specific object. Time the emphasis to the relevant spoken word and reading window. Track the object as it moves; avoid highlighting unrelated objects or obscuring silhouettes. Suggested starting color #8ED8FF; tune contrast to scene.
+- Coordinate text emphasis, object emphasis, gaze, gesture and camera direction so they reinforce the same meaning.
+
+## Claude handoff and acceptance
+Claude owns creative implementation choices within these rules. For each new scene, document the learning target, caption hold, character action, camera movement and object highlight (or reason not needed). Review a representative 30-second sequence before scaling to a full episode. Reject unreadable captions, distracting camera movement, static staging and misleading vocabulary highlights. Fluent Japanese and owner approval remain mandatory. No publication without approval.
