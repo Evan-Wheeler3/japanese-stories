@@ -1,0 +1,61 @@
+import assert from 'node:assert/strict';
+import {readFileSync, existsSync} from 'node:fs';
+import {CUES, FPS, SEQUENCE_END, INSIDE_AT, PLANNED_SPEECH, SFX, frameSvg, speechEnd, wordTime, highlight, camera} from '../src/episode/ep2.ts';
+import {voiceFromTiming} from '../src/sequence/catClue.ts';
+import {auditCaptions} from '../src/captionQA.ts';
+import {checkKanji} from '../src/kanjiPolicy.ts';
+
+// the sequence's lines match the approved script, in order, without overlapping captions
+const draft = JSON.parse(readFileSync(new URL('../../episodes/002-convenience-store/dialogue.kana-draft.json', import.meta.url), 'utf8'));
+assert.deepEqual(CUES.map(c => c.id), draft.lines.slice(0, CUES.length).map((l: {id: number}) => l.id), 'sequence covers the first lines in order');
+for (const c of CUES) {
+  const line = draft.lines.find((l: {id: number}) => l.id === c.id);
+  assert.equal(c.jaRuby, line.jaRuby, `cue ${c.id} differs from the script`);
+  assert.equal(c.en, line.en, `cue ${c.id} English differs from the script`);
+  assert.deepEqual(checkKanji(c.jaRuby, c.ja), [], `cue ${c.id} breaks the kanji policy`);
+  assert(c.start >= INSIDE_AT && c.start < c.speech && c.end <= SEQUENCE_END, `cue ${c.id} timing`);
+  // hold rule from the shot plan: at least 3 s, speech end + 1.2 s, and 5 Japanese characters/s + 2.5 English words/s
+  const hold = c.end - c.start, read = c.ja.replace(/[\s、。！？]/g, '').length / 5 + c.en.split(/\s+/).length / 2.5;
+  assert(hold >= 3 && c.end >= speechEnd(c) + 1.2 && hold >= read, `cue ${c.id} held ${hold} s, needs ${Math.max(3, read).toFixed(1)} s`);
+}
+for (let i = 1; i < CUES.length; i++) assert(CUES[i].start >= CUES[i - 1].end, `captions ${CUES[i - 1].id} and ${CUES[i].id} overlap`);
+// owner decision: foods keep their Japanese name in English
+for (const c of CUES) assert(!/rice ball/i.test(c.en) && !c.keywords.some(k => /rice ball/i.test(k.en)), `cue ${c.id} says rice ball`);
+
+const lines = CUES.map(c => ({id: c.id, speaker: c.speaker, ja: c.ja, en: c.en, start: c.speech, end: speechEnd(c), audio: '', mouth: []}));
+const findings = auditCaptions(CUES, lines, SEQUENCE_END);
+assert.deepEqual(findings.filter(f => f.severity === 'error'), [], JSON.stringify(findings));
+
+// highlights on the spoken word, one object at a time
+const targets = [...new Set(CUES.flatMap(c => c.keywords.map(k => k.target).filter(Boolean) as string[]))];
+for (const c of CUES) for (const kw of c.keywords) if (kw.target) {
+  const w = wordTime(c, kw);
+  assert(w >= c.speech && w < speechEnd(c), `cue ${c.id} ${kw.ja} highlight outside speech`);
+  assert(highlight(w + 0.4, kw.target) > 0.9, `cue ${c.id} ${kw.target} not highlighted`);
+}
+for (let t = 0; t < SEQUENCE_END; t += 0.1) assert(targets.filter(x => highlight(t, x) > 0.5).length <= 1, `two highlights at ${t.toFixed(1)}`);
+
+// camera stays inside the drawn sets
+for (let t = 0; t < SEQUENCE_END; t += 0.1) {
+  const c = camera(t), hw = 960 / c.zoom, hh = 540 / c.zoom;
+  const b = t < INSIDE_AT ? {x0: -2200, x1: 2200, top: -1400, bottom: 900} : {x0: -1900, x1: 2300, top: -1300, bottom: 1000};
+  assert(c.x - hw >= b.x0 && c.x + hw <= b.x1 && c.y - hh >= b.top && c.y + hh <= b.bottom, `camera leaves the set at ${t.toFixed(1)}`);
+}
+for (const s of SFX) assert(s.at > 0 && s.at < SEQUENCE_END);
+for (let f = 0; f < SEQUENCE_END * FPS; f += 5) assert(!/NaN|Infinity|undefined/.test(frameSvg(f / FPS)), `frame ${f} invalid`);
+
+// voiced timing, when the local audio exists (EP2_TIMING or public/audio/ep2/timing.json)
+const tp = process.env.EP2_TIMING ?? new URL('../public/audio/ep2/timing.json', import.meta.url).pathname;
+let voiced = 'planned timing only';
+if (existsSync(tp)) {
+  const voice = voiceFromTiming(JSON.parse(readFileSync(tp, 'utf8')))!;
+  for (const c of CUES) {
+    assert(Math.abs(voice[c.id].duration - PLANNED_SPEECH[c.id]) < 0.05, `cue ${c.id} audio length changed: replan the holds`);
+    const next = CUES.find(n => n.id === c.id + 1);
+    if (next) assert(speechEnd(c, voice) <= next.speech - 0.3, `cue ${c.id} runs into ${next.id}`);
+    for (const kw of c.keywords) if (kw.target) { const w = wordTime(c, kw, voice); assert(w >= c.speech && w < speechEnd(c, voice)); }
+  }
+  for (let f = 0; f < SEQUENCE_END * FPS; f += 5) assert(!/NaN|Infinity|undefined/.test(frameSvg(f / FPS, voice)), `voiced frame ${f} invalid`);
+  voiced = 'voiced timing checked';
+}
+console.log(`episode 2 tests passed (${voiced}; ${findings.length} caption warnings)`);
