@@ -16,3 +16,5 @@
 ## Decisions
 - Owner requested prominent Japanese and English text, reading holds, keyword emphasis, purposeful movement and camera direction, contextual light-blue object highlights.
 - Initial 3-second short bilingual cue baseline is a proposed QA starting point, not a fixed owner-approved threshold.
+
+- Owner clarified that learning editions have no fixed 17-minute runtime. Use flexible segment selection and timing; no artificial padding.
