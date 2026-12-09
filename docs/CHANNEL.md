@@ -46,7 +46,7 @@ The Japanese line was flagged for fluent review.
 - Layout: blue header with "JAPANESE LISTENING PRACTICE · BEGINNER" and a one-line English hook (≤ 30 characters); the scene cropped to follow the characters (the speaker counts double); the episode's bilingual captions under the scene; a 2.2 s closing card "Full story on the channel / <story> / Part n of 5" over a frozen poster frame.
 - Upload copy (owner decision 2026-12-09): title `Japanese Listening Practice | <Story> Pt.<n>`, tags, a pinned comment with a quick question answered from that Short plus "🎬 Full episodes on our channel!", "Related video" set to the full episode, and no description.
 - No slow intro: the hook text is on screen from the first frame. Five Shorts per episode, numbered Parts 1–5 in story order.
-- Code: engine/src/shorts/ (clip list per episode, `Short` composition `Ep1Short`), tests in engine/tests/shorts.test.ts, rendered in CI.
+- Code: engine/src/shorts/ (clip list per episode: ep1Shorts.ts, ep2Shorts.ts; `Short` composition registered as `Ep1Short` and `Ep2Short`), tests in engine/tests/shorts.test.ts, rendered in CI.
 
 ## Loudness (finding 2026-12-09)
 - YouTube turns loud videos down to about -14 LUFS but does not turn quiet ones up. The Episode 1 master measures about -29 LUFS, so it plays noticeably quieter than most videos.

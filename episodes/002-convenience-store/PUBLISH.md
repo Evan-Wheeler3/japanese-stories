@@ -71,3 +71,28 @@ learn japanese, japanese for beginners, easy japanese, japanese story, japanese 
 
 ## Pinned comment idea
 `Momo wants one more onigiri! How do you ask for "one more, please" in Japanese? 👇` (answer: もう一つ ください)
+
+## Shorts (five highlights)
+Rendered by the `Ep2Short` composition (engine/src/shorts/ep2Shorts.ts, shared layout in Short.tsx) from the final master's scenes, captions and audio, same format as Episode 1 (docs/CHANNEL.md). The only new text is English (series header, hook, closing card). Together they cover all 24 story lines. Files: `out/shorts/ep2-short-1.mp4` … `ep2-short-5.mp4` (1080×1920, not in Git), rendered locally from the same voices as the master and normalised to about −16 LUFS. Awaiting owner approval before posting.
+
+| # | Episode time | Lines | Hook (header) | YouTube title |
+|---|---|---|---|---|
+| 1 | 0:04.2–0:34.8 | 1–6 | Guess who works here! | Japanese Listening Practice \| How Much Is It? Pt.1 |
+| 2 | 0:34.8–0:58.4 | 7–11 | What's this? How much? | Japanese Listening Practice \| How Much Is It? Pt.2 |
+| 3 | 0:58.4–1:25.8 | 12–16 | Time to pay! | Japanese Listening Practice \| How Much Is It? Pt.3 |
+| 4 | 1:25.8–1:52.2 | 17–21 | Something's in his bag... | Japanese Listening Practice \| How Much Is It? Pt.4 |
+| 5 | 1:52.2–2:09 | 22–24 | Momo wants tuna! | Japanese Listening Practice \| How Much Is It? Pt.5 |
+
+Upload: title, tags and pinned comment, no description; set "Related video" to the full episode.
+
+Shorts tags:
+```
+japanese listening practice, learn japanese, japanese for beginners, easy japanese, japanese shorts, japanese story, japanese vocabulary, JLPT N5, beginner japanese, japanese with subtitles, comprehensible input japanese, konbini japanese, how much in japanese, 日本語
+```
+
+Pinned comments (only Japanese already in the reviewed script; each ends with `🎬 Full episodes on our channel!`):
+1. `Quick check 👀 What does いらっしゃいませ mean? Answer below! 👇` (Welcome!)
+2. `How do you ask "How much is it?" in Japanese? 👇` (いくらですか？)
+3. `Haru pays for the onigiri and tea. How much is it in Japanese? 💴👇` (二百円 / にひゃくえん)
+4. `What does ふくろ mean? A) wallet B) shop bag 👇` (B)
+5. `Momo wants one more! How do you say "one more" in Japanese? 🐱👇` (もう一つ / もう ひとつ)
