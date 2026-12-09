@@ -33,3 +33,11 @@ Changes from the plan above, for the owner to accept or reject at Gate D:
 - Highlights start at the estimated time each word is spoken and fade out with the caption.
 
 Checks: `tests/catClue.test.ts` confirms that the captions match the kana draft, follow the kanji policy and pass caption QA with no errors or reading-time warnings. It also confirms that highlights start inside the speech window, and it validates every fifth frame's SVG.
+
+## Gate D status
+Gate D was approved by the owner on 2026-12-09, in the Claude Code session, for the silent 960x540 preview of `CatClueSequence` at commit 8281b61. The owner accepted all three changes listed above: the blanket is outlined in shot 6, Yui and Haru cross in shots 4 and 5, and the DRAFT note stays on review previews only and is removed from final renders. This is creative approval of motion and pacing only.
+
+What remains open:
+- A quick re-check of the voiced version once VOICEVOX timing replaces the estimated lip sync.
+- Native or fluent Japanese review of the script and audio.
+- Owner approval before publication.

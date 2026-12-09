@@ -6,7 +6,7 @@
 - Standalone MP4 release publication succeeded in run 48123574649: https://github.com/Evan-Wheeler3/japanese-stories/releases/tag/render-48123574649-1
 - Phase 22: GitHub Actions run 48204591778 completed successfully: preview/typecheck/caption regression, all five one-minute render workers, stitch and standalone full MP4 publication. https://github.com/Evan-Wheeler3/japanese-stories/actions/runs/48204591778 . Technical workflow success only; independent playback and human approvals remain pending.
 - 2026-12-09: Run 48340079491 (commit 74a65d1) passed: typecheck, caption, kanji and rig tests, voiced 15 s preview and release. Runs 48336987390 and 48339713060 were cancelled after apt hung 14+ minutes; apt installs now retry with timeouts.
-- 2026-12-09: First Gate D preview of the cat-clue sequence (`CatClueSequence`, 33.5 s, 960x540, silent, estimated lip sync), rendered locally. Awaiting owner review; Gate D is not approved.
+- 2026-12-09: First Gate D preview of the cat-clue sequence (`CatClueSequence`, 33.5 s, 960x540, silent, estimated lip sync), rendered locally. Gate D was approved by the owner on 2026-12-09 for the preview at commit 8281b61, with all three plan changes accepted. A voiced re-check, fluent Japanese review and publication approval are still pending.
 - Owner considers preview a good starting point but animation quality lackluster. No creative approval for production.
 
 ## Next
