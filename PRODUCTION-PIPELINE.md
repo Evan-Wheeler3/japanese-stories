@@ -1,5 +1,14 @@
 # Production pipeline
 
+## Streamlined gates from Episode 3 (owner decision 2026-12-09)
+Episodes 1 and 2 went well, so episodes that reuse the shared assets (docs/ASSETS.md) use three review points instead of six:
+1. **Script and voices together.** Claude drafts the script and generates the voices in one go; the fluent reviewer checks the text and the audio in a single pass (review sheet plus one MP3), then the owner approves. Replaces Gates A and B.
+2. **Full draft video.** Claude builds the whole episode (story and recap) at draft quality and sends it with a check sheet of stills; the owner gives one round of notes. No separate look stills (Gate C) when the sets and characters already exist, and no 30-second sequence (Gate D). A new set or character still gets a quick stills check before animation, folded into this review if the owner prefers.
+3. **Release package.** Final video, thumbnail, title, description, tags and five Shorts approved together. The fluent reviewer checks all new on-screen Japanese (sound words, banner, cards, description romaji, pinned comments) in the same pass. Replaces Gates E/F and the separate thumbnail and Shorts approvals.
+Unchanged: native/fluent review is still mandatory, owner approval is still required before anything is published, and Claude never self-approves. Technical checks (tests, CI, loudness, frame checks) still run at every step. If a review finds a big problem, go back to the full gate list below for that episode.
+
+## Full gate list (Episodes 1-2, or any episode that needs it)
+
 1. Define real-world learning objective and vocabulary budget.
 2. Draft Japanese-first dialogue, contextual English translations, readings and scene actions.
 3. Gate A: fluent-speaker script review and owner approval.

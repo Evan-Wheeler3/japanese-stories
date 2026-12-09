@@ -3,6 +3,8 @@
 What worked, what the owner corrected, and the technical traps found while making Episodes 1 and 2. Read this with docs/LEARNING-VISUAL-DIRECTION.md before starting an episode. Owner decisions are dated; the rules they set are also recorded in the doc named.
 
 ## Episode workflow that worked (Episode 2: script to approved Shorts in one day)
+From Episode 3 the owner reviews at three points only (PRODUCTION-PIPELINE.md, "Streamlined gates"): script + voices, full draft, release package. The steps below still happen; only the review stops between them are fewer.
+
 1. Brief and kana-first script with target words (episodes/00N-*/BRIEF.md, dialogue.kana-draft.json), review sheet. Gate A.
 2. Voices with voices/cast.json; one review MP3 of every line in order. Lines the engine misreads get a `tts` text (Episode 2: 二百円 read ni/hyaku, ふくろは いりますか read fukuro hairimasuka, なにか いますよ read nani kaimasu). Gate B.
 3. Set and props as a stills sheet (scripts/store-sheet.ts) before any animation. Gate C.
