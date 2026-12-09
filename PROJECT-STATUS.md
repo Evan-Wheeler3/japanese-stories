@@ -16,6 +16,7 @@
 ## Decisions
 - 2026-12-09: Owner chose kana-first Japanese with a small allowlist of basic kanji, always with furigana (docs/KANJI-POLICY.md). Pilot kana draft: episodes/001-missing-wallet/dialogue.kana-draft.json, needs fluent review (Gate A).
 - 2026-12-09: Owner wants better character design and animation, closer to Japarrot's simple style while staying original (docs/CHARACTER-STYLE.md). Order: character mockups → owner picks → turnarounds and Gate C → 30-second sequence.
+- 2026-12-09: Owner chose C bodies + D heads, no outlines, Haru with small spiky crown. Rig and model sheets built (engine/src/rig); Gate C pending.
 - Owner requested prominent Japanese and English text, reading holds, keyword emphasis, purposeful movement and camera direction, contextual light-blue object highlights.
 - Initial 3-second short bilingual cue baseline is a proposed QA starting point, not a fixed owner-approved threshold.
 

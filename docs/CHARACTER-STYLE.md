@@ -20,4 +20,16 @@ The same generator adds three hybrid variants that differ only in outlines: F1 h
 
 Round 2 result (2026-12-09): owner chose F2 (no outlines). Owner fixes: blush must sit inside the face (now clamped to the head outline and inside Yui's side hair); replace Haru's single stick-up hair (default now small soft spikes; alternatives on `haru-hair.png`).
 
-Status: awaiting owner confirmation of Haru's hair, then turnarounds, hand set and mouth shapes for Gate C. Mixing parts of options (e.g. one option's proportions with another's faces) is allowed. After a choice: turnaround (front, three-quarter, side), hand set, mouth shapes A/I/U/E/O/closed, then Gate C approval of stills before any animation.
+Haru's hair: owner chose small soft spikes.
+
+## Production rig (round 3)
+`engine/src/rig/` is the reusable rig for the chosen look and will drive the animation:
+- `head.ts`: the head is modelled as a sphere, so the face, hair, ears and blush stay consistent at any turn angle. Expressions: neutral, happy, surprised, worried. Lip-sync mouths: closed, A, I, U, E, O.
+- `body.ts`: the torso is a box with depth; far-side arm and leg are drawn behind and slightly darker. Arm poses by angle.
+- `hands.ts`: rest, open, grip, point, peace, fist.
+- `cat.ts`: Momo sitting at any angle, at about 40% of Haru's height (`CAT_SCALE`).
+- `npm run sheets` (in engine/) renders turnarounds, hands, mouths and three-quarter checks to `out/character-sheets/`. `tests/rig.test.ts` checks every view for invalid geometry.
+
+Owner feedback applied: Momo resized to cat proportions; I mouth is a wide slit (no teeth); E mouth has no tongue or teeth.
+
+Status: draft model sheets awaiting Gate C (owner approval of stills). No animation yet. Mixing parts of options (e.g. one option's proportions with another's faces) is allowed. After a choice: turnaround (front, three-quarter, side), hand set, mouth shapes A/I/U/E/O/closed, then Gate C approval of stills before any animation.
