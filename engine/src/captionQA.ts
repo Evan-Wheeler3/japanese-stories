@@ -11,12 +11,13 @@ export function readingSeconds(c:CaptionCue,p=draftPolicy){
 }
 export function auditCaptions(cues:CaptionCue[],lines:DialogueLine[],duration:number,p=draftPolicy):Finding[]{
  if(!Number.isFinite(duration)||duration<=0||Object.values(p).some(n=>!Number.isFinite(n)||n<=0))throw new Error('Invalid caption QA configuration');
- const out:Finding[]=[],seen=new Set<number>();let last=0;
+ const out:Finding[]=[],seen=new Set<number>(),dialogueIds=new Set<number>();let last=0;
  const add=(id:number,severity:Finding['severity'],code:string,message:string)=>out.push({id,severity,code,message});
+ for(const l of lines){if(dialogueIds.has(l.id))add(l.id,'error','duplicate-dialogue','Duplicate dialogue ID');dialogueIds.add(l.id);if(!Number.isFinite(l.start)||!Number.isFinite(l.end)||l.start<0||l.end<=l.start||l.end>duration)add(l.id,'error','dialogue-timing','Invalid dialogue window');}
  for(const c of cues){
  if(seen.has(c.id))add(c.id,'error','duplicate','Duplicate caption ID');seen.add(c.id);
  if(!Number.isFinite(c.start)||!Number.isFinite(c.end)||c.start<last||c.end<=c.start||c.end>duration)add(c.id,'error','timing','Invalid or overlapping caption window');
- last=c.end;
+ if(Number.isFinite(c.end))last=Math.max(last,c.end);
  if(!c.ja.trim()||!c.en.trim())add(c.id,'error','text','Missing Japanese or English text');
  const l=lines.find(l=>l.id===c.id);
  if(!l)add(c.id,'error','audio','No matching dialogue line');
