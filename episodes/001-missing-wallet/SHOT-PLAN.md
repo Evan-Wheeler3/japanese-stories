@@ -1,6 +1,6 @@
 # Episode 1 shot plan: さいふがない！ (The Missing Wallet)
 
-Status: draft for owner review. Not approved. The script is the kana draft (`dialogue.kana-draft.json`, still pending fluent review). The plan follows docs/LEARNING-VISUAL-DIRECTION.md and docs/KANJI-POLICY.md, and extends the approved cat-clue sequence (Gate D, SEQUENCE-30S.md) to the whole episode. The existing test video (FullPilot) is not changed.
+Status: plan approved by the owner on 2026-12-09, in the Claude Code session, at commit 0d49932, with all four recommended decisions accepted. Owner direction: "do not pad with unwanted time. Strictly story and education segments and that's it." This approves the plan only. The animated episode still needs Gate D review, plus fluent review, voice licences and publication approval. The script is the kana draft (`dialogue.kana-draft.json`, still pending fluent review). The plan follows docs/LEARNING-VISUAL-DIRECTION.md and docs/KANJI-POLICY.md, and extends the approved cat-clue sequence (Gate D, SEQUENCE-30S.md) to the whole episode. The existing test video (FullPilot) is not changed.
 
 ## How the times were set
 - **Speech:** measured from draft VOICEVOX audio at learner pacing (0.85 speed, 0.25 s gaps between word groups; Haru is speaker 11, Yui speaker 2). All 33 lines total 74 s of speech.
@@ -120,10 +120,10 @@ Each row lists:
 - **Checks:** caption QA, kanji policy and highlight-timing tests across all 33 lines, extending `tests/catClue.test.ts`.
 
 ## Decisions for the owner
-1. **Runtime.** At learner pacing the story runs about 3:13, not the brief's 5:00. Recommendation: keep the story at about 3:13 rather than pad it with slow or static shots. If you want more learning time, add a separate end segment later (for example, a 45–60 s vocabulary recap with repeat-after-me), using the existing LearningEdition composition.
-2. **Title in kana.** The brief's title 財布がない！ uses kanji outside the allowlist. Recommendation: さいふがない！
-3. **Set continuity.** The desk and chair replace the low table, which appears in the opening wide shot of the approved cat-clue sequence. Recommendation: accept this as continuity, not a change to the approved motion.
-4. **Sound.** Recommendation: an original doorbell and door sound, and no music for this episode until music is chosen and licensed.
+1. **Runtime** (decided: no padding; the episode holds only story and education segments). At learner pacing the story runs about 3:13, not the brief's 5:00. Recommendation: keep the story at about 3:13 rather than pad it with slow or static shots. If you want more learning time, add a separate end segment later (for example, a 45–60 s vocabulary recap with repeat-after-me), using the existing LearningEdition composition.
+2. **Title in kana** (decided: さいふがない！). The brief's title 財布がない！ uses kanji outside the allowlist. Recommendation: さいふがない！
+3. **Set continuity** (decided: accepted). The desk and chair replace the low table, which appears in the opening wide shot of the approved cat-clue sequence. Recommendation: accept this as continuity, not a change to the approved motion.
+4. **Sound** (decided: an original doorbell and door sound; no music). Recommendation: an original doorbell and door sound, and no music for this episode until music is chosen and licensed.
 
 ## Acceptance
 Owner review of this plan. Then, after animation, Gate D review of a full-episode preview, using the same criteria as the cat-clue sequence: readable captions; purposeful movement with no static staging; camera that helps; outlines only on the named object. Native or fluent Japanese review of the script and audio, voice licence confirmation and publication approval remain separate gates.
