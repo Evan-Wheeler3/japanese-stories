@@ -88,7 +88,7 @@ Japanese listening practice for beginners 🎧 Slow, clear Japanese with hiragan
 ```
 Pinned comment on each Short:
 ```
-🎬 Watch the full story here: https://youtu.be/o4eA7-Z6mE8
+🎬 Full episodes on our channel! Tap the channel name to watch the whole story.
 Where was the wallet? Answer in Japanese! 👇
 ```
 Shorts tags: reuse the episode tags. Link each Short to the full episode with YouTube's "Related video" field.
