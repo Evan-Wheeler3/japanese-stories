@@ -27,18 +27,14 @@ Terms: https://zunko.jp/con_ongen_kiyaku.html (SSS LLC; the page shows no last-u
 - **Governing law:** Japanese law.
 - **This series:** an educational cartoon with no political or religious content, so it fits within these terms.
 
-## Haru: 玄野武宏 (speaker 11). NOT YET VERIFIED.
-- His VOICEVOX product page says the voice is free for commercial and non-commercial use, subject to the character's own terms.
-- Those terms are at https://www.virvoxproject.com/voicevoxの利用規約 (VirVox Project). They could not be read from the build environment.
-- **Before publication, someone must read these terms and record here:**
-  - whether commercial use is allowed
-  - the exact credit wording
-  - prohibited uses
-- Until then, the credit below for Haru is provisional.
+## Haru: 玄野武宏 (speaker 11). Verified by the owner.
+- **Terms:** https://www.virvoxproject.com/voicevoxの利用規約 (VirVox Project). His VOICEVOX product page also says the voice is free for commercial and non-commercial use, subject to these terms.
+- **2026-12-09:** the owner confirmed the terms were read: commercial use is allowed, and the credit is `VOICEVOX:玄野武宏`.
+- **What was not done:** the terms page could not be read from the build environment, so this record relies on the owner's confirmation rather than a reading in this repository.
 
 ## Credits to show
 These go in every video description. The terms allow the description instead of an in-video credit, which keeps the episode free of padding.
 ```
-Voices: VOICEVOX:玄野武宏 (provisional, terms not yet verified), VOICEVOX:四国めたん
+Voices: VOICEVOX:玄野武宏, VOICEVOX:四国めたん
 Sound effects: original (synthesised for this series)
 ```

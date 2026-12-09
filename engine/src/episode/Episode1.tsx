@@ -5,8 +5,10 @@ import {voiceFromTiming, type VoiceLine} from '../sequence/catClue.ts';
 import {Caption, JA_FONT} from '../sequence/Captions.tsx';
 
 /** Episode 1, さいふがない！ Voice audio is optional (timing null = silent draft); SFX are optional too. */
-export type Episode1Props = {timing: {lines: VoiceLine[]} | null; audioDir?: string; sfx?: boolean};
-export const Episode1: React.FC<Episode1Props> = ({timing, audioDir = 'audio/ep1', sfx = false}) => {
+/** final: the reviewed, approved master. It drops the DRAFT label and requires voices. */
+export type Episode1Props = {timing: {lines: VoiceLine[]} | null; audioDir?: string; sfx?: boolean; final?: boolean};
+export const Episode1: React.FC<Episode1Props> = ({timing, audioDir = 'audio/ep1', sfx = false, final = false}) => {
+  if (final && (!timing || !sfx)) throw new Error('The final master needs voice timing and SFX');
   const frame = useCurrentFrame(), {fps} = useVideoConfig(), t = frame / fps;
   const voice = useMemo(() => timing ? voiceFromTiming(timing) : undefined, [timing]);
   const svg = useMemo(() => frameSvg(t, voice), [t, voice]);
@@ -25,7 +27,7 @@ export const Episode1: React.FC<Episode1Props> = ({timing, audioDir = 'audio/ep1
           <Audio src={staticFile(s.file)} volume={0.7} />
         </Sequence>
       )) : null}
-      <div style={{position: 'absolute', top: 24, right: 32, fontFamily: JA_FONT, fontSize: 22, color: 'rgba(58,53,50,0.55)'}}>{voice ? 'DRAFT · kana script and synthetic voices pending fluent review' : 'DRAFT · kana script pending fluent review · no audio'}</div>
+      {final ? null : <div style={{position: 'absolute', top: 24, right: 32, fontFamily: JA_FONT, fontSize: 22, color: 'rgba(58,53,50,0.55)'}}>{voice ? 'DRAFT · kana script and synthetic voices pending fluent review' : 'DRAFT · kana script pending fluent review · no audio'}</div>}
     </AbsoluteFill>
   );
 };

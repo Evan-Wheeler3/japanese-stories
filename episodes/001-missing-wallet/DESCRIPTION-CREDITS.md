@@ -11,4 +11,4 @@ Sound effects: original
 ━━━━━━━━━━
 ```
 
-Status: the 四国めたん credit wording is verified. The 玄野武宏 wording must be confirmed against the VirVox Project terms before publication.
+Status: both credits confirmed (四国めたん from the published terms; 玄野武宏 by the owner on 2026-12-09).
