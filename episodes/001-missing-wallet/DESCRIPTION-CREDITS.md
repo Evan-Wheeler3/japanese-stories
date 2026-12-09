@@ -7,7 +7,7 @@ Paste this at the end of the YouTube description. Required by the voice terms; s
 Voices / 音声
 VOICEVOX:玄野武宏
 VOICEVOX:四国めたん
-Sound effects: original
+Music and sound effects: original
 ━━━━━━━━━━
 ```
 

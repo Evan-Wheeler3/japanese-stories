@@ -36,5 +36,5 @@ Terms: https://zunko.jp/con_ongen_kiyaku.html (SSS LLC; the page shows no last-u
 These go in every video description. The terms allow the description instead of an in-video credit, which keeps the episode free of padding.
 ```
 Voices: VOICEVOX:玄野武宏, VOICEVOX:四国めたん
-Sound effects: original (synthesised for this series)
+Music and sound effects: original (synthesised for this series)
 ```
