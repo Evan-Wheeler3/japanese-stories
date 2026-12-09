@@ -32,4 +32,4 @@ Haru's hair: owner chose small soft spikes.
 
 Owner feedback applied: Momo resized to cat proportions; I mouth is a wide slit (no teeth); E mouth has no tongue or teeth.
 
-Status: draft model sheets awaiting Gate C (owner approval of stills). No animation yet. Mixing parts of options (e.g. one option's proportions with another's faces) is allowed. After a choice: turnaround (front, three-quarter, side), hand set, mouth shapes A/I/U/E/O/closed, then Gate C approval of stills before any animation.
+Status: Gate C approved by the owner on 2026-12-09 (in the Claude Code session), for the model sheets rendered by `npm run sheets` at commit 9703cac: turnarounds of Haru, Yui and Momo, three-quarter cast and expressions, mouth shapes and hand set. This is creative approval of the look only; motion and pacing (Gate D), fluent review and publication approval remain separate gates. Changes to the approved look need owner re-approval. Mixing parts of options (e.g. one option's proportions with another's faces) is allowed. After a choice: turnaround (front, three-quarter, side), hand set, mouth shapes A/I/U/E/O/closed, then Gate C approval of stills before any animation.
