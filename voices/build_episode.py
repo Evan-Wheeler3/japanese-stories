@@ -23,16 +23,23 @@ speakers=json.loads(a.speakers.read_text())
 a.out.mkdir(parents=True,exist_ok=True)
 timing=[]
 for line in lines:
-    speaker=speakers[line['speaker']]
+    # A speaker is a VOICEVOX style ID, or {"id": 11, "speed": 0.9, "gap": 0.1, "intonation": 1.3, "pitch": 0.0}
+    # to override --speed / --phrase-gap and set intonationScale / pitchScale for that character.
+    cfg=speakers[line['speaker']]
+    cfg=cfg if isinstance(cfg,dict) else {'id':cfg}
+    speaker=cfg['id']
     if not isinstance(speaker,int): raise ValueError('Speaker IDs must be integers')
     stem=f"line-{line['id']:03d}"
     query=json.loads(post('/audio_query',{'text':spoken(line),'speaker':speaker}))
-    query['speedScale']=a.speed
-    if a.phrase_gap>0:
+    query['speedScale']=float(cfg.get('speed',a.speed))
+    if 'intonation' in cfg: query['intonationScale']=float(cfg['intonation'])
+    if 'pitch' in cfg: query['pitchScale']=float(cfg['pitch'])
+    gap=float(cfg.get('gap',a.phrase_gap))
+    if gap>0:
         # Learner pacing: a short silence between word groups so each one can be heard and repeated.
         for phrase in query['accent_phrases'][:-1]:
             if not phrase.get('pause_mora'):
-                phrase['pause_mora']={'text':'、','consonant':None,'consonant_length':None,'vowel':'pau','vowel_length':a.phrase_gap,'pitch':0.0}
+                phrase['pause_mora']={'text':'、','consonant':None,'consonant_length':None,'vowel':'pau','vowel_length':gap,'pitch':0.0}
     audio=post('/synthesis',{'speaker':speaker},json.dumps(query).encode())
     wav=a.out/(stem+'.wav')
     wav.write_bytes(audio)

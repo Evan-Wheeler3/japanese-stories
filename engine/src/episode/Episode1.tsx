@@ -24,7 +24,7 @@ export const Episode1: React.FC<Episode1Props> = ({timing, audioDir = 'audio/ep1
       )) : null}
       {sfx ? SFX.map(s => (
         <Sequence key={s.file} from={Math.round(s.at * fps)} durationInFrames={Math.round(2.5 * fps)}>
-          <Audio src={staticFile(s.file)} volume={0.7} />
+          <Audio src={staticFile(s.file)} volume={s.volume} />
         </Sequence>
       )) : null}
       {final ? null : <div style={{position: 'absolute', top: 24, right: 32, fontFamily: JA_FONT, fontSize: 22, color: 'rgba(58,53,50,0.55)'}}>{voice ? 'DRAFT · kana script and synthetic voices pending fluent review' : 'DRAFT · kana script pending fluent review · no audio'}</div>}

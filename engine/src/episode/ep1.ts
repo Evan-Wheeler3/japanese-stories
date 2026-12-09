@@ -142,13 +142,13 @@ export function haru(t: number, voice?: Voice): Actor {
   const left = armTrack(t, end ? [[0, 'hip'], [165.8, 'rest'], [186.8, 'rest']] : [
     [0, 'rest'], [0.6, 'cheer'], [1.8, 'belly'], [5.6, 'rest'], [12.1, {reach: PHONE_AT}], [12.9, 'pocket'], [13.7, 'rest'], [14.6, 'pocket'], [16.6, 'rest'],
     [17.4, 'pocket'], [18.8, 'pull'], [23.2, 'rest'], [90.4, {reach: [790, DESK_Y - 30], hand: 'open'}], [91.4, {reach: [1010, DESK_Y - 30], hand: 'open'}], [92.6, 'rest'],
-    [101.6, {reach: PEN_AT}], [102.6, {reach: [720, -330]}], [105.8, 'rest'], [111.2, {reach: PEN_DESK}], [112.0, 'rest'],
+    [101.6, {reach: PEN_AT}], [102.6, {reach: [740, -215]}], [105.8, 'rest'], [111.2, {reach: PEN_DESK}], [112.0, 'rest'],
   ], ctxL, 0.5);
   const right = armTrack(t, end ? [[0, 'holdUp'], [165.8, {reach: [-370, -300]}], [173.2, 'pocket'], [173.8, 'rest'], [189.0, {reach: [1075, -300]}], [190.0, {reach: [1140, -330]}]] : [
     [0, 'rest'], [0.6, 'cheer'], [1.8, 'belly'], [5.6, 'rest'], [13.7, {reach: KEYS_AT, hand: 'point'}], [14.4, 'rest'], [14.6, 'pocket'], [16.6, 'rest'],
     [17.4, 'pocket'], [18.8, 'pull'], [23.2, 'rest'], [23.8, 'chin'], [27.2, 'rest'],
     [28.6, {reach: NOTE_AT}], [29.4, {reach: [NOTE_AT[0] - 30, DESK_Y - 60]}], [31.8, {reach: NOTE_AT}], [32.4, 'rest'],
-    [35.6, {reach: KEYS_AT}], [36.4, {reach: [1010, -330]}], [38.8, {reach: KEYS_AT}], [39.4, 'rest'],
+    [35.6, {reach: KEYS_AT}], [36.4, {reach: [1060, -290]}], [38.8, {reach: KEYS_AT}], [39.4, 'rest'],
     [42.8, {reach: [BAG_X - 30, -126]}], [43.8, 'rest'], [46.8, {reach: [BAG_X - 60, -90]}], [47.8, 'rest'],
     [52.8, {reach: [DOORWAY - 90, -300]}], [53.8, 'rest'],
     [122.8, 'ask'], [126.4, 'rest'],
@@ -182,10 +182,10 @@ export function yui(t: number, voice?: Voice): Actor {
   const phase = -x * Math.sign(Math.sin(turn * Math.PI / 180) || -1) * Math.PI / 70;
   const o: HumanOptions = {turn, headTurn, crouch, lean, walk, walkPhase: phase, expr, mouth: mouthFor('Yui', t, voice), blink: blinkAt(t, 1.9), bob: walk > 0.1 ? 0 : Math.sin(t * 2.1 + 1) * 2.5, headTilt: (t > 108 && t < 110 ? 10 : 0)};
   const ctxL: Ctx = {key: 'yui', side: 'left', x, o}, ctxR: Ctx = {key: 'yui', side: 'right', x, o};
-  const right = armTrack(t, end ? [[0, 'cheer'], [166.0, 'clap'], [168.4, 'rest'], [180.8, {reach: KEYS_AT}], [181.6, {reach: [1010, -360]}], [186.0, {reach: [1075, -300]}], [189.6, 'rest']] : [
+  const right = armTrack(t, end ? [[0, 'cheer'], [166.0, 'clap'], [168.4, 'rest'], [180.8, {reach: KEYS_AT}], [181.6, {reach: [1070, -315]}], [186.0, {reach: [1075, -300]}], [189.6, 'rest']] : [
     [0, 'rest'], [53.9, 'wave'], [57.6, 'rest'], [76.4, 'ask'], [78.6, 'rest'], [83.4, {reach: [960, DESK_Y - 20], hand: 'point', seed: arm(10, 10, 80, 80)}], [86.8, 'rest'],
     [107.6, 'ask'], [109.6, 'rest'], [118.4, {reach: [x - 300, -250], hand: 'point', seed: arm(10, 10, 80, 80)}], [120.6, 'rest'],
-    [128.6, {reach: SOCK_FLOOR}], [129.2, {reach: [x - 40, -420]}], [131.8, 'rest'], [CLUE_AT + 1.8, {reach: SOCK_CHAIR}], [CLUE_AT + 2.4, 'rest'],
+    [128.6, {reach: SOCK_FLOOR}], [129.2, {reach: [x - 170, -235]}], [131.8, 'rest'], [CLUE_AT + 1.8, {reach: SOCK_CHAIR}], [CLUE_AT + 2.4, 'rest'],
   ], ctxR, 0.45);
   const left = armTrack(t, end ? [[0, 'cheer'], [166.0, 'clap'], [168.4, 'rest']] : [[0, 'rest']], ctxL);
   const wave = (t > 54.1 && t < 57.6) ? osc(t, 54.1, 57.6, 1.6, 20) : 0;
@@ -315,5 +315,6 @@ export function frameSvg(t: number, voice?: Voice, width = WIDTH, height = HEIGH
 }
 
 /** Sound effects: original synthesized doorbell and door (engine/scripts/make-sfx.py). */
-export const SFX = [{file: 'sfx/doorbell.wav', at: 50.6}, {file: 'sfx/door-open.wav', at: 53.2}];
+// Volumes put each effect about 6 dB under the dialogue (voices measure about -25 LUFS).
+export const SFX = [{file: 'sfx/doorbell.wav', at: 50.6, volume: 0.16}, {file: 'sfx/door-open.wav', at: 53.2, volume: 0.18}];
 export {wordTime, handPosition};

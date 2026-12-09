@@ -145,6 +145,7 @@ export function drawHuman(key: HumanKey, o: HumanOptions = {}): SvgNode {
   torso.push(h('rect', {x: -HEAD.rx * 0.18, y: T - neck - 6, width: HEAD.rx * 0.36, height: neck + 12, rx: 6, fill: pal.skin}));
 
   // arms; far arm behind the torso and slightly darker
+  const shown: SvgNode[] = [];
   for (const sx of [-1, 1]) {
     const p = sx < 0 ? (o.pose ?? RELAXED).left : (o.pose ?? RELAXED).right;
     const {pts: [P0, P1, P2], z} = armChain(o, f, sx);
@@ -159,12 +160,15 @@ export function drawHuman(key: HumanKey, o: HumanOptions = {}): SvgNode {
       ...(held ? [g(held, {transform: `translate(${pt(P2)})`})] : []),
       g(drawHand(p.hand ?? 'rest', skin, pal.shade, screenSide, A.hand), {transform: `translate(${pt(P2)}) rotate(${(-angle).toFixed(1)})`}),
     ];
-    (far ? behind : front).push(...arm);
+    // A raised hand, or an item held at chest height or above, is shown in front of the face
+    // (the near arm when raised, any arm when showing an item) so it never hides behind the head.
+    const raised = P2[1] < T + bodyH * 0.25;
+    (raised && (held || !far) ? shown : far ? behind : front).push(...arm);
   }
 
   const headT = `translate(0 ${headY.toFixed(1)})${o.headTilt ? ` rotate(${o.headTilt.toFixed(1)})` : ''}`;
   const L = leanOf(o, f), leanT = L.angle ? `rotate(${L.angle.toFixed(1)} ${pt(L.pivot)})` : undefined;
-  return g([g([g(head.back, {transform: headT}), ...behind], {transform: leanT}), ...legNodes, g([...torso], {transform: leanT}), ...kneesUp, g([...front, g(head.front, {transform: headT})], {transform: leanT})],
+  return g([g([g(head.back, {transform: headT}), ...behind], {transform: leanT}), ...legNodes, g([...torso], {transform: leanT}), ...kneesUp, g([...front, g(head.front, {transform: headT}), ...shown], {transform: leanT})],
     {transform: look.height !== 1 ? `scale(${look.height})` : undefined});
 }
 
