@@ -1,0 +1,18 @@
+import assert from 'node:assert/strict';
+import {auditCaptions,readingSeconds} from '../src/captionQA.ts';
+const line={id:1,speaker:'Haru',ja:'財布',en:'Wallet',start:0,end:1,audio:'line.wav',mouth:[]};
+const cue={id:1,ja:'財布',en:'Wallet',start:0,end:4,keywords:[{ja:'財布',en:'Wallet'}]};
+assert.deepEqual(auditCaptions([cue],[line],10),[]);
+const codes=(cues:any[],lines:any[]=[line])=>auditCaptions(cues,lines,10).map(f=>f.code);
+assert(codes([{...cue,end:1}]).includes('reading-time'));
+assert(codes([{...cue,start:.5}]).includes('sync'));
+assert(codes([{...cue,ja:'猫'}]).includes('transcript'));
+assert(codes([{...cue,keywords:[{ja:'猫',en:'Cat'}]}]).includes('keyword'));
+assert(codes([]).includes('missing-caption'));
+assert(codes([cue,cue]).includes('duplicate'));
+assert(codes([cue,cue]).includes('timing'));
+assert(codes([{...cue,end:NaN}]).includes('timing'));
+assert(codes([cue],[line,line]).includes('duplicate-dialogue'));
+assert(codes([cue],[{...line,end:NaN}]).includes('dialogue-timing'));
+assert(readingSeconds({...cue,romaji:'one two three four five six seven eight nine ten'})>readingSeconds(cue));
+console.log('Caption QA regression tests passed');
