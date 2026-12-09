@@ -4,6 +4,7 @@ Everything used to publish Episode 1, kept so later episodes can copy the format
 
 ## Status
 - Published on YouTube by the owner on 2026-12-09 (the owner did the upload; nothing is uploaded from this repository).
+- URL: https://youtu.be/o4eA7-Z6mE8
 - Approvals before publication: Gate D (full episode), native/fluent review of the script, Haru's new voice and the recap, and owner approval of v3 (4:30) and of the final render. See PROJECT-STATUS.md.
 - Master: `out/episode1-final-1080p-v2.mp4` (not in Git). Rendered locally from commit 9177ada with `final: true`; CI run 48399128013 on the same commit passed and renders the same master as the artifact `episode1-final-1080p`. Checked: 1920×1080, audio present, 270.0 s, no DRAFT label.
 - Rebuild: see the "Render Episode 1 master candidate" step in .github/workflows/cloud-render.yml (voices, SFX, music, then `Episode1` with `final: true`).
@@ -80,11 +81,15 @@ Rendered by the `Ep1Short` composition (engine/src/shorts/) from the approved ma
 
 Audio: each Short is normalised to about -16 LUFS with engine/scripts/loudness.py (the master itself is about -29 LUFS; see docs/CHANNEL.md, Loudness).
 
-Shorts description (same for all five; replace the link):
+Shorts description (same for all five; no link, because links in Shorts descriptions aren't clickable; use "Related video" instead):
 ```
-Full story ▶ <link to Episode 1>
-Japanese listening practice for beginners: slow, clear speech with hiragana subtitles and English.
+Japanese listening practice for beginners 🎧 Slow, clear Japanese with hiragana subtitles and English. Watch the full story, "Where's My Wallet?", on the channel!
 #shorts #learnjapanese #japaneselistening #japaneseforbeginners #easyjapanese
+```
+Pinned comment on each Short:
+```
+🎬 Watch the full story here: https://youtu.be/o4eA7-Z6mE8
+Where was the wallet? Answer in Japanese! 👇
 ```
 Shorts tags: reuse the episode tags. Link each Short to the full episode with YouTube's "Related video" field.
 
