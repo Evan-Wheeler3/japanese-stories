@@ -76,14 +76,14 @@ export function recapSpeech(storyDur: (id: number) => number, voice?: Voice): [n
 const floor = (x0: number, x1: number, y = 0) => h('ellipse', {cx: (x0 + x1) / 2, cy: y + 10, rx: (x1 - x0) / 2, ry: 14, fill: 'rgba(90,60,40,0.12)'});
 const shown = (n: SvgNode) => g(outlined([n], 1));
 const ILLUSTRATION: Record<IllusName, {box: [number, number, number, number]; nodes: () => SvgNode[]}> = {
-  wallet: {box: [-75, -62, 150, 124], nodes: () => [shown(drawWallet())]},
-  keys: {box: [-42, -48, 84, 84], nodes: () => [shown(drawKeys())]},
+  wallet: {box: [-170, -140, 340, 280], nodes: () => [shown(g([drawWallet()], {transform: 'scale(2.6)'}))]},
+  keys: {box: [-170, -190, 340, 340], nodes: () => [shown(g([drawKeys()], {transform: 'translate(-30 0) scale(4.6)'}))]},
   desk: {box: [680, -440, 440, 470], nodes: () => [floor(700, 1100), shown(drawDesk())]},
   chair: {box: [620, -370, 280, 400], nodes: () => [floor(670, 850), shown(drawChair('all'))]},
   bag: {box: [-120, -260, 240, 290], nodes: () => [floor(-90, 90), shown(drawBag(0, 0))]},
   blanket: {box: [-940, -150, 420, 230], nodes: () => [shown(drawBlanket())]},
   on: {box: [-940, -330, 420, 410], nodes: () => [drawBlanket(), g([shown(drawCat({pose: 'sit', turn: 15, expr: 'happy'}))], {transform: 'translate(-730 2)'})]},
-  under: {box: [-940, -150, 420, 230], nodes: () => [g([shown(drawWallet())], {transform: 'translate(-572 18) rotate(-8) scale(1.15)'}), drawBlanket()]},
+  under: {box: [-940, -150, 450, 230], nodes: () => [g([shown(drawWallet())], {transform: 'translate(-572 18) rotate(-8) scale(1.15)'}), drawBlanket()]},
   inside: {box: [-125, -270, 250, 300], nodes: () => [floor(-90, 90), g([shown(drawNotebook())], {transform: 'translate(-10 -150) rotate(-75) scale(1.4)'}), drawBag(1, 0)]},
   where: {box: [-230, -HUMAN_HEIGHT - 60, 460, HUMAN_HEIGHT + 90], nodes: () => [floor(-90, 90), drawHuman('haru', {turn: -20, expr: 'worried', headTilt: 8}),
     label('?', {x: 150, y: -HUMAN_HEIGHT + 60, 'font-size': 170, 'font-weight': 900, 'font-family': 'sans-serif', fill: '#5B8DEF'}), label('?', {x: -190, y: -HUMAN_HEIGHT + 150, 'font-size': 110, 'font-weight': 900, 'font-family': 'sans-serif', fill: '#8ED8FF'})]},

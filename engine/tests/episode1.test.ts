@@ -69,3 +69,41 @@ if (process.env.EP1_TIMING) {
   voiced = 'voiced timing checked';
 }
 console.log(`episode 1 tests passed (${voiced}; ${findings.length} warnings: ${findings.map(f => f.code).join(', ') || 'none'})`);
+
+// ---------- recap (after the story) ----------
+{
+  const {WORDS, RECAP_TITLE, PHRASE_IDS, QUIZ, CARD_LEN, PHRASE_LEN, QUIZ_LEN, QUIZ_THINK, WORD_VOICE_AT, PHRASE_VOICE_AT, RECAP_LEN, recapState, recapSpeech, illustrationSvg, wordSeconds} = await import('../src/episode/recap.ts');
+  const {musicGain, MUSIC, TOTAL} = await import('../src/episode/mix.ts');
+  const recapDraft = JSON.parse(readFileSync(new URL('../../episodes/001-missing-wallet/recap.kana-draft.json', import.meta.url), 'utf8'));
+  assert.deepEqual(WORDS.map(w => [w.id, w.jaRuby, w.en]), recapDraft.lines.map((l: {id: number; jaRuby: string; en: string}) => [l.id, l.jaRuby, l.en]), 'recap words match recap.kana-draft.json');
+  assert.equal(RECAP_TITLE.ja, recapDraft.onScreen[0].ja);
+  for (const w of WORDS) assert.deepEqual(checkKanji(w.jaRuby, w.ja), [], `recap word ${w.id} breaks the kanji policy`);
+  // each card leaves time to repeat; quiz answers are recap words; phrases are story lines
+  for (const q of QUIZ) assert(q.choices.includes(q.answer) && q.choices.every(id => WORDS.some(w => w.id === id)));
+  for (const id of PHRASE_IDS) assert(CUES.some(c => c.id === id));
+  assert(RECAP_LEN > 60 && RECAP_LEN < 80, `recap length ${RECAP_LEN}`);
+  for (const w of WORDS) assert(!/NaN|undefined/.test(illustrationSvg(w.illus, 600, 560)), `illustration ${w.illus}`);
+  for (let r = 0; r < RECAP_LEN; r += 0.25) assert(recapState(r).kind);
+  const storyDur = (id: number, voice?: Parameters<typeof speechEnd>[1]) => { const c = CUES.find(x => x.id === id)!; return speechEnd(c, voice) - c.speech; };
+  const checkFits = (voice?: Parameters<typeof speechEnd>[1], recapVoice?: Parameters<typeof wordSeconds>[1]) => {
+    for (const w of WORDS) assert(WORD_VOICE_AT + wordSeconds(w.id, recapVoice) + 0.25 + 1.5 <= CARD_LEN, `card ${w.id}: too little time to repeat`);
+    for (const id of PHRASE_IDS) { const d = storyDur(id, voice); assert(PHRASE_VOICE_AT + d + 0.4 + Math.max(2, d) <= PHRASE_LEN, `phrase ${id}: too little time to repeat`); }
+    for (const q of QUIZ) assert(QUIZ_THINK + 0.1 + wordSeconds(q.answer, recapVoice) <= QUIZ_LEN - 0.3, 'quiz answer fits');
+  };
+  checkFits();
+  // music: quiet, lower under speech, silent at the very start and end
+  const speech = recapSpeech(id => storyDur(id)).map(([a, b]) => [a + DURATION, b + DURATION] as [number, number]);
+  const mid = (speech[0][0] + speech[0][1]) / 2;
+  assert(Math.abs(musicGain(mid, speech) - MUSIC.duck) < 1e-6, 'music ducks under speech');
+  assert(Math.abs(musicGain(DURATION + 1.0, speech) - MUSIC.base) < 1e-6, 'music at base level between lines');
+  assert.equal(musicGain(0, speech), 0); assert(musicGain(TOTAL, speech) < 1e-6);
+  if (process.env.EP1_TIMING && process.env.EP1_RECAP_TIMING) {
+    const voice = voiceFromTiming(JSON.parse(readFileSync(process.env.EP1_TIMING, 'utf8')))!;
+    const recapVoice = voiceFromTiming(JSON.parse(readFileSync(process.env.EP1_RECAP_TIMING, 'utf8')))!;
+    for (const w of WORDS) assert.equal(recapVoice[w.id]?.spoken, w.jaRuby.replace(/\{([^{}|]+)\|([^{}|]+)\}/g, '$2'), `recap word ${w.id} reading`);
+    checkFits(voice, recapVoice);
+    console.log('recap voiced timing checked');
+  }
+  void QUIZ_LEN;
+  console.log(`recap tests passed (${RECAP_LEN.toFixed(1)} s)`);
+}
