@@ -4,11 +4,11 @@
 - Landscape Remotion engine compiles on GitHub-hosted runners.
 - 15-second silent and voiced previews rendered; VOICEVOX generated all 33 draft dialogue lines.
 - Standalone MP4 release publication succeeded in run 48123574649: https://github.com/Evan-Wheeler3/japanese-stories/releases/tag/render-48123574649-1
-- Five-worker full render and stitching configured, not yet verified.
+- Phase 22: GitHub Actions run 48204591778 completed successfully: preview/typecheck/caption regression, all five one-minute render workers, stitch and standalone full MP4 publication. https://github.com/Evan-Wheeler3/japanese-stories/actions/runs/48204591778 . Technical workflow success only; independent playback and human approvals remain pending.
 - Owner considers preview a good starting point but animation quality lackluster. No creative approval for production.
 
 ## Next
-- Codex: build learning-edition assembly and technical QA, verify full render workflow, preserve reusable infrastructure.
+- Codex: Phase 23 audio mixing next, then Phase 24 reusable episode generation, Phase 25 automated QC, Phase 26 Claude handoff. Require successful checks before advancing.
 - Claude: overhaul representative 30-second sequence using docs/LEARNING-VISUAL-DIRECTION.md, then obtain owner approval before scaling.
 - Fluent Japanese script/audio review, voice rights and attribution, reading-time review and final publication approval remain pending.
 - Existing test video remains unchanged. Original prototype migration not verified. Repository is public; do not commit private recordings or secrets.
