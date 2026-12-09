@@ -12,3 +12,4 @@ voices/private/
 .DS_Store
 engine/public/audio/
 engine/public/sfx/
+engine/public/music/

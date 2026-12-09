@@ -1,0 +1,113 @@
+{
+  "status": "draft-needs-fluent-review",
+  "timing": "one word per card; start/end are a generous window for build_episode.py, not scene times",
+  "note": "Episode 1 recap (after the story): Yui says each target word once on its card, followed by a pause for the learner to repeat it. On-screen recap text also includes the title ふくしゅう (Review) and quiz choices made from these words. Same kana-first and furigana rules as the story.",
+  "onScreen": [
+    {
+      "ja": "ふくしゅう",
+      "en": "Review"
+    }
+  ],
+  "lines": [
+    {
+      "id": 101,
+      "start": 0,
+      "end": 10,
+      "speaker": "Yui",
+      "ja": "さいふ",
+      "jaRuby": "さいふ",
+      "en": "wallet",
+      "action": "Recap keyword card"
+    },
+    {
+      "id": 102,
+      "start": 0,
+      "end": 10,
+      "speaker": "Yui",
+      "ja": "かぎ",
+      "jaRuby": "かぎ",
+      "en": "keys",
+      "action": "Recap keyword card"
+    },
+    {
+      "id": 103,
+      "start": 0,
+      "end": 10,
+      "speaker": "Yui",
+      "ja": "つくえ",
+      "jaRuby": "つくえ",
+      "en": "desk",
+      "action": "Recap keyword card"
+    },
+    {
+      "id": 104,
+      "start": 0,
+      "end": 10,
+      "speaker": "Yui",
+      "ja": "いす",
+      "jaRuby": "いす",
+      "en": "chair",
+      "action": "Recap keyword card"
+    },
+    {
+      "id": 105,
+      "start": 0,
+      "end": 10,
+      "speaker": "Yui",
+      "ja": "かばん",
+      "jaRuby": "かばん",
+      "en": "bag",
+      "action": "Recap keyword card"
+    },
+    {
+      "id": 106,
+      "start": 0,
+      "end": 10,
+      "speaker": "Yui",
+      "ja": "もうふ",
+      "jaRuby": "もうふ",
+      "en": "blanket",
+      "action": "Recap keyword card"
+    },
+    {
+      "id": 107,
+      "start": 0,
+      "end": 10,
+      "speaker": "Yui",
+      "ja": "上",
+      "jaRuby": "{上|うえ}",
+      "en": "on / above",
+      "action": "Recap keyword card"
+    },
+    {
+      "id": 108,
+      "start": 0,
+      "end": 10,
+      "speaker": "Yui",
+      "ja": "下",
+      "jaRuby": "{下|した}",
+      "en": "under / below",
+      "action": "Recap keyword card"
+    },
+    {
+      "id": 109,
+      "start": 0,
+      "end": 10,
+      "speaker": "Yui",
+      "ja": "中",
+      "jaRuby": "{中|なか}",
+      "en": "inside",
+      "action": "Recap keyword card"
+    },
+    {
+      "id": 110,
+      "start": 0,
+      "end": 10,
+      "speaker": "Yui",
+      "ja": "どこ",
+      "jaRuby": "どこ",
+      "en": "where?",
+      "action": "Recap keyword card"
+    }
+  ]
+}
