@@ -148,7 +148,7 @@ Each row lists:
   - SVG validity on every 5th frame
   - voiced timing, when `EP1_TIMING` is set
 - **Preview:** `out/episode1-voiced-540p.mp4`, a draft rendered locally. CI uploads it as the `episode1-voiced-preview` artifact.
-- **Gate D for the full episode: pending owner review.**
+- **Gate D for the full episode: approved by the owner on 2026-12-09** for the preview at commit 4904a09 (CI run 48353102985). This is creative approval of the animation only. Fluent Japanese review of the script and audio, confirmation of 玄野武宏's voice terms, and publication approval are still pending.
 
 ## Acceptance
 Owner review of this plan. Then, after animation, Gate D review of a full-episode preview, using the same criteria as the cat-clue sequence: readable captions; purposeful movement with no static staging; camera that helps; outlines only on the named object. Native or fluent Japanese review of the script and audio, voice licence confirmation and publication approval remain separate gates.
