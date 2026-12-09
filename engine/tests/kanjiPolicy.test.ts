@@ -20,4 +20,8 @@ const script=JSON.parse(readFileSync(new URL('../../episodes/001-missing-wallet/
 assert.equal(script.lines.length,33);
 for(const l of script.lines)assert.deepEqual(checkKanji(l.jaRuby,l.ja),[],`line ${l.id}: ${l.jaRuby}`);
 for(const w of script.targetVocabulary)assert.deepEqual(checkKanji(w),[],w);
+// Episode 2 draft: same policy.
+const ep2=JSON.parse(readFileSync(new URL('../../episodes/002-convenience-store/dialogue.kana-draft.json',import.meta.url),'utf8'));
+for(const l of ep2.lines)assert.deepEqual(checkKanji(l.jaRuby,l.ja),[],`ep2 line ${l.id}: ${l.jaRuby}`);
+for(const w of [...ep2.targetVocabulary,...ep2.review])assert.deepEqual(checkKanji(w),[],w);
 console.log('Kanji policy regression tests passed');

@@ -35,3 +35,4 @@
 - Initial 3-second short bilingual cue baseline is a proposed QA starting point, not a fixed owner-approved threshold.
 
 - Owner clarified that learning editions have no fixed 17-minute runtime. Use flexible segment selection and timing; no artificial padding.
+- 2026-12-09: Episode 2 started. The owner chose the convenience-store story (いくらですか？ / How Much Is It?). Draft brief, kana-first script (24 lines) and review sheet in episodes/002-convenience-store/; the kanji test now checks the Episode 2 draft. Awaiting Gate A: native/fluent script review and owner approval. Proposal in the brief: Yui is the clerk (no new voice or licence needed).
