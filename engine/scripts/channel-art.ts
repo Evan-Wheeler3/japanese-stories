@@ -45,15 +45,14 @@ async function shot(name: string, w: number, hgt: number, body: string) {
   const H = haru(20.6);                                     // the story moment: pocket pulled out, surprised
   const pull = arm(34, 18, -8, -8, 'grip');
   const haruNode = drawHuman('haru', {...H.o, turn: 15, expr: 'surprised', walk: 0, crouch: 0, lean: 0, headTurn: 15, headTilt: -6, mouth: 'o', pocketOut: 1, pose: {left: pull, right: pull}});
-  const box = [-230, -470, 460, 500];
+  const box = [-250, -530, 500, 560];
   await shot('thumbnail', 1280, 720, `
     <div style="position:absolute;inset:0">${room([300, -1000, 1600, 900], 1280, 720, 6)}</div>
     <div style="position:absolute;inset:0;background:rgba(252,235,210,0.35)"></div>
-    <div style="position:absolute;left:-30px;top:20px;width:620px;height:700px">${svg(box, [haruNode], 620, 700)}</div>
+    <div style="position:absolute;left:-20px;top:0px;width:600px;height:720px">${svg(box, [haruNode], 600, 720)}</div>
     <div style="position:absolute;right:120px;bottom:-5px;width:400px;height:280px">${svg([-940, -330, 430, 460], momoUnder(), 400, 280)}</div>
-    <div style="position:absolute;left:560px;top:120px;transform:rotate(-3deg)">${text('さいふが<br>ない！', 150, '#FFFFFF', '#2B2440', 22)}</div>
-    <div style="position:absolute;left:575px;top:470px">${text("Where's my wallet?", 58, '#FFD23F', '#2B2440', 12)}</div>
-    <div style="position:absolute;left:30px;top:28px;background:${BLUE};color:#fff;font-family:${JA};font-weight:900;font-size:40px;padding:10px 26px;border-radius:999px;box-shadow:0 6px 0 #3E6BC8">Easy Japanese</div>
+    <div style="position:absolute;left:560px;top:70px;transform:rotate(-3deg)">${text("WHERE'S<br>MY<br>WALLET?", 128, '#FFD23F', '#2B2440', 22)}</div>
+    <div style="position:absolute;left:590px;top:500px">${text('さいふ', 60, '#FFFFFF', '#2B2440', 12)}</div>
   `);
 }
 
@@ -75,12 +74,12 @@ async function shot(name: string, w: number, hgt: number, body: string) {
   await shot('banner', 2560, 1440, `
     <div style="position:absolute;inset:0">${room([-300, -1150, 2400, 1350], 2560, 1440, 3)}</div>
     <div style="position:absolute;inset:0;background:rgba(252,235,210,0.45)"></div>
-    <div style="position:absolute;left:${safeL}px;top:${safeT}px;width:400px;height:423px">${svg([-180, -480, 560, 500], [g([haruWave], {transform: 'translate(-20 0)'}), g([yui], {transform: 'translate(220 0)'})], 400, 423)}</div>
+    <div style="position:absolute;left:${safeL}px;top:${safeT}px;width:400px;height:423px">${svg([-210, -570, 600, 600], [g([haruWave], {transform: 'translate(-20 0)'}), g([yui], {transform: 'translate(220 0)'})], 400, 423)}</div>
     <div style="position:absolute;left:${safeL + 1546 - 360}px;top:${safeT + 90}px;width:360px;height:330px">${svg([-940, -330, 430, 400], momoBlanket, 360, 330)}</div>
     <div style="position:absolute;left:${safeL + 400}px;width:${1546 - 760}px;top:${safeT}px;height:423px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px">
       <div style="background:${CREAM};border-radius:40px;padding:26px 54px;box-shadow:0 14px 40px rgba(58,53,50,0.25);text-align:center">
         ${text(NAME, 84, INK, INK, 0)}
-        <div style="font-family:${JA};font-weight:700;font-size:34px;color:${BLUE};margin-top:12px">Learn Japanese through short stories<br>やさしいにほんご</div>
+        <div style="font-family:${JA};font-weight:900;font-size:48px;color:${BLUE};margin-top:14px">Learn Japanese with stories</div>
       </div>
     </div>
   `);
