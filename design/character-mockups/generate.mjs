@@ -110,6 +110,25 @@ const STYLES = [
   },
 ];
 
+// Round 2: owner chose C bodies with D heads. Variants differ only in outlines.
+const byId = id => STYLES.find(st => st.id === id);
+function hybrid(id, name, blurb, headStroke, bodyStroke) {
+  const C = byId('c'), D = byId('d');
+  const mix = key => ({...C.pal[key], skin: D.pal[key].skin, hair: D.pal[key].hair, eye: D.pal[key].eye});
+  return {
+    ...C, id, name, blurb, stroke: bodyStroke,
+    headStyle: {head: D.head, eye: D.eye, brows: true, blush: true, nose: false, mouthW: D.mouthW, mouthY: D.mouthY, browW: D.browW, soft: true, stroke: headStroke},
+    pal: {haru: mix('haru'), yui: mix('yui'), momo: {...C.pal.momo, eye: D.pal.momo.eye}},
+  };
+}
+const HYBRIDS = [
+  hybrid('f1', 'C body + D head', ['Paper Cut bodies and colours, Big Face heads.', 'Variant 1: outlines on heads only, flat bodies.'], byId('d').stroke, null),
+  hybrid('f2', 'C body + D head, no outlines', ['Paper Cut bodies and colours, Big Face heads.', 'Variant 2: no outlines anywhere; flattest and most consistent with C.'], null, null),
+  hybrid('f3', 'C body + D head, all outlined', ['Paper Cut bodies and colours, Big Face heads.', 'Variant 3: thin warm outlines on everything; most consistent with D.'], byId('d').stroke, byId('d').stroke),
+];
+/** Style used for heads and faces (differs from the body style in hybrids). */
+const hs = st => st.headStyle ? {...st, ...st.headStyle} : st;
+
 const CHARS = {
   haru: {name: 'Haru', hair: 'spiky', skirt: false, detail: 'pocket', height: 1, wave: true},
   yui: {name: 'Yui', hair: 'bob', skirt: true, detail: 'collar', height: 0.93, wave: false},
@@ -206,11 +225,11 @@ function bodyPath(st, top, bottom) {
   if (shape === 'trapezoid') return roundedPoly([[-w * 0.38, top], [w * 0.38, top], [w / 2, bottom], [-w / 2, bottom]], 22);
   return roundedPoly([[-w / 2, top], [w / 2, top], [w / 2, bottom], [-w / 2, bottom]], 18);
 }
-function characterHeight(st) { return st.legH - 10 + st.body.h + st.neck + st.head.ry * 1.82 + st.head.ry * 0.3; }
+function characterHeight(st) { return st.legH - 10 + st.body.h + st.neck + hs(st).head.ry * 2.12; }
 function character(st, key, expr = 'neutral') {
   const ch = CHARS[key], pal = st.pal[key], {w, h} = st.body, A = st.arm;
-  const bottom = -st.legH + 10, top = bottom - h, headY = top - st.neck - st.head.ry * 0.82;
-  const H = head(st, pal, ch, expr);
+  const bottom = -st.legH + 10, top = bottom - h, headY = top - st.neck - hs(st).head.ry * 0.82;
+  const H = head(hs(st), pal, ch, expr);
   let s = g(H.back, {transform: `translate(0 ${n(headY)})`});
   // legs and shoes
   const lx = w * 0.2;
@@ -223,7 +242,7 @@ function character(st, key, expr = 'neutral') {
   if (ch.skirt) s += el('path', paint(st, pal.skirt, {d: roundedPoly([[-w * 0.47, bottom - h * 0.42], [w * 0.47, bottom - h * 0.42], [w * 0.62, bottom + st.legH * 0.3], [-w * 0.62, bottom + st.legH * 0.3]], 14)}));
   if (ch.detail === 'pocket') s += el('rect', {x: n(w * 0.1), y: n(top + h * 0.22), width: n(w * 0.2), height: n(w * 0.18), rx: 5, fill: pal.dark});
   if (ch.detail === 'collar') for (const sx of [-1, 1]) s += el('path', paint(st, '#FFFDF7', {d: roundedPoly([[0, top + 2], [sx * w * 0.28, top + 2], [sx * w * 0.12, top + h * 0.2]], 6)}));
-  if (st.neck) s += el('rect', {x: n(-st.head.rx * 0.18), y: n(top - st.neck - 6), width: n(st.head.rx * 0.36), height: st.neck + 12, rx: 6, fill: pal.skin});
+  if (st.neck) s += el('rect', {x: n(-hs(st).head.rx * 0.18), y: n(top - st.neck - 6), width: n(hs(st).head.rx * 0.36), height: st.neck + 12, rx: 6, fill: pal.skin});
   // arms: angle 0 = straight down, positive = outward
   const sxw = st.body.shape === 'trapezoid' ? w * 0.38 : w / 2;
   for (const sx of [-1, 1]) {
@@ -271,7 +290,7 @@ function momo(st) {
   for (const sx of [-1, 1]) s += el('path', {d: `M${n(sx * bx * 0.95)},${n(-by * 1.25)} Q${n(sx * bx * 0.7)},${n(-by * 1.1)} ${n(sx * bx * 0.85)},${n(-by * 0.9)}`, fill: 'none', stroke: pal.stripe, 'stroke-width': 7, 'stroke-linecap': 'round'});
   s += el('ellipse', {cx: 0, cy: n(-by * 0.85), rx: n(bx * 0.52), ry: n(by * 0.66), fill: pal.belly});
   for (const sx of [-1, 1]) s += el('ellipse', paint(st, pal.belly, {cx: n(sx * bx * 0.34), cy: -10, rx: 22, ry: 13}));
-  s += g(catHead(st, pal, 'neutral'), {transform: `translate(0 ${n(-by * 2 - 40)})`});
+  s += g(catHead(hs(st), pal, 'neutral'), {transform: `translate(0 ${n(-by * 2 - 40)})`});
   return s;
 }
 
@@ -284,10 +303,10 @@ function lineup(st) {
   const scale = 590 / characterHeight(st), filter = st.paper ? 'url(#paper)' : undefined;
   let s = el('rect', {x: 40, y: 200, width: 1020, height: 840, rx: 36, fill: st.panel});
   s += el('ellipse', {cx: 550, cy: 935, rx: 470, ry: 26, fill: '#000', opacity: 0.06});
-  s += g(character(st, 'haru'), {transform: `translate(235 935) scale(${n(scale * 100) / 100})`, filter});
+  s += g(character(st, 'haru'), {transform: `translate(260 935) scale(${n(scale * 100) / 100})`, filter});
   s += g(character(st, 'yui'), {transform: `translate(575 935) scale(${n(scale * CHARS.yui.height * 100) / 100})`, filter});
   s += g(momo(st), {transform: `translate(885 935) scale(${n(Math.min(1.25, scale * 1.15) * 100) / 100})`, filter});
-  for (const [x, label] of [[235, 'Haru'], [575, 'Yui'], [885, 'Momo']]) s += text(x, 1000, 30, label, 'text-anchor="middle" font-weight="bold"');
+  for (const [x, label] of [[260, 'Haru'], [575, 'Yui'], [885, 'Momo']]) s += text(x, 1000, 30, label, 'text-anchor="middle" font-weight="bold"');
   return s;
 }
 function sheet(st) {
@@ -302,10 +321,25 @@ function sheet(st) {
   for (const [key, y] of rows) {
     EXPRESSIONS.forEach((e, i) => {
       const x = 1200 + i * 186, filter = st.paper ? 'url(#paper)' : undefined;
-      if (key === 'momo') s += g(catHead(st, st.pal.momo, e), {transform: `translate(${x} ${y + 10}) scale(0.82)`, filter});
-      else { const H = head(st, st.pal[key], CHARS[key], e), k = 74 / st.head.rx; s += g(H.back + H.front, {transform: `translate(${x} ${y}) scale(${n(k * 100) / 100})`, filter}); }
+      if (key === 'momo') s += g(catHead(hs(st), st.pal.momo, e), {transform: `translate(${x} ${y + 10}) scale(0.82)`, filter});
+      else { const H = head(hs(st), st.pal[key], CHARS[key], e), k = 74 / hs(st).head.rx; s += g(H.back + H.front, {transform: `translate(${x} ${y}) scale(${n(k * 100) / 100})`, filter}); }
     });
   }
+  return s + '</svg>';
+}
+function overview2() {
+  let s = `<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" id="round2">${defs}`;
+  s += el('rect', {width: 1920, height: 1080, fill: '#FAF6F0'});
+  s += text(60, 90, 52, 'Round 2 · C body + D head', 'font-weight="bold"') + text(60, 138, 28, 'Same design; the three versions differ only in outlines.');
+  HYBRIDS.forEach((st, i) => {
+    const cx = 30 + i * 630, cy = 220;
+    s += el('rect', {x: cx, y: cy, width: 610, height: 820, rx: 28, fill: st.bg, stroke: '#E3D9CC', 'stroke-width': 2});
+    s += g(lineup(st), {transform: `translate(${cx - 10} ${cy - 85}) scale(0.58)`});
+    const H = head(hs(st), st.pal.haru, CHARS.haru, 'happy'), Y = head(hs(st), st.pal.yui, CHARS.yui, 'surprised'), k = 1.05;
+    s += g(H.back + H.front, {transform: `translate(${cx + 170} ${cy + 680}) scale(${k})`, filter: 'url(#paper)'});
+    s += g(Y.back + Y.front, {transform: `translate(${cx + 440} ${cy + 680}) scale(${k})`, filter: 'url(#paper)'});
+    s += text(cx + 30, cy + 56, 34, ['1 · heads outlined', '2 · no outlines', '3 · all outlined'][i], 'font-weight="bold"');
+  });
   return s + '</svg>';
 }
 function overview() {
@@ -325,7 +359,7 @@ function overview() {
 
 // ---------- output ----------
 mkdirSync(OUT, {recursive: true});
-const svgs = [['overview', overview()], ...STYLES.map(st => [`option-${st.id}`, sheet(st)])];
+const svgs = [['overview', overview()], ...STYLES.map(st => [`option-${st.id}`, sheet(st)]), ['round2', overview2()], ...HYBRIDS.map(st => [`option-${st.id}`, sheet(st)])];
 writeFileSync(`${OUT}/index.html`, `<!doctype html><meta charset="utf-8"><title>Character mockups</title><body style="margin:0;background:#ddd">${svgs.map(([, svg]) => `<div style="margin:0 0 20px">${svg}</div>`).join('')}</body>`);
 for (const [id, svg] of svgs) writeFileSync(`${OUT}/${id}.svg`, svg);
 
