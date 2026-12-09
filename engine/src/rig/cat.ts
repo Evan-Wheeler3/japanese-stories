@@ -33,7 +33,7 @@ function catEye(eyeColor: string, expr: Expression, blink = 0): SvgNode[] {
   ];
 }
 
-export type CatOptions = {turn?: number; headTurn?: number; headTilt?: number; expr?: Expression; blink?: number; pose?: 'sit' | 'stand'; walkPhase?: number; walk?: number};
+export type CatOptions = {carry?: SvgNode[]; turn?: number; headTurn?: number; headTilt?: number; expr?: Expression; blink?: number; pose?: 'sit' | 'stand'; walkPhase?: number; walk?: number};
 
 export function drawCat(o: CatOptions = {}): SvgNode {
   if (o.pose === 'stand') return drawStandingCat(o);
@@ -68,7 +68,7 @@ export function drawCat(o: CatOptions = {}): SvgNode {
   for (const p of paws) if (c > -0.5) nodes.push(h('ellipse', {cx: p.x, cy: -10, rx: 22 * Math.max(0.6, Math.abs(c)) + 8 * Math.abs(s), ry: 13, fill: pal.belly}));
   if (tailInFront) nodes.push(tailNode);
 
-  const head = catHead(headTurn ?? turn, expr, blink);
+  const head = [...catHead(headTurn ?? turn, expr, blink), ...carried(o.carry, headTurn ?? turn)];
   nodes.push(g(head, {transform: `translate(${rot(0, HEAD_Z).x.toFixed(1)} ${HEAD_Y})${headTilt ? ` rotate(${headTilt.toFixed(1)})` : ''}`}));
   return g(nodes, {transform: `scale(${CAT_SCALE})`});
 }
@@ -140,7 +140,14 @@ function drawStandingCat(o: CatOptions): SvgNode {
   }
   items.push({z: 0, node: g(body)});
   const hp = rot(0, SB.z * 1.0);
-  items.push({z: hp.z, node: g(catHead(headTurn ?? turn, expr, blink), {transform: `translate(${hp.x.toFixed(1)} ${(SB.cy - 70 - bob).toFixed(1)})${headTilt ? ` rotate(${headTilt.toFixed(1)})` : ''}`})});
+  items.push({z: hp.z, node: g([...catHead(headTurn ?? turn, expr, blink), ...carried(o.carry, headTurn ?? turn)], {transform: `translate(${hp.x.toFixed(1)} ${(SB.cy - 70 - bob).toFixed(1)})${headTilt ? ` rotate(${headTilt.toFixed(1)})` : ''}`})});
   items.sort((a, b) => a.z - b.z);
   return g(items.map(i => i.node), {transform: `scale(${CAT_SCALE})`});
+}
+
+/** An item held in the mouth, placed under the nose in head coordinates (scaled back up from CAT_SCALE). */
+function carried(item: SvgNode[] | undefined, turn: number): SvgNode[] {
+  if (!item) return [];
+  const p = headPoint(0, R * 0.55, turn);
+  return [g(item, {transform: `translate(${pt([p.x, R * 0.62])}) scale(${(0.62 / CAT_SCALE).toFixed(3)})`})];
 }

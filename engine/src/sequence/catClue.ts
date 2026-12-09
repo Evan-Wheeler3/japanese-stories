@@ -5,7 +5,7 @@ import {h, g, toSvg, type SvgNode} from '../rig/svg.ts';
 import {lerp, pt, type P} from '../rig/geometry.ts';
 import {drawHuman, handPosition, type ArmPose, type HumanOptions, type Pose, RELAXED} from '../rig/body.ts';
 import {drawCat, type CatOptions} from '../rig/cat.ts';
-import {drawBlanket, drawWallet, highlightFilter, outlined, BLANKET} from '../rig/props.ts';
+import {drawBlanket, drawWallet, drawDesk, drawChair, highlightFilter, outlined, BLANKET} from '../rig/props.ts';
 import {drawRoom, contactShadow} from '../rig/set.ts';
 import {CAT_SCALE, type HumanKey} from '../rig/style.ts';
 import type {Expression, MouthShape} from '../rig/head.ts';
@@ -15,8 +15,8 @@ import {plainText, readingText} from '../kanjiPolicy.ts';
 export const FPS = 30, DURATION = 33.5;
 
 // ---------- timing helpers ----------
-const smoother = (v: number) => { const t = Math.min(1, Math.max(0, v)); return t * t * t * (t * (t * 6 - 15) + 10); };
-type Keys = [number, number][];
+export const smoother = (v: number) => { const t = Math.min(1, Math.max(0, v)); return t * t * t * (t * (t * 6 - 15) + 10); };
+export type Keys = [number, number][];
 /** Eased keyframes: [time, value] pairs in time order. */
 export function k(t: number, keys: Keys): number {
   if (t <= keys[0][0]) return keys[0][1];
@@ -27,23 +27,23 @@ export function k(t: number, keys: Keys): number {
   return keys[keys.length - 1][1];
 }
 /** Held values: the last key at or before t. */
-function step<T>(t: number, keys: [number, T][]): T {
+export function step<T>(t: number, keys: [number, T][]): T {
   let v = keys[0][1];
   for (const [tk, val] of keys) if (t >= tk) v = val;
   return v;
 }
 /** Walk blend from horizontal speed, sampled from the position track. */
-function walking(t: number, keys: Keys, full = 90): number {
+export function walking(t: number, keys: Keys, full = 90): number {
   const v = Math.abs(k(t + 0.05, keys) - k(t - 0.05, keys)) / 0.1;
   return Math.min(1, v / full);
 }
-function blinkAt(t: number, offset: number, every = 3.3): number {
+export function blinkAt(t: number, offset: number, every = 3.3): number {
   const local = (t + offset) % every;
   return local < 0.16 ? 1 - Math.abs(local - 0.08) / 0.08 : 0;
 }
 
 // ---------- script ----------
-export type Keyword = {ja: string; en: string; reading?: string; target?: 'blanket' | 'wallet'};
+export type Keyword = {ja: string; en: string; reading?: string; target?: string};
 export type Cue = {id: number; speaker: 'Haru' | 'Yui'; jaRuby: string; ja: string; en: string; start: number; end: number; speech: number; keywords: Keyword[]};
 const cue = (id: number, speaker: Cue['speaker'], jaRuby: string, en: string, start: number, end: number, speech: number, keywords: Keyword[]): Cue =>
   ({id, speaker, jaRuby, ja: plainText(jaRuby), en, start, end, speech, keywords});
@@ -76,11 +76,14 @@ export function wordTime(c: Cue, kw: Keyword, voice?: Voice): number {
   return c.speech + wordOffset(reading, word);
 }
 /** Outline strength for an object: fades in when its word is spoken and out when the caption ends. */
-export function highlight(t: number, target: 'blanket' | 'wallet', voice?: Voice): number {
+export function highlight(t: number, target: string, voice?: Voice, cues: Cue[] = CUES): number {
   let v = 0;
-  for (const c of CUES) for (const kw of c.keywords) if (kw.target === target) {
+  for (const c of cues) for (const kw of c.keywords) if (kw.target === target) {
+    // on from the spoken word; off at the next outlined word in the same cue (one object at a time) or the caption's end
     const on = wordTime(c, kw, voice);
-    if (t >= on - 0.05 && t <= c.end + 0.3) v = Math.max(v, Math.min(1, (t - on + 0.05) / 0.25, (c.end + 0.3 - t) / 0.3));
+    const next = c.keywords.filter(o => o.target && o.target !== target).map(o => wordTime(c, o, voice)).filter(w => w > on).sort((a, b) => a - b)[0];
+    const off = next ?? c.end + 0.3;
+    if (t >= on - 0.05 && t <= off) v = Math.max(v, Math.min(1, (t - on + 0.05) / 0.25, (off - t) / 0.3));
   }
   return v;
 }
@@ -93,9 +96,9 @@ function mouthFor(speaker: Cue['speaker'], t: number, voice?: Voice): MouthShape
 }
 
 // ---------- poses ----------
-const arm = (upper: number, fore: number, swing = 0, foreSwing = swing, hand: ArmPose['hand'] = 'rest'): ArmPose => ({upper, fore, swing, foreSwing, hand});
-const REST = RELAXED.right;
-const POSES = {
+export const arm = (upper: number, fore: number, swing = 0, foreSwing = swing, hand: ArmPose['hand'] = 'rest'): ArmPose => ({upper, fore, swing, foreSwing, hand});
+export const REST = RELAXED.right;
+export const POSES = {
   rest: REST,
   ask: arm(22, 40, 55, 95, 'open'),
   pointDown: arm(8, 6, 58, 62, 'point'),
@@ -107,24 +110,24 @@ const POSES = {
   cheer: arm(38, 150, 15, 15, 'open'),
   hip: arm(28, -30, -10, 40, 'fist'),
 };
-type PoseName = keyof typeof POSES;
-function mixArm(a: ArmPose, b: ArmPose, m: number): ArmPose {
+export type PoseName = keyof typeof POSES;
+export function mixArm(a: ArmPose, b: ArmPose, m: number): ArmPose {
   return {upper: lerp(a.upper, b.upper, m), fore: lerp(a.fore, b.fore, m), swing: lerp(a.swing ?? 0, b.swing ?? 0, m), foreSwing: lerp(a.foreSwing ?? a.swing ?? 0, b.foreSwing ?? b.swing ?? 0, m), hand: m < 0.5 ? a.hand : b.hand};
 }
 /** Arm pose from a list of [time, pose] keys, blending over `blend` seconds after each key. */
-function armAt(t: number, keys: [number, PoseName][], blend = 0.45): ArmPose {
+export function armAt(t: number, keys: [number, PoseName][], blend = 0.45): ArmPose {
   let prev: ArmPose = POSES[keys[0][1]], cur = prev, since = Infinity;
   for (const [tk, name] of keys) if (t >= tk) { prev = cur; cur = POSES[name]; since = t - tk; }
   return since < blend ? mixArm(prev, cur, smoother(since / blend)) : cur;
 }
 
 // ---------- staging ----------
-const HARU_X: Keys = [[0, 720], [2.3, 340], [11.0, 340], [13.0, -250], [22.8, -250], [23.6, -420]];
-const YUI_X: Keys = [[6.0, 1350], [10.6, 20], [16.6, 20], [18.2, -400], [23.0, -400], [24.0, -120], [26.0, -120], [27.2, -10]];
+export const HARU_X: Keys = [[0, 720], [2.3, 340], [11.0, 340], [13.0, -250], [22.8, -250], [23.6, -420]];
+export const YUI_X: Keys = [[6.0, 1350], [10.6, 20], [16.6, 20], [18.2, -400], [23.0, -400], [24.0, -120], [26.0, -120], [27.2, -10]];
 const MOMO_X: Keys = [[0, 190], [6.4, 190], [10.0, -640], [10.6, -730], [24.4, -730], [25.0, -1010]];
 
-function haru(t: number, voice?: Voice): {x: number; o: HumanOptions} {
-  const walk = walking(t, HARU_X), x = k(t, HARU_X);
+export function haru(t: number, voice?: Voice, xKeys: Keys = HARU_X): {x: number; o: HumanOptions} {
+  const walk = walking(t, xKeys), x = k(t, xKeys);
   const crouch = k(t, [[2.2, 0], [3.0, 1], [9.8, 1], [10.6, 0], [23.5, 0], [24.0, 1], [28.4, 1], [29.3, 0]]);
   const turn = t < 2.3 ? -90 : t < 11 ? k(t, [[2.3, -90], [2.9, -55]]) : t < 13.0 ? -90 : t < 22.6 ? k(t, [[13.0, -90], [13.5, -65]]) : t < 28.4 ? k(t, [[22.6, -65], [23.0, -90]]) : k(t, [[28.4, -90], [29.4, -35]]);
   const headTurn = t < 6.4 ? turn : t < 11 ? k(t, [[6.4, turn], [7.2, -88], [10.2, -88], [10.9, -90]])
@@ -137,8 +140,8 @@ function haru(t: number, voice?: Voice): {x: number; o: HumanOptions} {
   return {x, o: {turn, headTurn, crouch, lean, walk, walkPhase: phase, pose: {left, right}, expr, mouth: mouthFor('Haru', t, voice), blink: blinkAt(t, 0.4), bob: walk > 0.1 ? 0 : Math.sin(t * 2.1) * 2.5, headTilt: t > 3 && t < 5.4 ? 6 : 0}};
 }
 
-function yui(t: number, voice?: Voice): {x: number; o: HumanOptions} {
-  const walk = walking(t, YUI_X), x = k(t, YUI_X);
+export function yui(t: number, voice?: Voice, xKeys: Keys = YUI_X): {x: number; o: HumanOptions} {
+  const walk = walking(t, xKeys), x = k(t, xKeys);
   const crouch = k(t, [[18.2, 0], [18.8, 1], [22.6, 1], [23.0, 0]]);
   const turn = t < 10.6 ? -90 : t < 16.6 ? k(t, [[10.6, -90], [11.1, -60]]) : t < 22.8 ? -90 : t < 24.0 ? k(t, [[22.8, -90], [23.1, 90]]) : k(t, [[24.0, 90], [24.5, -55], [29.3, -55], [29.9, -20]]);
   const right = armAt(t, [[0, 'rest'], [18.8, 'pointLow'], [22.4, 'rest'], [29.6, 'cheer']]);
@@ -149,7 +152,7 @@ function yui(t: number, voice?: Voice): {x: number; o: HumanOptions} {
   return {x, o: {turn, crouch, lean, walk, walkPhase: phase, pose: {left, right}, expr, mouth: mouthFor('Yui', t, voice), blink: blinkAt(t, 1.9), bob: walk > 0.1 ? 0 : Math.sin(t * 2.1 + 1) * 2.5}};
 }
 
-function momo(t: number): {x: number; y: number; o: CatOptions} {
+export function momo(t: number): {x: number; y: number; o: CatOptions} {
   const x = k(t, MOMO_X), walk = walking(t, MOMO_X, 70);
   // hop onto the blanket (10.0-10.6) and off it (24.4-25.0)
   const hop = (a: number, b: number, hgt: number) => t > a && t < b ? Math.sin(Math.PI * (t - a) / (b - a)) * hgt : 0;
@@ -191,29 +194,39 @@ export function sceneAt(t: number, voice?: Voice): SvgNode {
   const cam = camera(t), H = haru(t, voice), Y = yui(t, voice), M = momo(t);
   const blanketHl = highlight(t, 'blanket', voice), walletHl = highlight(t, 'wallet', voice);
 
-  // blanket lift follows Haru's hand while he grips it
-  const handH = handPosition('haru', 'right', H.o);
-  const hand: P = [H.x + handH[0], handH[1]];
-  const lift = k(t, [[24.3, 0], [24.9, 1]]);
-  const fall = Math.max(0, (t - 26.4) / 0.6), held = handPosition('haru', 'right', haru(26.4).o);
-  const from: P = [haru(26.4).x + held[0], held[1]];
-  const tip: P = t < 26.4 ? hand : [lerp(from[0], FOLD_REST[0], fall * fall), lerp(from[1], FOLD_REST[1], fall * fall)];
-  const blanket = drawBlanket(lift, tip, fall >= 1);
-  const walletInHand = t >= WALLET_PICKED;
-
+  const clue = clueProps(t, H, blanketHl, walletHl);
   const human = (key: HumanKey, x: number, o: HumanOptions) => g([drawHuman(key, o)], {transform: `translate(${x.toFixed(1)} 0)`});
-  const haruOpts: HumanOptions = walletInHand ? {...H.o, held: {right: outlined([drawWallet()], walletHl)}} : H.o;
+  const haruOpts: HumanOptions = clue.held ? {...H.o, held: {right: [clue.held]}} : H.o;
 
   const world: SvgNode[] = [
-    drawRoom(),
-    ...(walletInHand ? [] : [g(outlined([drawWallet()], t > 24.2 ? walletHl : 0), {transform: `translate(${pt(walletSlide(t, hand))})`})]),
-    ...outlined([blanket], blanketHl),
+    drawRoom(), drawDesk(), drawChair(),
+    ...clue.floor,
     contactShadow(Y.x, 80 * (1 + Y.o.crouch! * 0.3)), contactShadow(H.x, 86 * (1 + H.o.crouch! * 0.3)), contactShadow(M.x, 100 * CAT_SCALE),
     human('yui', Y.x, Y.o),
     g([drawCat(M.o)], {transform: `translate(${M.x.toFixed(1)} ${M.y.toFixed(1)})`}),
     human('haru', H.x, haruOpts),
   ];
   return g(world, {transform: `translate(${WIDTH / 2} ${HEIGHT / 2}) scale(${cam.zoom.toFixed(4)}) translate(${(-cam.x).toFixed(1)} ${(-cam.y).toFixed(1)})`});
+}
+
+/** Blanket and wallet for the cat-clue block: what lies on the floor and what Haru holds. */
+export function clueProps(t: number, H: {x: number; o: HumanOptions}, blanketHl: number, walletHl: number, haruX: Keys = HARU_X): {floor: SvgNode[]; held: SvgNode | null} {
+  // blanket lift follows Haru's hand while he grips it
+  const handH = handPosition('haru', 'right', H.o);
+  const hand: P = [H.x + handH[0], handH[1]];
+  const lift = k(t, [[24.3, 0], [24.9, 1]]);
+  const at = haru(26.4, undefined, haruX), fall = Math.max(0, (t - 26.4) / 0.6), held = handPosition('haru', 'right', at.o);
+  const from: P = [at.x + held[0], held[1]];
+  const tip: P = t < 26.4 ? hand : [lerp(from[0], FOLD_REST[0], fall * fall), lerp(from[1], FOLD_REST[1], fall * fall)];
+  const blanket = drawBlanket(lift, tip, fall >= 1);
+  const walletInHand = t >= WALLET_PICKED;
+  return {
+    floor: [
+      ...(walletInHand ? [] : [g(outlined([drawWallet()], t > 24.2 ? walletHl : 0), {transform: `translate(${pt(walletSlide(t, hand))})`})]),
+      ...outlined([blanket], blanketHl),
+    ],
+    held: walletInHand ? g(outlined([drawWallet()], walletHl)) : null,
+  };
 }
 
 /** Full SVG document for one frame (no captions; those are HTML in screen space). */

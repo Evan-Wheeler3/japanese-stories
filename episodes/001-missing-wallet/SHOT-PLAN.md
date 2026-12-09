@@ -125,5 +125,30 @@ Each row lists:
 3. **Set continuity** (decided: accepted). The desk and chair replace the low table, which appears in the opening wide shot of the approved cat-clue sequence. Recommendation: accept this as continuity, not a change to the approved motion.
 4. **Sound** (decided: an original doorbell and door sound; no music). Recommendation: an original doorbell and door sound, and no music for this episode until music is chosen and licensed.
 
+## Implementation notes (animation, 2026-12-09)
+- **Code:** `engine/src/episode/ep1.ts` (timeline, staging, camera) and `engine/src/episode/Episode1.tsx` (the `Episode1` composition, 193 s, 5790 frames). The approved cat-clue block (lines 24–29) is reused unchanged from `engine/src/sequence/catClue.ts`, at 2:12.0. Only the characters' entry positions are adapted so they arrive from where scene 6 leaves them.
+- **Staging changes found while animating** (to avoid characters overlapping one another or the props):
+  - The bag sits at the right of the desk.
+  - During the pen search (scene 5), Yui crouches on the far side of the chair.
+  - In scene 6, Haru steps right so Yui can pick up the sock without crossing him. They pass briefly as the cat-clue block starts, as they do in the approved sequence.
+  - The phone and keys are reached with whichever arm is nearer the camera.
+  - Story beats, lines and timings are as planned.
+- **Sound:**
+  - The doorbell (a two-tone chime) and the door opening are synthesised from scratch by `engine/scripts/make-sfx.py`, so no samples or licences are involved.
+  - The files go to `engine/public/sfx/` (gitignored, regenerated in CI).
+  - There is no music.
+- **Voices:** all 33 kana-draft lines, Haru 11 and Yui 2, at 0.85 speed with 0.25 s gaps between word groups. Each voiced line ends at least 0.4 s before its caption ends, and at least 0.3 s before the next line starts; `tests/episode1.test.ts` checks both.
+- **Tests:** `tests/episode1.test.ts` checks:
+  - every draft line is present and in order
+  - kanji policy
+  - no overlapping captions and no padding at the end
+  - the cat-clue block is unchanged
+  - caption QA, including reading time
+  - highlights start on the spoken word, and only one object is highlighted at a time
+  - SVG validity on every 5th frame
+  - voiced timing, when `EP1_TIMING` is set
+- **Preview:** `out/episode1-voiced-540p.mp4`, a draft rendered locally. CI uploads it as the `episode1-voiced-preview` artifact.
+- **Gate D for the full episode: pending owner review.**
+
 ## Acceptance
 Owner review of this plan. Then, after animation, Gate D review of a full-episode preview, using the same criteria as the cat-clue sequence: readable captions; purposeful movement with no static staging; camera that helps; outlines only on the named object. Native or fluent Japanese review of the script and audio, voice licence confirmation and publication approval remain separate gates.

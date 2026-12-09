@@ -68,3 +68,76 @@ export function outlined(nodes: SvgNode[], strength: number, id = 'learn-outline
   if (strength <= 0.01) return nodes;
   return [g(nodes, {filter: `url(#${id})`, opacity: Math.min(1, strength)}), ...nodes];
 }
+
+// ---------- Episode 1 furniture and small props ----------
+const WOOD = '#C68A5A';
+export const DESK = {x: 900, w: 380, top: -270};
+/** Desk against the back wall; feet on the floor line (y = 0 is in front of it, legs end at -100). */
+export function drawDesk(): SvgNode {
+  const {x, w, top} = DESK, x0 = x - w / 2;
+  return g([
+    h('rect', {x: x0 + 20, y: top + 20, width: 24, height: -top - 120, rx: 8, fill: darken(WOOD, 0.18)}),
+    h('rect', {x: x0 + w - 44, y: top + 20, width: 24, height: -top - 120, rx: 8, fill: darken(WOOD, 0.18)}),
+    h('rect', {x: x0 + w - 150, y: top + 22, width: 120, height: 90, rx: 8, fill: darken(WOOD, 0.08)}),
+    h('rect', {x: x0 + w - 104, y: top + 60, width: 28, height: 8, rx: 4, fill: '#F2C14E'}),
+    h('rect', {x: x0, y: top, width: w, height: 30, rx: 10, fill: WOOD}),
+    // lamp
+    h('rect', {x: x0 + 26, y: top - 14, width: 54, height: 14, rx: 6, fill: '#3E7CB1'}),
+    h('path', {d: `M${x0 + 50},${top - 14} L${x0 + 64},${top - 110}`, stroke: '#3E7CB1', 'stroke-width': 9, 'stroke-linecap': 'round'}),
+    h('path', {d: `M${x0 + 40},${top - 96} L${x0 + 104},${top - 128} L${x0 + 112},${top - 90} Z`, fill: '#3E7CB1'}),
+  ]);
+}
+export const CHAIR = {x: 760, seat: -100};
+/** Chair seen from the front; `back` is drawn behind a seated character, `front` (seat and legs) in front of the wall. */
+export function drawChair(part: 'back' | 'front' | 'all' = 'all'): SvgNode {
+  const {x, seat} = CHAIR, c = darken(WOOD, 0.05);
+  const back = [h('rect', {x: x - 70, y: seat - 230, width: 140, height: 120, rx: 22, fill: c}), h('rect', {x: x - 62, y: seat - 120, width: 16, height: 120, fill: c}), h('rect', {x: x + 46, y: seat - 120, width: 16, height: 120, fill: c})];
+  const front = [
+    h('rect', {x: x - 68, y: seat + 14, width: 16, height: -seat - 14, rx: 6, fill: darken(c, 0.15)}),
+    h('rect', {x: x + 52, y: seat + 14, width: 16, height: -seat - 14, rx: 6, fill: darken(c, 0.15)}),
+    h('rect', {x: x - 82, y: seat - 4, width: 164, height: 26, rx: 10, fill: c}),
+  ];
+  return g(part === 'back' ? back : part === 'front' ? front : [...back, ...front]);
+}
+
+/** Small props, centred on the origin (so they sit in a hand or on a surface). */
+export const drawPhone = (): SvgNode => g([
+  h('rect', {x: -16, y: -28, width: 32, height: 56, rx: 7, fill: '#3A3550'}),
+  h('rect', {x: -12, y: -22, width: 24, height: 40, rx: 4, fill: '#8ED8FF'}),
+]);
+export const drawKeys = (): SvgNode => g([
+  h('circle', {cx: 0, cy: -10, r: 11, fill: 'none', stroke: '#B9C2CC', 'stroke-width': 5}),
+  h('path', {d: 'M-4,-1 L-12,26 L-6,26 L-4,20 L0,20 L-2,14 Z', fill: '#E2B13C'}),
+  h('path', {d: 'M5,-1 L12,22 L17,20 L15,14 L19,13 L12,-3 Z', fill: '#B9C2CC'}),
+  h('rect', {x: 6, y: -30, width: 22, height: 14, rx: 5, fill: '#E26D5C'}),
+]);
+export const drawNotebook = (): SvgNode => g([
+  h('rect', {x: -46, y: -12, width: 92, height: 24, rx: 5, fill: '#5B8DEF'}),
+  h('rect', {x: -42, y: -16, width: 84, height: 8, rx: 3, fill: '#FFFDF7'}),
+]);
+export const drawPen = (): SvgNode => g([
+  h('rect', {x: -30, y: -5, width: 52, height: 10, rx: 5, fill: '#E26D5C'}),
+  h('path', {d: 'M22,-5 L34,0 L22,5 Z', fill: '#F6D277'}),
+]);
+export const drawTissues = (): SvgNode => g([
+  h('rect', {x: -24, y: -14, width: 48, height: 28, rx: 7, fill: '#FFFFFF'}),
+  h('rect', {x: -24, y: -6, width: 48, height: 8, fill: '#9AD1C8'}),
+]);
+export const drawSock = (): SvgNode => g([
+  h('path', {d: 'M-12,-34 L12,-34 L12,6 Q12,22 30,22 L36,22 Q46,22 46,32 Q46,42 34,42 L4,42 Q-12,42 -12,24 Z', fill: '#FFFFFF'}),
+  h('rect', {x: -12, y: -34, width: 24, height: 12, rx: 4, fill: '#E26D5C'}),
+  h('path', {d: 'M34,22 Q46,22 46,32 Q46,42 34,42 Z', fill: '#E26D5C'}),
+]);
+export const BAG = {x: 1170, w: 150, h: 120};
+/** Shoulder bag standing on the floor (bottom centre at origin). open 0..1; tip 0..1 tips it over to the right. */
+export function drawBag(open = 0, tip = 0): SvgNode {
+  const {w, h: ht} = BAG, col = '#6C5BA8';
+  const nodes: SvgNode[] = [
+    h('path', {d: `M${-w * 0.32},${-ht} Q0,${-ht * 1.9} ${w * 0.32},${-ht}`, fill: 'none', stroke: darken(col, 0.2), 'stroke-width': 12, 'stroke-linecap': 'round'}),
+    h('rect', {x: -w / 2, y: -ht, width: w, height: ht, rx: 22, fill: col}),
+  ];
+  if (open > 0.05) nodes.push(h('ellipse', {cx: 0, cy: -ht, rx: w * 0.44, ry: 14 * open, fill: '#3A3550'}));
+  nodes.push(h('path', {d: `M${-w / 2 + 6},${-ht + 4} L${w / 2 - 6},${-ht + 4} L${w / 2 - 6},${-ht + 4 + 46 * (1 - open)} Q0,${-ht + 60 * (1 - open)} ${-w / 2 + 6},${-ht + 4 + 46 * (1 - open)} Z`, fill: darken(col, 0.12)}));
+  nodes.push(h('circle', {cx: 0, cy: -ht + 50 * (1 - open), r: 8, fill: '#F2C14E', opacity: open < 0.7 ? 1 : 0}));
+  return g(nodes, {transform: tip ? `rotate(${(tip * 80).toFixed(1)} ${w / 2} 0)` : undefined});
+}

@@ -5,7 +5,7 @@ import {darken} from './geometry.ts';
 
 const WALL = '#FCEBD2', WALL_LOW = '#F6DDBB', FLOOR = '#E2B888', PLANK = '#D4A574', SKY = '#BFE6FA';
 
-export const SET_BOUNDS = {x0: -1700, x1: 1700, top: -1300, bottom: 600};
+export const SET_BOUNDS = {x0: -1700, x1: 2300, top: -1300, bottom: 600};
 
 export function drawRoom(): SvgNode {
   const {x0, x1, top, bottom} = SET_BOUNDS, W = x1 - x0, wallBase = -120;
@@ -37,20 +37,36 @@ export function drawRoom(): SvgNode {
   for (const [dx, bh, c] of books) nodes.push(h('rect', {x: sx + 24 + dx, y: sy - bh, width: 30, height: bh, rx: 4, fill: c}));
   nodes.push(h('circle', {cx: sx + 270, cy: sy - 58, r: 52, fill: '#FFFFFF'}), h('circle', {cx: sx + 270, cy: sy - 58, r: 42, fill: '#FFF7EA'}),
     h('path', {d: `M${sx + 270},${sy - 86} L${sx + 270},${sy - 58} L${sx + 292},${sy - 48}`, stroke: '#3A3532', 'stroke-width': 7, 'stroke-linecap': 'round', fill: 'none'}));
-  // low table (far right) and a plant
-  const tx = 900;
-  nodes.push(h('rect', {x: tx - 200, y: -230, width: 400, height: 34, rx: 14, fill: '#C68A5A'}),
-    h('rect', {x: tx - 170, y: -200, width: 26, height: 110, rx: 8, fill: darken('#C68A5A', 0.15)}),
-    h('rect', {x: tx + 144, y: -200, width: 26, height: 110, rx: 8, fill: darken('#C68A5A', 0.15)}),
-    h('rect', {x: tx - 90, y: -268, width: 90, height: 38, rx: 10, fill: '#FFFFFF'}),
-    h('rect', {x: tx + 30, y: -262, width: 54, height: 32, rx: 8, fill: '#E26D5C'}));
   const px = -1350;
   nodes.push(h('path', {d: `M${px - 60},-260 L${px + 60},-260 L${px + 44},-140 L${px - 44},-140 Z`, fill: '#E07A4F'}));
   for (const [dx, dy, r] of [[-40, -330, 58], [36, -350, 62], [0, -420, 66]]) nodes.push(h('ellipse', {cx: px + dx, cy: dy, rx: r * 0.7, ry: r, fill: '#4FA36B', transform: `rotate(${dx / 2} ${px + dx} ${dy})`}));
-  // floor cushion near the camera, far right
-  nodes.push(h('ellipse', {cx: 1250, cy: 230, rx: 170, ry: 50, fill: '#F2C14E'}), h('ellipse', {cx: 1250, cy: 214, rx: 140, ry: 34, fill: '#F6D277'}));
+  // floor cushion near the camera, far left
+  nodes.push(h('ellipse', {cx: -1250, cy: 230, rx: 170, ry: 50, fill: '#F2C14E'}), h('ellipse', {cx: -1250, cy: 214, rx: 140, ry: 34, fill: '#F6D277'}));
+  // wall picture above the desk
+  nodes.push(h('rect', {x: 790, y: -760, width: 220, height: 160, rx: 12, fill: '#FFFFFF'}), h('rect', {x: 806, y: -744, width: 188, height: 128, rx: 8, fill: '#9AD1C8'}),
+    h('path', {d: 'M806,-640 L870,-700 L920,-660 L960,-690 L994,-650 L994,-616 L806,-616 Z', fill: '#4FA36B'}), h('circle', {cx: 950, cy: -716, r: 14, fill: '#FFD23F'}));
   return g(nodes);
 }
 
 /** Soft contact shadow on the floor under a character. */
 export const contactShadow = (x: number, w: number, y = 0): SvgNode => h('ellipse', {cx: x, cy: y - 4, rx: w, ry: w * 0.16, fill: '#000', opacity: 0.1});
+
+export const DOOR = {x: 1560, w: 230, h: 560, base: -120};
+/** Front door in the back wall. open 0..1 swings the panel in (hinge on the right). */
+export function drawDoor(open = 0): SvgNode {
+  const {x, w, h: ht, base} = DOOR, x0 = x - w / 2, top = base - ht;
+  const panelW = w * (1 - open * 0.82);
+  return g([
+    h('rect', {x: x0 - 18, y: top - 18, width: w + 36, height: ht + 18, rx: 10, fill: '#E9C597'}),
+    h('rect', {x: x0, y: top, width: w, height: ht, fill: '#FFF3D6'}),
+    h('rect', {x: x0, y: base - 26, width: w, height: 26, fill: '#EFD9B4'}),
+    h('rect', {x: x0 + w - panelW, y: top, width: panelW, height: ht, rx: 6, fill: open > 0.02 ? darken('#B5794A', 0.1) : '#B5794A'}),
+    ...(open < 0.3 ? [h('circle', {cx: x0 + w - panelW + 26, cy: top + ht * 0.55, r: 12, fill: '#F2C14E'})] : []),
+  ]);
+}
+/** Doorbell panel beside the door; ring 0..1 makes it glow. */
+export const drawDoorbell = (ring = 0): SvgNode => g([
+  h('rect', {x: DOOR.x - DOOR.w / 2 - 80, y: -420, width: 34, height: 50, rx: 8, fill: '#FFFFFF'}),
+  h('circle', {cx: DOOR.x - DOOR.w / 2 - 63, cy: -395, r: 9, fill: ring > 0 ? '#FFD23F' : '#D9C3A0'}),
+  ...(ring > 0 ? [0, 1].map(i => h('path', {d: `M${DOOR.x - DOOR.w / 2 - 100 - i * 16},${-415 - i * 8} q-10,20 0,40`, fill: 'none', stroke: '#FFB627', 'stroke-width': 5, 'stroke-linecap': 'round', opacity: ring})) : []),
+]);

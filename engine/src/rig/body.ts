@@ -25,6 +25,10 @@ export type HumanOptions = {
   mouth?: MouthShape;
   blink?: number;
   pose?: Pose;
+  /** 0 standing .. 1 seated on a chair whose seat is at SEAT_Y */
+  sit?: number;
+  /** trouser pockets pulled inside out, 0..1 */
+  pocketOut?: number;
   /** 0 standing .. 1 deep crouch */
   crouch?: number;
   /** walk cycle phase in radians and blend amount 0..1 */
@@ -41,6 +45,8 @@ export type HumanOptions = {
 const {w, h: bodyH, depth, legH, legW, neck, arm: A} = BODY;
 const bottom = -legH + 10, top = bottom - bodyH;
 const HIP_Y = bottom + 6, ANKLE_Y = -28, THIGH = (ANKLE_Y - HIP_Y) / 2;
+/** Seat height for `sit` (chair seats in the set use this). */
+export const SEAT_Y = -100;
 
 type Frame = {c: number; s: number; U: number};
 /** Upper-body lean: rotation angle (SVG degrees) and pivot at the hips. */
@@ -55,7 +61,7 @@ function frame(o: HumanOptions): Frame {
   const c = Math.cos((o.turn ?? 0) * DEG), s = Math.sin((o.turn ?? 0) * DEG);
   const walk = o.walk ?? 0, phase = o.walkPhase ?? 0;
   const drop = (o.crouch ?? 0) * THIGH * 2 * 0.8;
-  const U = drop + (o.bob ?? 0) - Math.abs(Math.sin(phase)) * 5 * walk;
+  const U = drop + (o.sit ?? 0) * (SEAT_Y - bottom) + (o.bob ?? 0) - Math.abs(Math.sin(phase)) * 5 * walk;
   return {c, s, U};
 }
 const project = (f: Frame, x: number, y: number, z: number): P => [x * f.c + z * f.s, y];
@@ -97,12 +103,19 @@ export function drawHuman(key: HumanKey, o: HumanOptions = {}): SvgNode {
     const hip = [x, HIP_Y + U, -crouch * 16], ankle = [x, ANKLE_Y - lift, stride];
     const dy = ankle[1] - hip[1], dz = ankle[2] - hip[2], half = Math.hypot(dy, dz) / 2;
     const bend = Math.sqrt(Math.max(0, THIGH * THIGH - half * half)) + crouch * 40;
-    const knee = [x + sx * crouch * 14, (hip[1] + ankle[1]) / 2 - crouch * 18, (hip[2] + ankle[2]) / 2 + bend];
+    let knee = [x + sx * crouch * 14, (hip[1] + ankle[1]) / 2 - crouch * 18, (hip[2] + ankle[2]) / 2 + bend];
+    const sit = o.sit ?? 0;
+    if (sit > 0) {
+      // seated: thigh forward along the seat, shin down to the floor
+      const seated = [x, hip[1], 56], seatedAnkle = [x, ANKLE_Y, 60];
+      knee = knee.map((v, i) => v + (seated[i] - v) * sit);
+      ankle.splice(0, 3, ...ankle.map((v, i) => v + (seatedAnkle[i] - v) * sit));
+    }
     return {sx, z: depthOf(f, x, stride), hip, knee, ankle, lift, stride};
   }).sort((a, b) => a.z - b.z);
   const legNodes: SvgNode[] = [], kneesUp: SvgNode[] = [];
   for (const leg of legs) {
-    const out = crouch > 0.3 && leg.z >= -5 && Math.abs(s) > 0.3 ? kneesUp : legNodes;
+    const out = (crouch > 0.3 && leg.z >= -5 && Math.abs(s) > 0.3) || (o.sit ?? 0) > 0.5 ? kneesUp : legNodes;
     const far = leg.z < -5 ? 0.14 : 0;
     const pts = [leg.hip, leg.knee, leg.ankle].map(([x, y, z]) => project(f, x, y, z));
     out.push(h('path', {d: 'M' + pts.map(pt).join(' L'), fill: 'none', stroke: darken(pal.pants, far), 'stroke-width': legW, 'stroke-linecap': 'round', 'stroke-linejoin': 'round'}));
@@ -123,6 +136,11 @@ export function drawHuman(key: HumanKey, o: HumanOptions = {}): SvgNode {
       const cx = project(f, 0, 0, depth / 2)[0];
       for (const sx of [-1, 1]) torso.push(h('path', {d: roundedPoly([[cx, T + 2], [cx + sx * w * 0.28 * c, T + 2], [cx + sx * w * 0.12 * c, T + bodyH * 0.2]], 6), fill: '#FFFDF7'}));
     }
+  }
+  if ((o.pocketOut ?? 0) > 0.01) for (const sx of [-1, 1]) {
+    const px = project(f, sx * w / 2, 0, depth * 0.1)[0], k = o.pocketOut!;
+    if (Math.abs(px) < 5) continue;
+    torso.push(h('path', {d: roundedPoly([[px - sx * 10, B - 4], [px + sx * 34 * k, B + 2], [px + sx * 30 * k, B + 44 * k], [px - sx * 4, B + 40 * k]], 10), fill: '#FFFDF7'}));
   }
   torso.push(h('rect', {x: -HEAD.rx * 0.18, y: T - neck - 6, width: HEAD.rx * 0.36, height: neck + 12, rx: 6, fill: pal.skin}));
 
@@ -152,3 +170,34 @@ export function drawHuman(key: HumanKey, o: HumanOptions = {}): SvgNode {
 
 /** Total height of the default human figure (for framing). */
 export const HUMAN_HEIGHT = BODY.legH - 10 + BODY.h + BODY.neck + HEAD.ry * 2.12;
+
+/**
+ * Arm pose that puts the hand on `target` (same coordinates as handPosition: feet at origin).
+ * Coordinate descent over the arm angles, kept close to `seed` so the pose stays natural.
+ */
+export function solveReach(key: HumanKey, side: 'left' | 'right', o: HumanOptions, target: P, seed: ArmPose = {upper: 20, fore: 20, swing: 40, foreSwing: 50}): ArmPose {
+  const fields = ['upper', 'fore', 'swing', 'foreSwing'] as const;
+  const limits: Record<typeof fields[number], [number, number]> = {upper: [-35, 175], fore: [-170, 178], swing: [-40, 175], foreSwing: [-40, 178]};
+  const pose: ArmPose = {upper: seed.upper, fore: seed.fore, swing: seed.swing ?? 0, foreSwing: seed.foreSwing ?? seed.swing ?? 0, hand: seed.hand};
+  const cost = (a: ArmPose) => {
+    const opts = {...o, pose: {...(o.pose ?? RELAXED), [side]: a}};
+    const [x, y] = handPosition(key, side, opts);
+    let reg = 0;
+    for (const f of fields) reg += ((a[f] ?? 0) - (seed[f] ?? (f === 'foreSwing' ? seed.swing ?? 0 : 0))) ** 2;
+    return Math.hypot(x - target[0], y - target[1]) + reg * 0.0004;
+  };
+  let best = cost(pose);
+  for (const stepSize of [24, 12, 6, 3, 1.5]) {
+    for (let pass = 0; pass < 3; pass++) {
+      let improved = false;
+      for (const f of fields) for (const d of [-stepSize, stepSize]) {
+        const v = Math.min(limits[f][1], Math.max(limits[f][0], (pose[f] ?? 0) + d));
+        const trial = {...pose, [f]: v};
+        const c = cost(trial);
+        if (c < best) { best = c; Object.assign(pose, trial); improved = true; }
+      }
+      if (!improved) break;
+    }
+  }
+  return pose;
+}

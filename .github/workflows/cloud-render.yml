@@ -40,6 +40,7 @@ jobs:
       - run: node --experimental-strip-types tests/kanjiPolicy.test.ts
       - run: node --experimental-strip-types tests/rig.test.ts
       - run: node --experimental-strip-types tests/catClue.test.ts
+      - run: node --experimental-strip-types tests/episode1.test.ts
       - name: Start Japanese speech engine
         run: |
           docker run -d --name voicevox -p 127.0.0.1:50021:50021 voicevox/voicevox_engine:cpu-ubuntu20.04-latest
@@ -79,6 +80,22 @@ jobs:
         with:
           name: cat-clue-voiced-preview
           path: out/cat-clue-voiced-540p.mp4
+          retention-days: 7
+      - name: Generate Episode 1 voices and SFX, check voiced timing
+        run: |
+          python3 ../voices/build_episode.py ../episodes/001-missing-wallet --dialogue dialogue.kana-draft.json --speakers /tmp/cat-clue-speakers.json --out public/audio/ep1 --speed 0.85 --phrase-gap 0.25
+          python3 scripts/make-sfx.py
+          EP1_TIMING=public/audio/ep1/timing.json node --experimental-strip-types tests/episode1.test.ts
+          python3 -c "import json; json.dump({'timing': json.load(open('public/audio/ep1/timing.json')), 'sfx': True}, open('/tmp/ep1-props.json', 'w'), ensure_ascii=False)"
+      - name: Render voiced Episode 1 preview (540p)
+        run: |
+          npx remotion render src/index.ts Episode1 ../out/episode1-voiced-540p.mp4 --scale=0.5 --codec=h264 --props=/tmp/ep1-props.json --concurrency=2
+          test -n "$(ffprobe -v error -select_streams a:0 -show_entries stream=codec_name -of csv=p=0 ../out/episode1-voiced-540p.mp4)"
+          d=$(ffprobe -v error -show_entries format=duration -of csv=p=0 ../out/episode1-voiced-540p.mp4); python3 -c "assert abs($d - 193) < 0.5, $d"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: episode1-voiced-preview
+          path: out/episode1-voiced-540p.mp4
           retention-days: 7
       - uses: actions/upload-artifact@v4
         with:

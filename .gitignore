@@ -11,3 +11,4 @@ voices/private/
 *.mp4
 .DS_Store
 engine/public/audio/
+engine/public/sfx/
