@@ -18,4 +18,6 @@ Round 1 result (2026-12-09): owner chose option C bodies with option D heads.
 ## Mockup round 2
 The same generator adds three hybrid variants that differ only in outlines: F1 heads outlined, F2 no outlines, F3 everything outlined (`round2.png`, `option-f1..f3.png`).
 
-Status: awaiting owner choice of outline variant. Mixing parts of options (e.g. one option's proportions with another's faces) is allowed. After a choice: turnaround (front, three-quarter, side), hand set, mouth shapes A/I/U/E/O/closed, then Gate C approval of stills before any animation.
+Round 2 result (2026-12-09): owner chose F2 (no outlines). Owner fixes: blush must sit inside the face (now clamped to the head outline and inside Yui's side hair); replace Haru's single stick-up hair (default now small soft spikes; alternatives on `haru-hair.png`).
+
+Status: awaiting owner confirmation of Haru's hair, then turnarounds, hand set and mouth shapes for Gate C. Mixing parts of options (e.g. one option's proportions with another's faces) is allowed. After a choice: turnaround (front, three-quarter, side), hand set, mouth shapes A/I/U/E/O/closed, then Gate C approval of stills before any animation.

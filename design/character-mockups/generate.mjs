@@ -160,10 +160,15 @@ function eye(st, pal, x, y, expr, side) {
     }
   }
 }
-function face(st, pal, expr) {
+function face(st, pal, expr, edge = 1) {
   const {gap, y, size: s} = st.eye;
   let out = '';
-  if (st.blush) for (const sx of [-1, 1]) out += el('ellipse', {cx: n(sx * (gap + s * 1.5)), cy: n(y + s * 1.6), rx: n(s * 1.25 + 4), ry: n(s * 0.65 + 2), fill: '#F29C8F', opacity: expr === 'happy' ? 0.75 : 0.5});
+  // Blush stays on the cheek: inside the head outline (and inside side hair, via edge).
+  const brx = s * 0.95 + 3, bry = s * 0.55 + 2, bcy = y + s * 1.5;
+  const {rx: hrx, ry: hry, shape} = st.head;
+  const halfW = Math.min(edge * hrx, shape === 'squircle' ? hrx : hrx * Math.sqrt(Math.max(0, 1 - ((bcy + bry) / hry) ** 2)));
+  const bcx = Math.min(gap + s * 1.5, halfW - brx - 6);
+  if (st.blush) for (const sx of [-1, 1]) out += el('ellipse', {cx: n(sx * bcx), cy: n(bcy), rx: n(brx), ry: n(bry), fill: '#F29C8F', opacity: expr === 'happy' ? 0.75 : 0.5});
   for (const sx of [-1, 1]) out += eye(st, pal, sx * gap, y, expr, sx);
   if (st.brows || expr === 'worried' || expr === 'surprised') {
     const by = Math.max(y - s * 1.6 - 10, -0.04 * st.head.ry) - (expr === 'surprised' ? 8 : 0), len = s * 0.9 + 6;
@@ -207,13 +212,16 @@ function head(st, pal, ch, expr) {
   if (ch.hair === 'spiky') {
     const fringe = [[0.97, 0.02], [0.8, -0.32], [0.62, -0.08], [0.45, -0.42], [0.22, -0.14], [0.04, -0.44], [-0.2, -0.16], [-0.36, -0.44], [-0.62, -0.14], [-0.76, -0.36], [-0.97, 0.02]];
     hair = el('path', paint(st, pal.hair, {d: `${cap(st, 1.06, 1.14)} ${through(P(fringe), st.soft)} Z`}));
-    hair += limb(st, `M${X(0.05)},${Y(-1.0)} Q${X(0.3)},${Y(-1.5)} ${X(0.52)},${Y(-1.28)}`, pal.hair, n(rx * 0.1));
+    const tuft = ch.tuft ?? 'spikes';
+    if (tuft === 'spikes') hair += el('path', paint(st, pal.hair, {d: `M${X(-0.42)},${Y(-0.96)} ${through(P([[-0.34, -0.98], [-0.24, -1.34], [-0.08, -1.04], [0.08, -1.42], [0.2, -1.04], [0.38, -1.28], [0.4, -0.98]]), st.soft)} Z`}));
+    if (tuft === 'cowlick') hair += el('path', paint(st, pal.hair, {d: `M${X(-0.14)},${Y(-1.0)} Q${X(-0.02)},${Y(-1.32)} ${X(0.3)},${Y(-1.38)} Q${X(0.16)},${Y(-1.22)} ${X(0.2)},${Y(-1.0)} Z`}));
+    if (tuft === 'stick') hair += limb(st, `M${X(0.05)},${Y(-1.0)} Q${X(0.3)},${Y(-1.5)} ${X(0.52)},${Y(-1.28)}`, pal.hair, n(rx * 0.1));
   } else {
     const bangs = [[0.84, -0.2], [0.58, -0.14], [0.32, -0.26], [0.06, -0.15], [-0.2, -0.27], [-0.46, -0.15], [-0.84, -0.22]];
     hair = el('path', paint(st, pal.hair, {d: `M${X(-1.1)},${Y(0.62)} L${cap(st, 1.1, 1.12).slice(1)} L${X(1.1)},${Y(0.62)} Q${X(1.0)},${Y(0.74)} ${X(0.86)},${Y(0.62)} ${through(P(bangs), st.soft)} L${X(-0.86)},${Y(0.62)} Q${X(-1.0)},${Y(0.74)} ${X(-1.1)},${Y(0.62)} Z`}));
     hair += el('rect', paint(st, pal.accent, {x: X(0.42), y: Y(-0.62), width: n(rx * 0.34), height: n(rx * 0.13), rx: n(rx * 0.06), transform: `rotate(-24 ${X(0.59)} ${Y(-0.56)})`}));
   }
-  front += headShape(st, pal.skin) + hair + face(st, pal, expr);
+  front += headShape(st, pal.skin) + hair + face(st, pal, expr, ch.hair === 'bob' ? 0.84 : 1);
   if (expr === 'worried') front += el('path', paint(st, '#8ED8FF', {d: `M${X(0.86)},${Y(-0.42)} Q${X(0.98)},${Y(-0.18)} ${X(0.86)},${Y(-0.12)} Q${X(0.74)},${Y(-0.18)} ${X(0.86)},${Y(-0.42)} Z`, 'stroke-width': st.stroke ? 2.5 : undefined}));
   return {back, front};
 }
@@ -327,6 +335,19 @@ function sheet(st) {
   }
   return s + '</svg>';
 }
+function tufts() {
+  const st = HYBRIDS.find(h => h.id === 'f2');
+  let s = `<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" id="haru-hair">${defs}`;
+  s += el('rect', {width: 1920, height: 1080, fill: st.bg});
+  s += text(60, 90, 52, "Haru's hair: top options", 'font-weight="bold"') + text(60, 138, 28, 'Option 2 (no outlines). Default is "small spikes"; the old single stick is shown for comparison.');
+  [['spikes', 'small spikes (default)'], ['cowlick', 'soft cowlick'], ['none', 'none'], ['stick', 'old single stick']].forEach(([tuft, label], i) => {
+    const cx = 250 + i * 470, ch = {...CHARS.haru, tuft};
+    s += el('rect', {x: cx - 215, y: 200, width: 430, height: 840, rx: 30, fill: st.panel});
+    s += text(cx, 260, 30, label, 'text-anchor="middle" font-weight="bold"');
+    for (const [expr, y] of [['neutral', 470], ['happy', 830]]) { const H = head(hs(st), st.pal.haru, ch, expr); s += g(H.back + H.front, {transform: `translate(${cx} ${y}) scale(1.3)`, filter: 'url(#paper)'}); }
+  });
+  return s + '</svg>';
+}
 function overview2() {
   let s = `<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" id="round2">${defs}`;
   s += el('rect', {width: 1920, height: 1080, fill: '#FAF6F0'});
@@ -359,7 +380,7 @@ function overview() {
 
 // ---------- output ----------
 mkdirSync(OUT, {recursive: true});
-const svgs = [['overview', overview()], ...STYLES.map(st => [`option-${st.id}`, sheet(st)]), ['round2', overview2()], ...HYBRIDS.map(st => [`option-${st.id}`, sheet(st)])];
+const svgs = [['overview', overview()], ...STYLES.map(st => [`option-${st.id}`, sheet(st)]), ['round2', overview2()], ...HYBRIDS.map(st => [`option-${st.id}`, sheet(st)]), ['haru-hair', tufts()]];
 writeFileSync(`${OUT}/index.html`, `<!doctype html><meta charset="utf-8"><title>Character mockups</title><body style="margin:0;background:#ddd">${svgs.map(([, svg]) => `<div style="margin:0 0 20px">${svg}</div>`).join('')}</body>`);
 for (const [id, svg] of svgs) writeFileSync(`${OUT}/${id}.svg`, svg);
 
