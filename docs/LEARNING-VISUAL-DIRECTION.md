@@ -11,6 +11,8 @@ These rules apply to all future episodes and Claude/Codex handoffs. The existing
 ## Speech for learners
 - Owner decision 2026-12-09: learner dialogue is spoken slowly enough to repeat (about 0.85 of the voice's natural speed), with a short audible break (about 0.25 s) between word groups, so each word and the boundaries between words can be heard.
 - Owner decision 2026-12-09 (after hearing Episode 1): Haru sounded robotic and monotone with those settings. His voice uses about 0.9 speed, no added gaps and livelier intonation (VOICEVOX intonationScale 1.6), so it flows naturally while staying a little slower than normal speech. Yui keeps 0.85 speed with 0.25 s gaps unless the owner decides otherwise. Settings are per character in the speakers file (voices/build_episode.py).
+- Owner decision 2026-12-09: very light background piano is allowed. It must be original or licensed, sit well under the dialogue, and dip further whenever someone speaks, so it never competes with words learners are listening for. Sound effects sit under the dialogue too.
+- Owner decision 2026-12-09: after the story, a short recap reinforces the target words (keyword cards with a repeat-after-me pause, key phrases replayed with a pause, and a short quiz). It counts as education, not padding.
 - Prefer voices in a natural, easy-to-imitate pitch range for the character. Avoid very deep or exaggerated voices for lines learners are meant to repeat.
 - Captions stay on screen after the speech ends, so the learner can read the line after hearing it.
 

@@ -150,5 +150,20 @@ Each row lists:
 - **Preview:** `out/episode1-voiced-540p.mp4`, a draft rendered locally. CI uploads it as the `episode1-voiced-preview` artifact.
 - **Gate D for the full episode: approved by the owner on 2026-12-09** for the preview at commit 4904a09 (CI run 48353102985). This is creative approval of the animation only. Fluent Japanese review of the script and audio, confirmation of 玄野武宏's voice terms, and publication approval are still pending.
 
+## Changes after the first master (owner feedback, 2026-12-09)
+- **Sound effects:** about 6 dB under the dialogue.
+- **Haru's voice:** livelier and flowing (audition version D: 0.9 speed, no added gaps, intonation 1.6). Yui is unchanged.
+- **Held items:** drawn in front of the face, and held clear of the head.
+- **Background piano:** original and synthesised by `engine/scripts/make-music.py`. It's quiet, and dips further under every spoken line (`engine/src/episode/mix.ts`).
+- **Recap after the story:** 77 s, implemented in `engine/src/episode/recap.ts` and `Recap.tsx`, with the episode totalling 4:30:
+  - title ふくしゅう (Review)
+  - 10 keyword cards: Yui says each word, then a repeat pause
+  - three story phrases replayed with repeat pauses: lines 15, 29 and 8, covering 上, 下 and 中
+  - a two-question quiz
+- **Recap words:** in `recap.kana-draft.json`.
+- **Still needed before publication:**
+  - a fluent re-check of Haru's new audio and the recap
+  - the owner's approval of this version
+
 ## Acceptance
 Owner review of this plan. Then, after animation, Gate D review of a full-episode preview, using the same criteria as the cat-clue sequence: readable captions; purposeful movement with no static staging; camera that helps; outlines only on the named object. Native or fluent Japanese review of the script and audio, voice licence confirmation and publication approval remain separate gates.

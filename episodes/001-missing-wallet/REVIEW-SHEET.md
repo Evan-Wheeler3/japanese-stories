@@ -1,7 +1,7 @@
 # Episode 1 (さいふがない！): fluent Japanese review sheet
 
 **For:** a native or fluent Japanese speaker.
-**What you need:** the preview video (`episode1-voiced-540p.mp4`, 3:13) and this sheet.
+**What you need:** the preview video (`episode1-voiced-540p-v3.mp4`, 4:30: story 3:13, then recap) and this sheet.
 **Fill-in copy:** `REVIEW-SHEET.csv` (same rows, with empty columns to fill in), or write your notes in the Notes column here.
 
 ## About the show
@@ -11,6 +11,7 @@
   - Yui (female) arrives and helps. The script doesn't define their relationship, so please say if the politeness level feels wrong for two acquaintances.
   - Momo is Haru's cat and doesn't speak.
 - **Writing:** kana-first. Only basic kanji from an allowlist are used, and always with furigana, shown here as 上(うえ).
+- **Changed since the first review (2026-12-09):** Haru's voice was regenerated to sound less monotone (slightly faster, with livelier intonation and no added pauses). Please listen to all of Haru's lines again. The recap section at the end is new.
 - **Voices:**
   - These are synthetic VOICEVOX voices: Haru is 玄野武宏 and Yui is 四国めたん.
   - They are **deliberately slowed** (0.85 speed), with short pauses between word groups so learners can hear each word.
@@ -60,6 +61,26 @@ Mark each line **OK**, or describe the problem and suggest a fix. Times are when
 | 31 | 2:51.6 | Haru | ありがとうございます！ いってきます！ | ありがとうございます！ いってきます！ | Thank you! I'm off! | ありがとうございます、いってきます |  |  |  |
 | 32 | 3:00.6 | Yui | あれ？ かぎがつくえの上(うえ)にありますよ。 | あれ？ かぎがつくえのうえにありますよ。 | Wait, your keys are on the desk. | かぎ、つくえ、上 |  |  |  |
 | 33 | 3:08.1 | Haru | あっ、かぎ！ | あっ、かぎ！ | Oh, my keys! | かぎ |  |  |  |
+
+## Recap (after the story, new: 2026-12-09)
+After the story (at 3:13.0), a review segment shows the title **ふくしゅう** (Review). Then there's one card per word: Yui says the word once, and the learner repeats it.
+
+Next, three story lines are replayed for repetition: lines 15, 29 and 8, already listed above. Finally, a two-question quiz uses these words as answer choices: "Where is Momo?" and "What is this?".
+
+| # | Time | Speaker | Japanese (furigana) | Spoken as | English | Script OK? | Audio OK? | Notes |
+|---|---|---|---|---|---|---|---|---|
+| 101 | 3:15.9 | Yui | さいふ | さいふ | wallet |  |  |  |
+| 102 | 3:19.9 | Yui | かぎ | かぎ | keys |  |  |  |
+| 103 | 3:23.9 | Yui | つくえ | つくえ | desk |  |  |  |
+| 104 | 3:27.9 | Yui | いす | いす | chair |  |  |  |
+| 105 | 3:31.9 | Yui | かばん | かばん | bag |  |  |  |
+| 106 | 3:35.9 | Yui | もうふ | もうふ | blanket |  |  |  |
+| 107 | 3:39.9 | Yui | 上(うえ) | うえ | on / above |  |  |  |
+| 108 | 3:43.9 | Yui | 下(した) | した | under / below |  |  |  |
+| 109 | 3:47.9 | Yui | 中(なか) | なか | inside |  |  |  |
+| 110 | 3:51.9 | Yui | どこ | どこ | where? |  |  |  |
+
+Also check the on-screen title ふくしゅう. Is it a natural heading for a review section?
 
 ## Overall
 - Does the story read naturally as a whole?
