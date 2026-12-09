@@ -8,6 +8,11 @@ These rules apply to all future episodes and Claude/Codex handoffs. The existing
 - Hold text long enough for a beginner to read the Japanese, any reading aid, and the English translation. Speech duration alone is not sufficient. Keep captions visible across camera cuts where necessary; extend the shot or add a reading hold instead of rushing. Check actual playback at normal speed on a phone.
 - Proposed initial QA baseline (tunable after learner testing): at least 3 seconds per short bilingual cue; longer cues require more time. No clipping, overlap, tiny type, or distracting motion behind text. Use reviewed furigana/romaji where appropriate, never invented readings. Owner decision 2026-12-09: kana-first text, only allowlisted basic kanji, and furigana on every kanji (docs/KANJI-POLICY.md).
 
+## Speech for learners
+- Owner decision 2026-12-09: learner dialogue is spoken slowly enough to repeat (about 0.85 of the voice's natural speed), with a short audible break (about 0.25 s) between word groups, so each word and the boundaries between words can be heard.
+- Prefer voices in a natural, easy-to-imitate pitch range for the character. Avoid very deep or exaggerated voices for lines learners are meant to repeat.
+- Captions stay on screen after the speech ends, so the learner can read the line after hearing it.
+
 ## Animation and camera
 - Avoid stagnant scenes and minimal token movements. Give characters purposeful actions, natural transitions, facial reactions and object interactions. Plan movement throughout each shot, including dialogue gaps.
 - Use smooth lateral camera movement, pans, push-ins, pullbacks and reframing to direct attention. Camera motion must serve comprehension, not distract or make captions hard to read. No mandatory arbitrary cut interval.

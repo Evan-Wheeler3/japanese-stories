@@ -7,6 +7,8 @@ p.add_argument('--base',default='http://127.0.0.1:50021')
 p.add_argument('--out',type=pathlib.Path,required=True)
 p.add_argument('--dialogue',default='dialogue.json',help='dialogue file in the episode folder, e.g. dialogue.kana-draft.json')
 p.add_argument('--ids',default='',help='comma-separated line IDs to generate (default: all)')
+p.add_argument('--speed',type=float,default=1.0,help='speedScale; learner pacing uses about 0.85')
+p.add_argument('--phrase-gap',type=float,default=0.0,help='seconds of silence added between accent phrases (word groups) that have no pause')
 a=p.parse_args()
 def post(path,params,body=b''):
     req=urllib.request.Request(a.base+path+'?'+urllib.parse.urlencode(params),data=body,headers={'Content-Type':'application/json'})
@@ -25,7 +27,12 @@ for line in lines:
     if not isinstance(speaker,int): raise ValueError('Speaker IDs must be integers')
     stem=f"line-{line['id']:03d}"
     query=json.loads(post('/audio_query',{'text':spoken(line),'speaker':speaker}))
-    query['speedScale']=1.0
+    query['speedScale']=a.speed
+    if a.phrase_gap>0:
+        # Learner pacing: a short silence between word groups so each one can be heard and repeated.
+        for phrase in query['accent_phrases'][:-1]:
+            if not phrase.get('pause_mora'):
+                phrase['pause_mora']={'text':'、','consonant':None,'consonant_length':None,'vowel':'pau','vowel_length':a.phrase_gap,'pitch':0.0}
     audio=post('/synthesis',{'speaker':speaker},json.dumps(query).encode())
     wav=a.out/(stem+'.wav')
     wav.write_bytes(audio)

@@ -9,6 +9,8 @@ The script produces WAV files, synthesis query JSON and timing.json. It measures
 ## Kana draft lines (cat-clue sequence)
 `--dialogue dialogue.kana-draft.json` reads the kana-first script. Text with furigana markup is synthesised from the marked reading (`{下|した}` is sent as した), so the engine never chooses a kanji reading itself. `--ids` limits generation to the listed lines. timing.json now also records each line's `duration`, the `spoken` text, and per-mora times (`moras`), which the sequence uses to time keyword highlights.
 
-From the repo root: `python3 voices/build_episode.py episodes/001-missing-wallet --dialogue dialogue.kana-draft.json --ids 24,25,26,27,28,29 --speakers voices/speakers.json --out engine/public/audio/cat-clue`
+From the repo root: `python3 voices/build_episode.py episodes/001-missing-wallet --dialogue dialogue.kana-draft.json --ids 24,25,26,27,28,29 --speakers voices/speakers.json --out engine/public/audio/cat-clue --speed 0.85 --phrase-gap 0.25`
 
-Draft voices are the ones CI already uses: Haru is VOICEVOX speaker 13 (青山龍星, ノーマル) and Yui is speaker 2 (四国めたん, ノーマル). They are placeholders, not approved casting. Before publication, the owner must confirm each character's VOICEVOX terms of use (commercial use and the required credit, e.g. "VOICEVOX:青山龍星"), and a fluent reviewer must check pronunciation and accent.
+Draft voices: Haru is VOICEVOX speaker 11 (玄野武宏, ノーマル, about 128 Hz average) and Yui is speaker 2 (四国めたん, ノーマル). The owner found speaker 13 (青山龍星, about 101 Hz) too deep to imitate, so it was replaced in the cat-clue sequence; the existing test video still uses 13. These are placeholders, not approved casting.
+
+Learner pacing (owner request, 2026-12-09): `--speed 0.85 --phrase-gap 0.25` slows speech and adds 0.25 s of silence between accent phrases (word groups such as もうふの / したを / みてください) that have no punctuation pause, so learners can hear each word and the breaks between words. Before publication, the owner must confirm each character's VOICEVOX terms of use (commercial use and the required credit, e.g. "VOICEVOX:青山龍星"), and a fluent reviewer must check pronunciation and accent.

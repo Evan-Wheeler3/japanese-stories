@@ -52,7 +52,7 @@ export const CUES: Cue[] = [
   cue(24, 'Haru', 'モモ、さいふはどこ？', "Momo, where's my wallet?", 1.2, 5.7, 2.6, [{ja: 'さいふ', en: 'wallet'}, {ja: 'どこ', en: 'where'}]),
   cue(25, 'Yui', 'モモちゃん、どこにいくの？', 'Momo, where are you going?', 6.6, 11.1, 7.4, [{ja: 'どこ', en: 'where'}]),
   cue(26, 'Haru', 'あ、もうふの{上|うえ}にいる。', "Oh, she's on the blanket.", 12.0, 16.5, 12.8, [{ja: 'もうふ', en: 'blanket', target: 'blanket'}, {ja: '上', en: 'on', reading: 'うえ'}]),
-  cue(27, 'Yui', 'ハルさん、もうふの{下|した}をみてください。', 'Haru, look under the blanket.', 17.2, 22.7, 18.4, [{ja: '下', en: 'under', reading: 'した'}, {ja: 'もうふ', en: 'blanket', target: 'blanket'}]),
+  cue(27, 'Yui', 'ハルさん、もうふの{下|した}をみてください。', 'Haru, look under the blanket.', 17.2, 23.2, 18.4, [{ja: '下', en: 'under', reading: 'した'}, {ja: 'もうふ', en: 'blanket', target: 'blanket'}]),
   cue(28, 'Haru', 'あっ、さいふだ！', 'Oh, my wallet!', 23.6, 27.6, 24.6, [{ja: 'さいふ', en: 'wallet', target: 'wallet'}]),
   cue(29, 'Haru', 'もうふの{下|した}にありました！', 'It was under the blanket!', 28.3, 32.8, 29.2, [{ja: 'もうふ', en: 'blanket', target: 'blanket'}, {ja: '下', en: 'under', reading: 'した'}]),
 ];

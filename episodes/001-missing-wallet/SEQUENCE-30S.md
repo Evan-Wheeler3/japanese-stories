@@ -44,3 +44,10 @@ What remains open:
 
 ## Voiced preview
 The draft VOICEVOX voices (see voices/README.md) are rendered with `--props` built from the cat-clue timing.json. Lip sync comes from the synthesis query's vowel timings, and each keyword highlight starts on the first mora of its word. Caption windows are unchanged, and every line fits inside its caption (checked by `CAT_CLUE_TIMING=… tests/catClue.test.ts`). Measured speech onsets in the local render were 2.7, 7.5, 12.9, 18.5, 24.7 and 29.3 s, against planned starts of 2.6, 7.4, 12.8, 18.4, 24.6 and 29.2 s. CI generates the same voices and uploads the `cat-clue-voiced-preview` artifact. This version is waiting for the owner's quick voiced re-check.
+
+### Voiced preview v2 (owner feedback 2026-12-09)
+The owner found Haru's voice too deep to imitate and asked for clearer pacing and word spacing. Changes:
+- Haru now uses speaker 11 (玄野武宏).
+- Speech runs at 0.85 speed, with a 0.25 s gap between word groups. Measured gaps between groups are about 0.3–0.5 s.
+- Line 27 now ends at 23.2 s instead of 22.7 s (3.9 s of speech), so it stays readable after Yui finishes speaking. All other timing is unchanged.
+A Haru voice audition (speakers 13, 11, 21 and 12, saying lines 24 and 26) was sent to the owner; 11 is the default until the owner chooses.
