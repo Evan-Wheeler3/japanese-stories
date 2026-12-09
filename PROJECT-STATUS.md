@@ -36,3 +36,4 @@
 
 - Owner clarified that learning editions have no fixed 17-minute runtime. Use flexible segment selection and timing; no artificial padding.
 - 2026-12-09: Episode 2 started. The owner chose the convenience-store story (いくらですか？ / How Much Is It?). Draft brief, kana-first script (24 lines) and review sheet in episodes/002-convenience-store/; the kanji test now checks the Episode 2 draft. Awaiting Gate A: native/fluent script review and owner approval. Proposal in the brief: Yui is the clerk (no new voice or licence needed).
+- 2026-12-09: Episode 2 Gate A passed: the owner reported a native/fluent reviewer approved the 24-line script as drafted, and the owner approved it. Next: voices (Gate B fluent audio review), convenience-store set and props (Gate C), 30-second sequence (Gate D).

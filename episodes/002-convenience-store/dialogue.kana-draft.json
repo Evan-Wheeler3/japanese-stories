@@ -1,7 +1,7 @@
 {
- "status": "draft-needs-fluent-review",
+ "status": "script-approved",
  "timing": "provisional scene windows, not audio timings",
- "note": "Episode 2 kana-first draft under docs/KANJI-POLICY.md. Furigana markup: {kanji|reading}. Needs fluent review (Gate A) and owner approval before voices or animation.",
+ "note": "Episode 2 kana-first draft under docs/KANJI-POLICY.md. Furigana markup: {kanji|reading}. Gate A passed 2026-12-09: approved by a native/fluent reviewer (as drafted, no changes reported) and by the owner.",
  "targetVocabulary": [
   "おにぎり",
   "おちゃ",

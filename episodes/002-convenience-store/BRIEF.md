@@ -1,6 +1,6 @@
 # Episode 2: いくらですか？ / How Much Is It?
 
-Draft for Gate A (fluent script review and owner approval). Not approved. Owner chose this story on 2026-12-09.
+Owner chose this story on 2026-12-09. Gate A passed 2026-12-09: the owner reported that a native/fluent reviewer approved the script as drafted (including the five questions below), and the owner approved the script.
 
 ## Story
 Continues Episode 1: Haru, wallet finally in hand, reaches the convenience store and finds Yui working behind the counter. He asks where the rice balls are, what a tuna rice ball is and how much things cost, and pays for a rice ball and tea. Payoff: Momo has stowed away in his bag, eyes the tuna rice ball, and Haru has to buy one more.
