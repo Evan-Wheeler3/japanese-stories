@@ -41,6 +41,14 @@ for (let t = 0; t < SEQUENCE_END; t += 0.1) {
   const b = t < INSIDE_AT ? {x0: -2200, x1: 2200, top: -1400, bottom: 900} : {x0: -1900, x1: 2300, top: -1300, bottom: 1000};
   assert(c.x - hw >= b.x0 && c.x + hw <= b.x1 && c.y - hh >= b.top && c.y + hh <= b.bottom, `camera leaves the set at ${t.toFixed(1)}`);
 }
+// the onigiri picture card pops up on the spoken word and stays through line 6
+{
+  const {wordCards} = await import('../src/episode/ep2.ts');
+  const [card] = wordCards();
+  const c5 = CUES.find(c => c.id === 5)!;
+  assert(card.at >= c5.speech && card.at < speechEnd(c5) && card.until === CUES.find(c => c.id === 6)!.end, 'onigiri card timing');
+  assert(frameSvg(card.at + 1).includes('onigiri') && !frameSvg(card.at - 0.2).includes('>onigiri<'), 'onigiri card shown only from the word');
+}
 for (const s of SFX) assert(s.at > 0 && s.at < SEQUENCE_END);
 for (let f = 0; f < SEQUENCE_END * FPS; f += 5) assert(!/NaN|Infinity|undefined/.test(frameSvg(f / FPS)), `frame ${f} invalid`);
 

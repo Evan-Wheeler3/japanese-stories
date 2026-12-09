@@ -11,6 +11,8 @@ import {Caption, JA_FONT} from '../sequence/Captions.tsx';
  */
 export type Episode2Props = {timing: {lines: VoiceLine[]} | null; audioDir?: string; sfx?: boolean; music?: boolean};
 export const EPISODE2_END = SEQUENCE_END;
+/** Original yo-pentatonic plucked-string tune (engine/scripts/make-music-ep2.py), same level and ducking as Episode 1's piano. */
+export const EP2_MUSIC = 'music/konbini.wav';
 export const Episode2: React.FC<Episode2Props> = ({timing, audioDir = 'audio/ep2', sfx = false, music = false}) => {
   const frame = useCurrentFrame(), {fps} = useVideoConfig(), t = frame / fps;
   const voice = useMemo(() => timing ? voiceFromTiming(timing) : undefined, [timing]);
@@ -31,7 +33,7 @@ export const Episode2: React.FC<Episode2Props> = ({timing, audioDir = 'audio/ep2
           <Audio src={staticFile(s.file)} volume={s.volume} />
         </Sequence>
       )) : null}
-      {music ? <Audio src={staticFile(MUSIC.file)} volume={(f: number) => gain(f / fps, speech)} /> : null}
+      {music ? <Audio src={staticFile(EP2_MUSIC)} volume={(f: number) => gain(f / fps, speech)} /> : null}
       <div style={{position: 'absolute', top: 24, right: 32, fontFamily: JA_FONT, fontSize: 22, color: 'rgba(58,53,50,0.55)'}}>DRAFT · Gate D sequence · pending owner review</div>
     </AbsoluteFill>
   );

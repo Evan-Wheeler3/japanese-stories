@@ -90,6 +90,7 @@ jobs:
           python3 scripts/make-sfx.py
           python3 -m pip install --quiet numpy
           python3 scripts/make-music.py 280
+          python3 scripts/make-music-ep2.py 60
           EP1_TIMING=public/audio/ep1/timing.json EP1_RECAP_TIMING=public/audio/ep1-recap/timing.json node --experimental-strip-types tests/episode1.test.ts
           python3 -c "import json; json.dump({'timing': json.load(open('public/audio/ep1/timing.json')), 'recapTiming': json.load(open('public/audio/ep1-recap/timing.json')), 'sfx': True, 'music': True}, open('/tmp/ep1-props.json', 'w'), ensure_ascii=False)"
       - name: Render voiced Episode 1 preview (540p)

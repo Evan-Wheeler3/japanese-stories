@@ -31,10 +31,18 @@ Each row: caption on screen · line · learning target (keywords bold, underline
 
 The sequence ends with a 1 s hold (0:34.5–0:35.5) as Haru looks at the chiller; line 7 continues from there.
 
+## Japanese-feel layer (owner feedback on the first preview: "more of a Japanese feel, a little more dramatic")
+Code: engine/src/episode/ep2fx.ts.
+- **Title banner** いくらですか？ / How Much Is It? slides in over the street shot (0:00.3–0:04.1), adding no time.
+- **On-screen sound words** (katakana onomatopoeia): ウィーン as the automatic doors open (0:03.4), ピンポーン on the shop chime (0:05.0). New on-screen Japanese: **needs fluent review**.
+- **Manga marks:** focus lines (集中線), a red "!" and a quick camera punch-in on Haru's double take (line 2); a small "!" over Yui; a sweat drop while Yui teases him about the wallet (line 3); sparkles on the wallet (line 4); wobbling "?" marks while he looks for the onigiri (line 5).
+- **Word picture card:** owner decision: words kept in Japanese in the English (おにぎり = onigiri) get a picture. When おにぎり is first spoken (line 5) a card with an onigiri picture, おにぎり and "onigiri" bursts into the top-left corner (bounce, turning light rays, sparkles), stays through line 6 and pulses when the word is said again. Captions stay at the bottom, clear of it.
+- **Music:** a new original tune in the Japanese yo pentatonic scale on a synthesised plucked string (koto-like), engine/scripts/make-music-ep2.py, at Episode 1's level and ducking.
+
 ## Sound
 - Voices: the Gate B lines at their cue times.
 - Effects (original, engine/scripts/make-sfx.py): automatic door at 0:03.4, shop chime (a rising three-note arpeggio, not any real chain's jingle) at 0:05.0, both under the dialogue.
-- Music: Episode 1's original piano, ducked under every line.
+- Music: the original yo-pentatonic plucked-string tune (above), ducked under every line.
 
 ## Gate D
 Owner review of the rendered sequence: readable captions, purposeful movement, camera that helps, correct highlights. Fluent review of the final audio and owner approval remain required before publication.

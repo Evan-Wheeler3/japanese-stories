@@ -3,13 +3,14 @@
 // (outside, walking in, lines 1-6); the rest of the episode is added only after Gate D approval.
 import {h, g, toSvg, type SvgNode} from '../rig/svg.ts';
 import type {P} from '../rig/geometry.ts';
-import {drawHuman, solveReach, type ArmPose, type HumanOptions} from '../rig/body.ts';
+import {drawHuman, handPosition, solveReach, type ArmPose, type HumanOptions} from '../rig/body.ts';
 import {drawCat} from '../rig/cat.ts';
 import {drawBag, drawWallet, highlightFilter, outlined} from '../rig/props.ts';
 import {contactShadow} from '../rig/set.ts';
 import {CAT_SCALE, type HumanKey} from '../rig/style.ts';
 import {STORE, drawCounterBack, drawCounterFront, drawFridge, drawRegister, drawShelf, drawStore, drawStoreExterior} from '../rig/store.ts';
 import type {Expression, MouthShape} from '../rig/head.ts';
+import {exclaim, focusLines, questions, soundWord, sparkles, sweat, titleBanner, wordCard, backOut, type WordCard} from './ep2fx.ts';
 import {plainText, readingText} from '../kanjiPolicy.ts';
 import {mouthAtLocal, spokenSeconds} from '../visemes.ts';
 import {k, step, smoother, walking, blinkAt, arm, POSES, mixArm, wordTime, highlight as hlFor, type Keys, type Cue, type Keyword, type Voice} from '../sequence/catClue.ts';
@@ -135,7 +136,7 @@ export function yui(t: number, voice?: Voice): Actor {
 // a closer shot on the wallet, then a pan left to the onigiri shelf on あそこ.
 const CAM_OUT: [number, number, number][] = [[0, -650, 0.64], [3.6, 120, 0.7], [4.9, 280, 0.74]];
 const CAM_IN: [number, number, number][] = [
-  [INSIDE_AT, 150, 0.58], [8.6, 150, 0.6], [10.2, 900, 0.95], [12.2, 920, 0.95], [13.8, 1225, 1.2], [20.6, 1225, 1.2], [21.6, 1180, 1.3], [24.4, 1180, 1.3],
+  [INSIDE_AT, 150, 0.58], [8.6, 150, 0.6], [9.45, 330, 0.8], [9.7, 360, 1.25], [10.8, 360, 1.25], [11.7, 900, 0.95], [12.2, 920, 0.95], [13.8, 1225, 1.2], [20.6, 1225, 1.2], [21.6, 1180, 1.3], [24.4, 1180, 1.3],
   [25.6, 1225, 1.15], [30.6, 1225, 1.15], [32.0, 640, 0.78], [SEQUENCE_END, 640, 0.78],
 ];
 export function camera(t: number): {x: number; y: number; zoom: number} {
@@ -177,11 +178,45 @@ export function sceneAt(t: number, voice?: Voice): SvgNode {
       contactShadow(H.x, 86 * H.scale, H.y * 0.2), haruAndBag(H, heldH, bagWiggle(t)),
     ];
   }
+  world.push(...marks(t, H, isOutside(t) ? null : yui(t, voice)));
   return g(world, {transform: `translate(${WIDTH / 2} ${HEIGHT / 2}) scale(${cam.zoom.toFixed(4)}) translate(${(-cam.x).toFixed(1)} ${(-cam.y).toFixed(1)})`});
 }
 
+// ---------- manga marks and the screen overlay (ep2fx.ts) ----------
+const HEAD_TOP = {haru: -690, yui: -640};
+const popIn = (t: number, a: number, b: number) => t < a || t > b ? 0 : backOut((t - a) / 0.3) * Math.min(1, (b - t) / 0.25);
+function marks(t: number, H: Actor, Y: Actor | null): SvgNode[] {
+  const n: SvgNode[] = [];
+  n.push(...exclaim(H.x + 150, HEAD_TOP.haru + 230, popIn(t, 9.62, 10.9)));                            // line 2: the double take
+  if (Y) n.push(...exclaim(Y.x + 130, Y.y + HEAD_TOP.yui + 150, 0.7 * popIn(t, 9.75, 10.7), '#FF8C32'));
+  n.push(...sweat(H.x - 95, -560, popIn(t, 17.4, 20.0), t));                                       // line 3: teased about the wallet
+  if (walletInHand(t)) { const [hx, hy] = handPosition('haru', 'right', H.o); n.push(...sparkles(H.x + hx, hy, t, popIn(t, 21.2, 24.2))); } // line 4
+  n.push(...questions(H.x + 170, HEAD_TOP.haru + 170, t, popIn(t, 25.5, 29.2)));                       // line 5: where?
+  return n;
+}
+const toScreen = (wx: number, wy: number, cam: {x: number; y: number; zoom: number}): [number, number] => [WIDTH / 2 + (wx - cam.x) * cam.zoom, HEIGHT / 2 + (wy - cam.y) * cam.zoom];
+/** Picture cards for words kept in Japanese, timed to the spoken word. */
+export function wordCards(voice?: Voice): WordCard[] {
+  const kw = (id: number) => { const c = CUES.find(c => c.id === id)!; return wordTime(c, c.keywords.find(k => k.ja === 'おにぎり')!, voice); };
+  return [{ja: 'おにぎり', romaji: 'onigiri', icon: 'onigiri', at: kw(5), until: CUES.find(c => c.id === 6)!.end, pulses: [kw(6)]}];
+}
+/** Sound words (katakana onomatopoeia, pending fluent review), shown on screen near their source. */
+export const SOUND_WORDS = [
+  {ja: 'ウィーン', en: 'automatic door', at: 3.4, until: 4.7, world: [300, -560] as P, color: '#5B8DEF', rot: -6},
+  {ja: 'ピンポーン', en: 'shop chime', at: INSIDE_AT, until: 6.6, world: [STORE.door.x + 420, -690] as P, color: '#FF8C32', rot: 6},
+];
+export function overlay(t: number, voice?: Voice): SvgNode[] {
+  const cam = camera(t), n: SvgNode[] = [];
+  n.push(...titleBanner(t, 0.3, 4.1, 'いくらですか？', 'How Much Is It?', 'Episode 2'));
+  for (const w of SOUND_WORDS) { const [sx, sy] = toScreen(w.world[0], w.world[1], cam); n.push(...soundWord(w.ja, sx, sy, t, w.at, w.until, w.color, w.rot)); }
+  const [fx, fy] = toScreen(haru(t, voice).x, -480, cam);
+  n.push(...focusLines(fx, fy, t, 9.55, 10.7));
+  for (const c of wordCards(voice)) n.push(...wordCard(c, t));
+  return n;
+}
+
 export function frameSvg(t: number, voice?: Voice, width = WIDTH, height = HEIGHT): string {
-  return toSvg(h('svg', {xmlns: 'http://www.w3.org/2000/svg', width, height, viewBox: `0 0 ${WIDTH} ${HEIGHT}`}, [h('defs', {}, [highlightFilter()]), sceneAt(t, voice)]));
+  return toSvg(h('svg', {xmlns: 'http://www.w3.org/2000/svg', width, height, viewBox: `0 0 ${WIDTH} ${HEIGHT}`}, [h('defs', {}, [highlightFilter()]), sceneAt(t, voice), ...overlay(t, voice)]));
 }
 
 /** Sound effects (original, engine/scripts/make-sfx.py), each about 6 dB under the dialogue. */
