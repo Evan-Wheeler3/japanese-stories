@@ -177,7 +177,8 @@
    "ja": "はい。二百円です。",
    "jaRuby": "はい。{二百|にひゃく}{円|えん}です。",
    "en": "Sure. That's 200 yen.",
-   "action": "Scans both items; the register shows 200"
+   "action": "Scans both items; the register shows 200",
+   "tts": "はい。二百円です。"
   },
   {
    "id": 16,
@@ -197,7 +198,8 @@
    "ja": "ありがとうございます。ふくろは いりますか？",
    "jaRuby": "ありがとうございます。ふくろは いりますか？",
    "en": "Thank you. Do you need a bag?",
-   "action": "Holds up a plastic shop bag"
+   "action": "Holds up a plastic shop bag",
+   "tts": "ありがとうございます。袋は要りますか？"
   },
   {
    "id": 18,
@@ -217,7 +219,8 @@
    "ja": "あれ？ かばんの 中に なにか いますよ。",
    "jaRuby": "あれ？ かばんの {中|なか}に なにか いますよ。",
    "en": "Huh? There's something in your bag.",
-   "action": "The bag wiggles; Yui leans over the counter"
+   "action": "The bag wiggles; Yui leans over the counter",
+   "tts": "あれ？かばんのなかになにか、いますよ。"
   },
   {
    "id": 20,

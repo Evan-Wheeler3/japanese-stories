@@ -17,8 +17,14 @@ RUBY=re.compile(r'\{([^{}|]+)\|([^{}|]+)\}')
 lines=json.loads((a.episode/a.dialogue).read_text(encoding='utf-8'))['lines']
 if a.ids: lines=[l for l in lines if l['id'] in {int(i) for i in a.ids.split(',')}]
 def spoken(line):
+    # 'tts' (optional): exact text for the engine when the kana reading parses badly, e.g. はい。二百円です。,
+    # where に in にひゃく is read as a particle. It must say the reviewed reading.
+    if 'tts' in line: return line['tts']
     # With furigana markup, synthesise the reviewed reading so the engine cannot misread kanji.
-    return RUBY.sub(lambda m:m.group(2),line['jaRuby']) if 'jaRuby' in line else line['ja']
+    text=RUBY.sub(lambda m:m.group(2),line['jaRuby']) if 'jaRuby' in line else line['ja']
+    # Spaces between word groups (わかちがき) are for captions only: as speech they become pauses.
+    # Spaces after sentence punctuation are kept, so earlier approved audio is unchanged.
+    return re.sub(r'(?<![、。！？…!?])\s+','',text)
 speakers=json.loads(a.speakers.read_text())
 a.out.mkdir(parents=True,exist_ok=True)
 timing=[]
