@@ -7,3 +7,5 @@
 - Voice candidates: Qwen3-TTS, Style-Bert-VITS2, VOICEVOX, AivisSpeech. Actual auditions and per-model commercial licensing required. Score pronunciation 30, naturalness 25, accent 20, clarity 15, consistency 5, expression 5. Proposed pass 90/100 plus no known errors and human approval.
 - Separate Japanese and English subtitle tracks; verify timing and text against approved audio.
 - No paid APIs by default. No copying competitor characters, audio or artwork.
+
+- Mandatory learning typography, reading holds, keyword emphasis, purposeful camera movement and contextual object highlighting: see docs/LEARNING-VISUAL-DIRECTION.md. This supersedes any conflicting subtitle or motion defaults.
