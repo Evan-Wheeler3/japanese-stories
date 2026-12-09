@@ -22,3 +22,14 @@ Caption holds use the draft reading policy (`engine/src/captionQA.ts`: at least 
 
 ## Acceptance (Gate D)
 Owner checks: captions readable and held long enough; movement purposeful with no static staging; camera helps rather than distracts; highlights only on the object the word refers to. Fluent Japanese review and final approval remain separate gates.
+
+## First preview (implementation notes)
+Composition `CatClueSequence` (engine/src/sequence), 33.5 s. Render a preview from engine/ with `npx remotion render src/index.ts CatClueSequence ../out/cat-clue-preview-540p.mp4 --scale=0.5`. It is silent, and lip sync is estimated from the kana at 0.13 s per mora.
+
+Changes from the plan above, for the owner to accept or reject at Gate D:
+- Shot 3: Haru points at Momo from beside the blanket (x −250) rather than walking right up to it, so Yui has room in shot 4.
+- Shot 4: Yui walks behind Haru to the blanket's right edge, crouches and points at the wallet corner from close range. At the start of shot 5 she stands and steps back while Haru moves in, so the two briefly cross.
+- Shot 6: the outline goes on the blanket during もうふ, not on the wallet. The line names the blanket and 下, and outlining the wallet while もうふ is emphasised would pair the word with the wrong object. The wallet is outlined in shot 5, during さいふ.
+- Highlights start at the estimated time each word is spoken and fade out with the caption.
+
+Checks: `tests/catClue.test.ts` confirms that the captions match the kana draft, follow the kanji policy and pass caption QA with no errors or reading-time warnings. It also confirms that highlights start inside the speech window, and it validates every fifth frame's SVG.

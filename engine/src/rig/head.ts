@@ -64,8 +64,13 @@ function bobCurtain(turn: number): string {
 }
 
 // ---------- face parts (drawn at the origin, then placed on the sphere) ----------
-function eye(pal: HumanPalette, expr: Expression): SvgNode[] {
+function eye(pal: HumanPalette, expr: Expression, blink = 0): SvgNode[] {
   const s = FACE.eyeSize;
+  if (blink > 0.8 && expr !== 'happy') {
+    const w = s * 0.95;
+    return [h('path', {d: `M${-w},0 Q0,${s * 0.45} ${w},0`, fill: 'none', stroke: pal.eye, 'stroke-width': s * 0.36, 'stroke-linecap': 'round'})];
+  }
+  if (blink > 0 && expr !== 'happy') return [g(eye(pal, expr), {transform: `scale(1 ${(1 - blink).toFixed(3)})`})];
   if (expr === 'happy') {
     const w = s * 1.15;
     return [h('path', {d: `M${-w},${s * 0.35} Q0,${-s * 1.2} ${w},${s * 0.35}`, fill: 'none', stroke: pal.eye, 'stroke-width': s * 0.45, 'stroke-linecap': 'round'})];
@@ -113,9 +118,9 @@ function place(x: number, y: number, turn: number, nodes: SvgNode[], minFacing =
   return [g(nodes, {transform: `translate(${pt([p.x, p.y])}) scale(${Math.max(0.3, p.facing).toFixed(3)} 1)`})];
 }
 
-export type HeadOptions = {pal: HumanPalette; hair: HairStyle; turn?: number; expr?: Expression; mouth?: MouthShape};
+export type HeadOptions = {pal: HumanPalette; hair: HairStyle; turn?: number; expr?: Expression; mouth?: MouthShape; blink?: number};
 /** Head centred at the origin. `back` goes behind the body (ears at the silhouette, hanging hair). */
-export function drawHead({pal, hair, turn = 0, expr = 'neutral', mouth: mouthShape}: HeadOptions): {back: SvgNode[]; front: SvgNode[]} {
+export function drawHead({pal, hair, turn = 0, expr = 'neutral', mouth: mouthShape, blink = 0}: HeadOptions): {back: SvgNode[]; front: SvgNode[]} {
   const back: SvgNode[] = [], front: SvgNode[] = [];
   const {eyeSize: s, eyeGap: gap, eyeY} = FACE;
   if (hair === 'bob') back.push(h('path', {d: bobCurtain(turn), fill: pal.hair}));
@@ -156,7 +161,7 @@ export function drawHead({pal, hair, turn = 0, expr = 'neutral', mouth: mouthSha
   // eyes and brows over the hair edge
   const browY = Math.max(eyeY - s * 1.6 - 10, -0.04 * ry) - (expr === 'surprised' ? 8 : 0);
   for (const side of [-1, 1]) {
-    front.push(...place(side * gap, eyeY, turn, eye(pal, expr)));
+    front.push(...place(side * gap, eyeY, turn, eye(pal, expr, blink)));
     front.push(...place(side * gap, browY, turn, brow(pal, expr, side)));
   }
   if (expr === 'worried') front.push(...place(0.86 * rx * 0.9, -0.3 * ry, turn, [h('path', {d: `M0,-14 Q8,6 0,10 Q-8,6 0,-14 Z`, fill: HIGHLIGHT})], 0.1));
