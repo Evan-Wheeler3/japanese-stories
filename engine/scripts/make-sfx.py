@@ -1,4 +1,4 @@
-"""Synthesise the original Episode 1 sound effects (no third-party samples): a two-tone doorbell and a door opening.
+"""Synthesise the original sound effects (no third-party samples): Episode 1 doorbell and door; Episode 2 shop chime and automatic door.
 Writes 16-bit mono WAVs to engine/public/sfx/ (gitignored, regenerated in CI)."""
 import math, pathlib, random, struct, wave
 RATE = 44100
@@ -39,6 +39,24 @@ def door_open():
         out[i] = click + swing
     return out
 
+def store_chime():
+    # Episode 2 shop-entry chime: an original rising three-note arpeggio (G5, B5, D6), soft and short.
+    total = int(2.0 * RATE)
+    notes = [chime(f, s, 1.4, total) for f, s in ((783.99, 0.0), (987.77, 0.16), (1174.66, 0.32))]
+    return [sum(v) for v in zip(*notes)]
+
+def auto_door():
+    # Episode 2 automatic sliding door: a soft motor hum with a filtered-air swell, no latch.
+    rnd = random.Random(11)
+    total = int(1.0 * RATE); out = [0.0] * total; lp = 0.0
+    for i in range(total):
+        t = i / RATE
+        env = math.sin(math.pi * min(1, t / 0.9)) ** 2
+        lp += 0.05 * (rnd.uniform(-1, 1) - lp)
+        out[i] = env * (2.5 * lp + 0.25 * math.sin(2 * math.pi * 110 * t) + 0.12 * math.sin(2 * math.pi * 220 * t))
+    return out
+
 if __name__ == '__main__':
     write('doorbell.wav', doorbell()); write('door-open.wav', door_open())
-    print(f'wrote doorbell.wav and door-open.wav to {OUT}')
+    write('store-chime.wav', store_chime()); write('auto-door.wav', auto_door())
+    print(f'wrote doorbell.wav, door-open.wav, store-chime.wav and auto-door.wav to {OUT}')
