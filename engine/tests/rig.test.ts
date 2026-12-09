@@ -35,7 +35,7 @@ assert(Math.abs(p1.x + p2.x) < 1e-9, 'symmetric turns');
   const st = await import('../src/rig/store.ts');
   const {toSvg: svgOf} = await import('../src/rig/svg.ts');
   const {drawHuman: human} = await import('../src/rig/body.ts');
-  const parts = [st.drawStore(0), st.drawStore(1), st.drawShelf(0), st.drawShelf(2), st.drawFridge(0), st.drawFridge(1, true), st.drawCounterBack(), st.drawCounterFront(),
+  const parts = [st.drawStore(0), st.drawStore(1), st.drawStoreExterior(0), st.drawStoreExterior(1), st.drawShelf(0), st.drawShelf(2), st.drawFridge(0), st.drawFridge(1, true), st.drawCounterBack(), st.drawCounterFront(),
     st.drawRegister(null), st.drawRegister(200, 1), st.drawShopBag(), st.drawCoin(), st.drawTea(), st.drawOnigiri(st.TUNA), st.drawPriceTag(100)];
   for (const turn of [-90, -30, 0, 30, 90]) parts.push(human('yui', {turn, apron: '#25A194', crouch: 0.3}));
   for (const p of parts) assert(!/NaN|undefined|Infinity/.test(svgOf(p)), 'store parts render cleanly');

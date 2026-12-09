@@ -8,7 +8,7 @@ import {drawCat} from '../src/rig/cat.ts';
 import {drawBag, drawWallet, highlightFilter, outlined} from '../src/rig/props.ts';
 import {contactShadow} from '../src/rig/set.ts';
 import {CAT_SCALE} from '../src/rig/style.ts';
-import {STORE, TUNA, drawCoin, drawCounterBack, drawCounterFront, drawFridge, drawOnigiri, drawPriceTag, drawRegister, drawShelf, drawShopBag, drawStore, drawTea} from '../src/rig/store.ts';
+import {STORE, TUNA, drawCoin, drawCounterBack, drawCounterFront, drawFridge, drawOnigiri, drawPriceTag, drawRegister, drawShelf, drawShopBag, drawStore, drawStoreExterior, drawTea} from '../src/rig/store.ts';
 import {POSES, arm} from '../src/sequence/catClue.ts';
 
 const OUT = new URL('../../out/store-sheet/', import.meta.url).pathname;
@@ -32,10 +32,12 @@ const counterScene = (total: number | null, momo: number, extra: SvgNode[] = [])
   drawStore(), drawShelf(1), drawFridge(0, true), drawCounterBack(),
   at(1500, -30, [yuiClerk({pose: {left: POSES.rest, right: POSES.rest}})]),
   drawCounterFront(), at(1760, STORE.counter.top, [drawRegister(total)]),
-  at(1260, STORE.counter.top - 34, [drawOnigiri(TUNA)]), at(1340, STORE.counter.top - 56, [drawTea()]),
+  at(1480, STORE.counter.top - 34, [drawOnigiri(TUNA)]), at(1570, STORE.counter.top - 56, [drawTea()]),
   ...haruWithBag(950, {turn: 30, expr: momo ? 'surprised' : 'happy', mouth: momo ? 'o' : undefined}, momo), ...extra,
 ];
 const scenes: Record<string, string> = {
+  // 0. outside: Haru walks up to the shopfront; the automatic doors are opening
+  'store-outside': view([-1700, -1300, 3600, 2025], [drawStoreExterior(0.6), ...haruWithBag(-150, {turn: 60, expr: 'happy', walk: 1, walkPhase: 0.8})], 1920, 1080),
   // 1. establishing wide shot
   'store-wide': view([-1580, -1250, 3440, 1935], [
     drawStore(1), drawShelf(), drawFridge(), drawCounterBack(), at(1500, -30, [yuiClerk({pose: {left: POSES.rest, right: arm(150, 150, 10, 10, 'open')}})]), drawCounterFront(),
