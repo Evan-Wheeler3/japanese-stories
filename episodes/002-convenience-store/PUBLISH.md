@@ -67,7 +67,7 @@ learn japanese, japanese for beginners, easy japanese, japanese story, japanese 
 
 ## Thumbnail
 - `out/ep2-thumb/thumbnail.png` (1280×720, not in Git), made by `node --experimental-strip-types scripts/thumbnail-ep2.ts` from engine/.
-- The episode's own scene at 110.4 s (Momo has just popped out of Haru's bag at the till, Yui laughing), big yellow "HOW MUCH IS IT?", a large onigiri and one small Japanese word (いくら？). Same style as Episode 1: English prominent, little text, heads not cut.
+- The episode's own scene at 110.4 s (Momo has just popped out of Haru's bag at the till, Yui laughing), big yellow "GOING SHOPPING!", a large onigiri and one small Japanese word (おにぎり). Owner feedback 2026-12-09: the thumbnail text should be about the whole video, not a phrase (first version said "HOW MUCH IS IT?" with いくら？). Same style as Episode 1: English prominent, little text, heads not cut.
 
 ## Pinned comment idea
 `Momo wants one more onigiri! How do you ask for "one more, please" in Japanese? 👇` (answer: もう一つ ください)

@@ -21,11 +21,11 @@ const {chromium} = createRequire(new URL('../package.json', import.meta.url).pat
 const browser = await chromium.launch();
 const page = await browser.newPage({viewport: {width: 1280, height: 720}});
 await page.setContent(`<html><body style="margin:0;width:1280px;height:720px;position:relative;overflow:hidden">
-  <div style="position:absolute;left:-260px;top:0">${scene}</div>
+  <div style="position:absolute;left:-420px;top:0">${scene}</div>
   <div style="position:absolute;right:0;top:0;width:560px;height:720px;background:linear-gradient(90deg,rgba(255,248,236,0) 0%,rgba(255,248,236,0.85) 30%,rgba(255,248,236,0.92) 100%)"></div>
-  <div style="position:absolute;right:40px;top:60px;transform:rotate(-3deg);text-align:right">${text('HOW<br>MUCH<br>IS IT?', 124, '#FFD23F', '#2B2440', 22)}</div>
+  <div style="position:absolute;right:36px;top:90px;transform:rotate(-3deg);text-align:right">${text('GOING<br>SHOPPING!', 104, '#FFD23F', '#2B2440', 22)}</div>
   <div style="position:absolute;right:300px;bottom:30px;transform:rotate(-6deg)">${icon}</div>
-  <div style="position:absolute;right:50px;bottom:70px;transform:rotate(4deg)">${text('いくら？', 64, '#FFFFFF', '#2B2440', 12)}</div>
+  <div style="position:absolute;right:50px;bottom:70px;transform:rotate(4deg)">${text('おにぎり', 60, '#FFFFFF', '#2B2440', 12)}</div>
 </body></html>`);
 await page.waitForTimeout(300);
 await page.screenshot({path: `${OUT}thumbnail.png`});
