@@ -1,0 +1,24 @@
+# Representative sequence: the cat clue (about 33 seconds)
+
+Draft plan for Gate D (motion and pacing). Uses the Gate C-approved rig (`engine/src/rig`), the kana draft script (`dialogue.kana-draft.json`, lines 24–29, still pending fluent review) and docs/LEARNING-VISUAL-DIRECTION.md. Separate from the existing test video, which stays unchanged.
+
+Why this stretch: it carries most of the episode's target vocabulary (さいふ, どこ, もうふ, 上, 下), has a visible object for every key word, and needs real acting (crouching, walking, pointing, lifting).
+
+Caption holds use the draft reading policy (`engine/src/captionQA.ts`: at least 3 s; 5 Japanese characters/s plus 2.5 English words/s). Captions are screen-space, bottom third; Japanese large with furigana above the allowed kanji, English beneath. Keywords are emphasised the same way in both languages (bold, underline and colour, never colour alone).
+
+| # | Time | Line | Learning target | Caption hold | Character action | Camera | Object highlight |
+|---|---|---|---|---|---|---|---|
+| 1 | 0–6 s | 24 Haru: モモ、さいふはどこ？ | さいふ = wallet, どこ = where | 3.2 s needed, held 4.5 s | Haru walks in, crouches by Momo, open hand asking. Momo looks up, tilts head, blinks. | Slow push-in from wide room to a two-shot on Haru and Momo. | None: the wallet is not visible yet. |
+| 2 | 6–11.5 s | 25 Yui: モモちゃん、どこにいくの？ | どこ = where, いく = go | 4.2 s needed, held 4.5 s | Momo stands and trots left. Yui walks after her; Haru turns his head to follow. | Lateral pan left, leading Momo. | None: no target object (Momo is the subject). |
+| 3 | 11.5–17 s | 26 Haru: あ、もうふの上にいる。 | もうふ = blanket, 上(うえ) = on | 3.8 s needed, held 4.5 s | Momo hops onto the blanket, circles, settles. Haru points at her. | Camera settles on the blanket, gentle push-in. | Blanket outlined in light blue (#8ED8FF) while もうふ / blanket is emphasised. |
+| 4 | 17–23 s | 27 Yui: ハルさん、もうふの下をみてください。 | 下(した) = under, みて = look | 5.2 s needed, held 5.5 s | Yui crouches and points at the corner of the blanket; a wallet corner peeks out. Haru looks where she points. | Hold, slight reframe toward the blanket corner. | Blanket outlined again during もうふ; Yui's point and gaze lead to the corner. |
+| 5 | 23–28 s | 28 Haru: あっ、さいふだ！ | さいふ = wallet | 3.0 s needed, held 4 s | Haru grips and lifts the blanket; Momo hops off, surprised; the wallet is revealed. Haru: surprised, then happy. | Push-in on the wallet. | Wallet outlined during さいふ / wallet. |
+| 6 | 28–33 s | 29 Haru: もうふの下にありました！ | 下 = under, もうふ = blanket | 4.2 s needed, held 4.5 s | Haru stands holding the wallet up; Yui and Momo happy. | Pull back to a three-shot. | Wallet outlined in Haru's hand, tracking it as he raises it. |
+
+## Technical notes
+- New rig features needed: crouch, walk cycle (humans), standing/trotting cat, prop attachment to hands, a set in the approved style (floor, wall, window, blanket, wallet), a 2D camera (pan, push-in, pull-back) and screen-space captions with furigana and keyword emphasis.
+- Lip sync in the first preview uses estimated mouth shapes from the kana (one vowel shape per mora). It will be replaced by VOICEVOX timing for the kana lines once the voice pipeline reads the kana draft; this is draft speech, not the final voice.
+- Render a 960x540 preview first. Check captions on a phone at normal speed.
+
+## Acceptance (Gate D)
+Owner checks: captions readable and held long enough; movement purposeful with no static staging; camera helps rather than distracts; highlights only on the object the word refers to. Fluent Japanese review and final approval remain separate gates.
