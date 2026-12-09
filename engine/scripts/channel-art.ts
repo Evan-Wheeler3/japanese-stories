@@ -88,6 +88,7 @@ async function shot(name: string, w: number, hgt: number, body: string) {
       <div style="position:absolute;inset:0">${art([-180, -290, 360, 360], [cat({turn: -15})])}</div>`,
   };
   for (const [k, body] of Object.entries(options)) await shot(`profile-${k}`, 800, 800, body);
+  await shot('profile', 800, 800, options.peek);   // owner's choice (2026-12-09): B, peek
   // side-by-side preview at YouTube's circular crop
   const {readFileSync} = await import('node:fs');
   const img = (k: string) => `data:image/png;base64,${readFileSync(`${OUT}profile-${k}.png`).toString('base64')}`;
