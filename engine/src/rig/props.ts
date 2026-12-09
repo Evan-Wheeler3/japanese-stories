@@ -141,3 +141,19 @@ export function drawBag(open = 0, tip = 0): SvgNode {
   nodes.push(h('circle', {cx: 0, cy: -ht + 50 * (1 - open), r: 8, fill: '#F2C14E', opacity: open < 0.7 ? 1 : 0}));
   return g(nodes, {transform: tip ? `rotate(${(tip * 80).toFixed(1)} ${w / 2} 0)` : undefined});
 }
+
+/** Haru's cross-body shoulder bag (Episode 2 on): a flat messenger bag with a flap and buckle, same purple as BAG.
+ * Origin at the middle of the top edge; about 132 x 108. flapOpen 0..1 lifts the flap (Momo peeking out). */
+export function drawShoulderBag(flapOpen = 0): SvgNode {
+  const col = '#6C5BA8', w = 132, ht = 108;
+  return g([
+    h('rect', {x: -w / 2, y: 0, width: w, height: ht, rx: 16, fill: col}),
+    h('rect', {x: -w / 2 + 8, y: ht - 18, width: w - 16, height: 8, rx: 4, fill: darken(col, 0.14)}),
+    ...(flapOpen > 0.05 ? [h('ellipse', {cx: 0, cy: 4, rx: w * 0.42, ry: 10 * flapOpen, fill: '#3A3550'})] : []),
+    g([
+      h('path', {d: `M${-w / 2},4 Q${-w / 2},-4 ${-w / 2 + 12},-4 L${w / 2 - 12},-4 Q${w / 2},-4 ${w / 2},4 L${w / 2},62 Q${w / 2},74 ${w / 2 - 14},74 L${-w / 2 + 14},74 Q${-w / 2},74 ${-w / 2},62 Z`, fill: darken(col, 0.1)}),
+      h('rect', {x: -14, y: 54, width: 28, height: 24, rx: 5, fill: '#F2C14E'}),
+      h('rect', {x: -7, y: 61, width: 14, height: 10, rx: 3, fill: darken(col, 0.1)}),
+    ], {transform: `translate(0 ${(-4 - 70 * flapOpen).toFixed(1)}) scale(1 ${(1 - 0.85 * flapOpen).toFixed(3)})`}),
+  ]);
+}

@@ -5,7 +5,7 @@ import {h, g, toSvg, type SvgNode} from '../rig/svg.ts';
 import type {P} from '../rig/geometry.ts';
 import {drawHuman, handPosition, solveReach, type ArmPose, type HumanOptions} from '../rig/body.ts';
 import {drawCat} from '../rig/cat.ts';
-import {drawBag, drawWallet, highlightFilter, outlined} from '../rig/props.ts';
+import {drawShoulderBag, drawWallet, highlightFilter, outlined} from '../rig/props.ts';
 import {contactShadow} from '../rig/set.ts';
 import {CAT_SCALE, type HumanKey} from '../rig/style.ts';
 import {STORE, drawCounterBack, drawCounterFront, drawFridge, drawRegister, drawShelf, drawStore, drawStoreExterior} from '../rig/store.ts';
@@ -149,13 +149,15 @@ export function camera(t: number): {x: number; y: number; zoom: number} {
 // ---------- the frame ----------
 /** Haru's shoulder bag on the side facing the viewer, with an optional wiggle (Momo inside) and Momo peeking. */
 function haruAndBag(A: Actor, held: {left?: SvgNode[]; right?: SvgNode[]}, wiggle: number, momo = 0): SvgNode {
-  const side = Math.sin(A.o.turn! * Math.PI / 180) >= 0 ? 1 : -1, bagX = 118 * side, bagY = -130, s = 0.72;
-  const bob = A.o.walk ? Math.abs(Math.sin(A.o.walkPhase ?? 0)) * -6 : 0;
-  const cat = momo > 0 ? [g([drawCat({pose: 'sit', turn: 0, expr: 'happy'})], {transform: `translate(${bagX} ${bagY - 50 * s - 70 * momo}) scale(${CAT_SCALE})`})] : [];
+  // cross-body: strap from the far shoulder, across the chest, to a messenger bag resting against the near hip
+  const side = Math.sin(A.o.turn! * Math.PI / 180) >= 0 ? 1 : -1, facing = Math.abs(Math.sin(A.o.turn! * Math.PI / 180));
+  const bagX = side * (40 + 22 * facing), bagTop = -228, swing = A.o.walk ? Math.sin(A.o.walkPhase ?? 0) * 5 * A.o.walk : 0;
+  const corner = bagX - side * 56;
+  const cat = momo > 0 ? [g([drawCat({pose: 'sit', turn: 0, expr: 'happy'})], {transform: `translate(${bagX} ${bagTop + 10 - 70 * momo}) scale(${CAT_SCALE})`})] : [];
   return g([
     drawHuman('haru', {...A.o, held}),
-    h('path', {d: `M${-34 * side},-292 L${52 * side},-160 Q${bagX - 30 * side},${bagY - 80} ${bagX - 26 * side},${bagY - 80}`, stroke: '#4F4380', 'stroke-width': 10, fill: 'none', 'stroke-linecap': 'round'}),
-    ...cat, g([drawBag(0.4)], {transform: `translate(${bagX} ${(bagY + bob).toFixed(1)}) rotate(${wiggle.toFixed(1)}) scale(${s})`}),
+    h('path', {d: `M${(-58 * side * (1 - 0.75 * facing)).toFixed(1)},${(-338 + 58 * facing).toFixed(1)} C${-40 * side * (1 - 0.75 * facing)},-280 ${corner - side * 20},${bagTop - 30} ${corner},${bagTop + 6}`, stroke: '#4F4380', 'stroke-width': 11, fill: 'none', 'stroke-linecap': 'round'}),
+    ...cat, g([drawShoulderBag(momo > 0 ? 1 : 0)], {transform: `translate(${bagX.toFixed(1)} ${bagTop}) rotate(${(wiggle + swing).toFixed(1)} 0 0)`}),
   ], {transform: `translate(${A.x.toFixed(1)} ${A.y.toFixed(1)})${A.scale !== 1 ? ` scale(${A.scale.toFixed(3)})` : ''}`});
 }
 /** Foreshadowing: the bag twitches twice before Momo is revealed (line 19, later in the episode). */
