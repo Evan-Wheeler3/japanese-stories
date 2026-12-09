@@ -9,3 +9,4 @@
 7. Choose a lesson format per episode: standalone story, Japanese-only viewing, bilingual replay, recall exercises and/or final replay. Segment selection and duration are flexible; prioritize learning, readability and engagement over a fixed runtime. Never pad to reach 17 minutes.
 8. Validate subtitles, audio, assets, timing, educational clarity and final render. Gate E: learning review; Gate F: owner final approval. Never publish without explicit permission.
 9. Record retention and performance by segment; change rules only on evidence.
+10. Release: follow docs/CHANNEL.md (title, thumbnail and description formulas, release checklist, Shorts and schedule). Record each episode's published copy in its PUBLISH.md (template: episodes/001-missing-wallet/PUBLISH.md).

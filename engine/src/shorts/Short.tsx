@@ -1,0 +1,59 @@
+import React, {useMemo} from 'react';
+import {AbsoluteFill, Freeze, Sequence, useCurrentFrame} from 'remotion';
+import {Episode1, type Episode1Props} from '../episode/Episode1.tsx';
+import {CUES} from '../episode/ep1.ts';
+import {Caption, JA_FONT} from '../sequence/Captions.tsx';
+import {voiceFromTiming} from '../sequence/catClue.ts';
+import {OUTRO, SCALE, SERIES, SHORTS, SHORT_FPS, SHORT_W, VIDEO_H, VIDEO_TOP, cropLeft} from './ep1Shorts.ts';
+
+/**
+ * A vertical Short cut from Episode 1: series header and hook on top, the episode scene (cropped to follow the
+ * characters), the episode's own bilingual captions below, then a short closing card over the frozen last frame.
+ * Reuses the approved master's audio and visuals; it adds English-only text (header, hook, closing card).
+ */
+export type ShortProps = Episode1Props & {short: number};
+const BLUE = '#3F7BEA', INK = '#2B2440', CREAM = '#FFF8EC';
+const EN_FONT = '"Noto Sans", "DejaVu Sans", sans-serif';
+
+export const Short: React.FC<ShortProps> = ({short, ...ep}) => {
+  const s = SHORTS.find(x => x.id === short);
+  if (!s) throw new Error(`No Short ${short}`);
+  const frame = useCurrentFrame(), fps = SHORT_FPS;
+  const clipFrames = Math.round((s.to - s.from) * fps), fromFrame = Math.round(s.from * fps);
+  const inClip = frame < clipFrames;
+  const t = inClip ? s.from + frame / fps : s.poster;                 // episode time (the poster frame in the outro)
+  const voice = useMemo(() => ep.timing ? voiceFromTiming(ep.timing) : undefined, [ep.timing]);
+  const left = cropLeft(t, voice);
+  const cue = inClip ? CUES.find(c => t >= c.start && t < c.end) : undefined;
+  const outro = inClip ? 0 : Math.min(1, (frame - clipFrames) / (0.35 * fps));
+  const episode = <Episode1 {...ep} captions={false} musicWindow={[s.from, s.to]} />;
+  return (
+    <AbsoluteFill style={{background: CREAM}}>
+      {/* the episode, scaled to VIDEO_H and cropped to the action */}
+      <div style={{position: 'absolute', left: 0, top: VIDEO_TOP, width: SHORT_W, height: VIDEO_H, overflow: 'hidden'}}>
+        <div style={{position: 'absolute', left, top: 0, width: 1920, height: 1080, transform: `scale(${SCALE})`, transformOrigin: '0 0'}}>
+          <Sequence from={-fromFrame} durationInFrames={fromFrame + clipFrames} layout="none">{episode}</Sequence>
+          {inClip ? null : <Freeze frame={Math.round(s.poster * fps)}><Episode1 {...ep} captions={false} silent /></Freeze>}
+        </div>
+      </div>
+      {/* header: series label and this Short's hook */}
+      <div style={{position: 'absolute', left: 0, right: 0, top: 0, height: VIDEO_TOP, background: `linear-gradient(180deg, #5B8DEF 0%, ${BLUE} 100%)`, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'flex-end', paddingBottom: 34, boxSizing: 'border-box'}}>
+        <div style={{fontFamily: EN_FONT, fontWeight: 800, fontSize: 34, letterSpacing: '0.12em', color: '#FFD84D'}}>{SERIES.label} · {SERIES.level.toUpperCase()}</div>
+        <div style={{fontFamily: EN_FONT, fontWeight: 900, fontSize: 62, lineHeight: 1.15, color: '#fff', textAlign: 'center', marginTop: 14, padding: '0 40px', textShadow: `0 4px 0 ${INK}`}}>{s.hook}</div>
+      </div>
+      {/* captions under the scene (the episode's own bilingual cues) */}
+      {cue ? <div style={{position: 'absolute', left: 0, right: 0, top: VIDEO_TOP + VIDEO_H + 44, display: 'flex', justifyContent: 'center'}}>
+        <div style={{position: 'relative', width: 1070, height: 480, flex: 'none', transform: 'scale(0.95)', transformOrigin: '50% 0'}}><Caption cue={cue} t={t} top /></div>
+      </div> : null}
+      {/* closing card */}
+      {inClip ? null : <AbsoluteFill style={{background: `rgba(43,36,64,${0.55 * outro})`, alignItems: 'center', justifyContent: 'center'}}>
+        <div style={{opacity: outro, transform: `scale(${0.9 + 0.1 * outro})`, background: CREAM, borderRadius: 48, padding: '56px 70px', textAlign: 'center', boxShadow: '0 20px 60px rgba(0,0,0,0.3)'}}>
+          <div style={{fontFamily: EN_FONT, fontWeight: 900, fontSize: 64, color: INK, lineHeight: 1.15}}>{SERIES.outro}</div>
+          <div style={{fontFamily: EN_FONT, fontWeight: 800, fontSize: 44, color: BLUE, marginTop: 18}}>{SERIES.story}</div>
+          <div style={{fontFamily: JA_FONT, fontWeight: 700, fontSize: 34, color: '#8A8078', marginTop: 14}}>Part {s.id} of {SHORTS.length}</div>
+        </div>
+      </AbsoluteFill>}
+    </AbsoluteFill>
+  );
+};
+export const shortDuration = (id: number) => { const s = SHORTS.find(x => x.id === id)!; return Math.round((s.to - s.from + OUTRO) * SHORT_FPS); };

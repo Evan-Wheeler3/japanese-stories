@@ -33,6 +33,17 @@ function jaUnits(c: Cue): Unit[] {
   }
   return units;
 }
+/** Groups that must not break across lines when a caption wraps (narrow vertical Shorts):
+ * a keyword stays whole, and closing punctuation stays with the character before it. */
+function groups(units: Unit[]): Unit[][] {
+  const out: Unit[][] = [];
+  for (const u of units) {
+    const last = out[out.length - 1], prev = last?.[last.length - 1];
+    const join = prev && ((u.kw && prev.kw === u.kw) || /^[、。！？…）」』,.!?]$/.test(u.text));
+    if (join) last.push(u); else out.push([u]);
+  }
+  return out;
+}
 function enParts(c: Cue): {text: string; kw?: Keyword}[] {
   let parts: {text: string; kw?: Keyword}[] = [{text: c.en}];
   for (const kw of c.keywords) {
@@ -48,16 +59,18 @@ function enParts(c: Cue): {text: string; kw?: Keyword}[] {
 }
 const emph = (kw?: Keyword): React.CSSProperties => kw ? {color: kwColour(kw), fontWeight: 900, textDecoration: 'underline', textDecorationThickness: '0.08em', textUnderlineOffset: '0.18em'} : {};
 
-export const Caption: React.FC<{cue: CaptionCue; t: number}> = ({cue, t}) => {
+/** top: anchor the caption to the top of its container (vertical Shorts) instead of the bottom. */
+export const Caption: React.FC<{cue: CaptionCue; t: number; top?: boolean}> = ({cue, t, top = false}) => {
   const fade = Math.min(1, (t - cue.start) / 0.2, (cue.end - t) / 0.2);
   return (
-    <div style={{position: 'absolute', left: 0, right: 0, bottom: 44, display: 'flex', justifyContent: 'center', opacity: fade}}>
+    <div style={{position: 'absolute', left: 0, right: 0, ...(top ? {top: 30} : {bottom: 44}), display: 'flex', justifyContent: 'center', opacity: fade}}>
       <div style={{position: 'relative', background: 'rgba(30,26,46,0.86)', borderRadius: 28, padding: '22px 56px 24px', textAlign: 'center', minWidth: 900}}>
         <div style={{position: 'absolute', top: -30, left: 36, background: SPEAKER[cue.speaker], color: '#fff', fontFamily: JA_FONT, fontWeight: 700, fontSize: 32, padding: '6px 22px', borderRadius: 999}}>{cue.speaker}</div>
         <div lang="ja" style={{fontFamily: JA_FONT, fontWeight: 700, fontSize: 74, color: '#fff', lineHeight: 1.5, letterSpacing: '0.02em'}}>
-          {jaUnits(cue).map((u, i) => u.ruby
-            ? <ruby key={i} style={emph(u.kw)}>{u.text}<rt style={{fontSize: 30, fontWeight: 700, color: '#FFF4E0', textDecoration: 'none'}}>{u.ruby}</rt></ruby>
-            : <span key={i} style={emph(u.kw)}>{u.text}</span>)}
+          {groups(jaUnits(cue)).map((grp, gi) => (
+            <span key={gi} style={{whiteSpace: 'nowrap'}}>{grp.map((u, i) => u.ruby
+              ? <ruby key={i} style={emph(u.kw)}>{u.text}<rt style={{fontSize: 30, fontWeight: 700, color: '#FFF4E0', textDecoration: 'none'}}>{u.ruby}</rt></ruby>
+              : <span key={i} style={emph(u.kw)}>{u.text}</span>)}</span>))}
         </div>
         <div style={{fontFamily: '"Noto Sans", "DejaVu Sans", sans-serif', fontWeight: 600, fontSize: 44, color: '#FFF4E0', marginTop: 4}}>
           {enParts(cue).map((p, i) => <span key={i} style={emph(p.kw)}>{p.text}</span>)}

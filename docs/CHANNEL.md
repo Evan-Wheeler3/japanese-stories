@@ -1,0 +1,68 @@
+# Channel playbook
+
+The shared formats, branding and release routine for the YouTube channel. Episode-specific copy lives in each episode's PUBLISH.md (Episode 1: episodes/001-missing-wallet/PUBLISH.md). Owner decisions are dated; change them only with the owner.
+
+## Identity
+- Channel name: **Momo's Easy Japanese**.
+- Positioning: Japanese listening practice for beginners (JLPT N5) through short animated stories with slow, clear speech, kana-first subtitles with furigana, and English.
+- Cast: Haru, Yui and Momo the cat.
+
+## Channel description (2026-12-09)
+```
+Learn Japanese through short, easy stories! Japanese listening practice for beginners, with cute animated characters and slow, clear speech.
+
+Follow Haru, Yui and their cat Momo through everyday moments, like losing a wallet or going to the store, and pick up real Japanese the natural way: by listening to stories you can actually follow.
+
+In every episode:
+✅ Simple everyday Japanese at a beginner pace (JLPT N5)
+✅ Japanese subtitles in hiragana, with furigana over any kanji, plus English translations
+✅ Key words and phrases highlighted as you hear them
+✅ A review and quick quiz at the end, so you can say each word yourself
+
+Perfect for complete beginners, self-learners and anyone who wants comprehensible input in Japanese.
+
+Subscribe and learn a little Japanese with every story! 🐱
+やさしいにほんごで、たのしくべんきょうしましょう！
+
+Voices: VOICEVOX (玄野武宏, 四国めたん). Music and sound effects: original.
+```
+The Japanese line was flagged for fluent review.
+
+## Branding
+- Profile picture: option B "peek" (owner choice 2026-12-09): Momo's head as a die-cut sticker on a yellow circle over blue dots. No text.
+- Banner: the room, Haru and Yui waving, Momo on her blanket, a cream card with the channel name and "Learn Japanese with stories". Everything important inside YouTube's central 1546×423 safe area.
+- Colours: blue #3F7BEA / #5B8DEF, yellow #FFD84D / #FFD23F, ink #2B2440, cream #FFF8EC, teal #2EB5A5, light-blue highlight #8ED8FF. Fonts: Noto Sans CJK JP (Japanese and headings), Noto Sans.
+- Generator: engine/scripts/channel-art.ts (thumbnail, three profile options, banner).
+
+## Packaging rules
+- **Title formula:** `Japanese Listening Practice for Beginners | <Story hook>`. Search words first, story last; keep it to about 60 characters so it isn't cut on phones. Revisit the order once suggested/home traffic grows (owner discussion 2026-12-09).
+- **Thumbnail formula (owner feedback 2026-12-09):** one character with a big emotion, nobody's head cut off; a big English hook in yellow with a dark outline; at most one small Japanese word; little other text; the story's object visible. Same layout every episode so the series is recognisable.
+- **Description template:** a 2-sentence story hook with the target words in English → how the video teaches (subtitles, pace, recap) → word list (kana, romaji, English) → 3–4 key phrases → chapters (first at 0:00) → audience line + 3 hashtags → the voice credit block (required).
+- **Tags:** start from Episode 1's list and swap in the episode's words and story.
+- **Every new Japanese string** (description, comments, thumbnail) gets fluent review before posting.
+
+## Shorts format
+- 1080×1920, 15–60 s, cut from the approved episode only (no new Japanese, no new audio). Each holds whole caption lines.
+- Layout: blue header with "JAPANESE LISTENING PRACTICE · BEGINNER" and a one-line English hook (≤ 30 characters); the scene cropped to follow the characters (the speaker counts double); the episode's bilingual captions under the scene; a 2.2 s closing card "Full story on the channel / <story> / Part n of 5" over a frozen poster frame.
+- No slow intro: the hook text is on screen from the first frame. Five Shorts per episode, numbered Parts 1–5 in story order.
+- Code: engine/src/shorts/ (clip list per episode, `Short` composition `Ep1Short`), tests in engine/tests/shorts.test.ts, rendered in CI.
+
+## Loudness (finding 2026-12-09)
+- YouTube turns loud videos down to about -14 LUFS but does not turn quiet ones up. The Episode 1 master measures about -29 LUFS, so it plays noticeably quieter than most videos.
+- From now on every upload file goes through `engine/scripts/loudness.py` (one gain for the whole file plus a peak limiter, so the mix is unchanged). Target -16 LUFS (speech-focused content; well above the old level, a little under YouTube's reference so peaks stay clean). Shorts already do this in CI.
+- Proposed for the Episode 2 master onward (owner to confirm): apply the same step to the final 1080p master.
+
+## Release schedule (proposed 2026-12-09; owner to confirm)
+- **Wednesday:** the full episode.
+- **Thursday–Monday:** Shorts 1–5 of that episode, one per day.
+- **Tuesday:** a teaser Short for the next day's episode (or a re-cut of the best-performing Short).
+- A second weekly long video only once an episode reliably finishes production and fluent review with time to spare. A low-cost option: a "Japanese-only challenge" re-edit of the same episode (no English, for listening practice).
+
+## Release checklist (each episode)
+1. All gates passed and recorded in PROJECT-STATUS.md (fluent review of script and audio, owner approval of the final render). Never publish without the owner.
+2. Final 1080p master rendered with `final: true`; checked for size, audio, duration and no DRAFT label; CI run ID recorded.
+3. Title (formula), description (template, chapters checked against the upload), tags, thumbnail (formula), voice credit block.
+4. Add to the playlist "Japanese Listening for Beginners (Stories)"; end screen pointing at the next episode or the playlist; pinned comment with a simple question in Japanese.
+5. Five Shorts rendered and approved; each linked to the full episode; schedule them Thursday–Monday.
+6. Write the episode's PUBLISH.md (this file's Episode 1 version is the template).
+7. A week later: note click-through rate, average view duration, the retention dips and traffic sources in PROJECT-STATUS.md, and what to change next time.
