@@ -6,6 +6,6 @@
 4. Audition licensed Japanese voices, synthesize line-by-line audio and measure timings. Gate B: fluent-speaker audio approval.
 5. Create original reusable rigs and environments. Gate C: owner approves look stills.
 6. Build timed storyboard and animatic; inspect every shot. Gate D: owner approves motion and pacing.
-7. Assemble Japanese-only story, bilingual replay, recall exercises and final replay; test standalone five-minute format as an alternative.
+7. Choose a lesson format per episode: standalone story, Japanese-only viewing, bilingual replay, recall exercises and/or final replay. Segment selection and duration are flexible; prioritize learning, readability and engagement over a fixed runtime. Never pad to reach 17 minutes.
 8. Validate subtitles, audio, assets, timing, educational clarity and final render. Gate E: learning review; Gate F: owner final approval. Never publish without explicit permission.
 9. Record retention and performance by segment; change rules only on evidence.
