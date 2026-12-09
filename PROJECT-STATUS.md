@@ -8,6 +8,7 @@
 - 2026-12-09: Run 48340079491 (commit 74a65d1) passed: typecheck, caption, kanji and rig tests, voiced 15 s preview and release. Runs 48336987390 and 48339713060 were cancelled after apt hung 14+ minutes; apt installs now retry with timeouts.
 - 2026-12-09: First Gate D preview of the cat-clue sequence (`CatClueSequence`, 33.5 s, 960x540, silent, estimated lip sync), rendered locally. Gate D was approved by the owner on 2026-12-09 for the preview at commit 8281b61, with all three plan changes accepted. A voiced re-check, fluent Japanese review and publication approval are still pending.
 - 2026-12-09: CI run 48344557717 (commit 8281b61) passed every step. A voiced cat-clue preview using draft VOICEVOX voices (Haru 13, Yui 2) was rendered locally; it awaits the owner's quick re-check, and the voice licence terms still need confirming. CI run 48345784648 (commit b3b34fb) passed every step: it generated the voices, checked the voiced timing, rendered the voiced preview and uploaded it as the cat-clue-voiced-preview artifact.
+- 2026-12-09: Following owner feedback, Haru's voice changed to speaker 11 (玄野武宏) and learner pacing was added (0.85 speed, 0.25 s gaps between word groups). The owner accepted the recommendations, including the v2 voiced preview as the Gate D voiced re-check. Still open: VOICEVOX licence terms, fluent Japanese review and publication approval.
 - Owner considers preview a good starting point but animation quality lackluster. No creative approval for production.
 
 ## Next

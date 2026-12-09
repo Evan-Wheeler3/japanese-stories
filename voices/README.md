@@ -11,6 +11,6 @@ The script produces WAV files, synthesis query JSON and timing.json. It measures
 
 From the repo root: `python3 voices/build_episode.py episodes/001-missing-wallet --dialogue dialogue.kana-draft.json --ids 24,25,26,27,28,29 --speakers voices/speakers.json --out engine/public/audio/cat-clue --speed 0.85 --phrase-gap 0.25`
 
-Draft voices: Haru is VOICEVOX speaker 11 (玄野武宏, ノーマル, about 128 Hz average) and Yui is speaker 2 (四国めたん, ノーマル). The owner found speaker 13 (青山龍星, about 101 Hz) too deep to imitate, so it was replaced in the cat-clue sequence; the existing test video still uses 13. These are placeholders, not approved casting.
+Draft voices: Haru is VOICEVOX speaker 11 (玄野武宏, ノーマル, about 128 Hz average) and Yui is speaker 2 (四国めたん, ノーマル). The owner found speaker 13 (青山龍星, about 101 Hz) too deep to imitate, so it was replaced in the cat-clue sequence; the existing test video still uses 13. The owner chose speaker 11 for Haru on 2026-12-09, from an audition of speakers 13, 11, 21 and 12. These voices are still drafts: licence terms and fluent review are pending.
 
 Learner pacing (owner request, 2026-12-09): `--speed 0.85 --phrase-gap 0.25` slows speech and adds 0.25 s of silence between accent phrases (word groups such as もうふの / したを / みてください) that have no punctuation pause, so learners can hear each word and the breaks between words. Before publication, the owner must confirm each character's VOICEVOX terms of use (commercial use and the required credit, e.g. "VOICEVOX:青山龍星"), and a fluent reviewer must check pronunciation and accent.

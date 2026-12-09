@@ -50,4 +50,11 @@ The owner found Haru's voice too deep to imitate and asked for clearer pacing an
 - Haru now uses speaker 11 (玄野武宏).
 - Speech runs at 0.85 speed, with a 0.25 s gap between word groups. Measured gaps between groups are about 0.3–0.5 s.
 - Line 27 now ends at 23.2 s instead of 22.7 s (3.9 s of speech), so it stays readable after Yui finishes speaking. All other timing is unchanged.
-A Haru voice audition (speakers 13, 11, 21 and 12, saying lines 24 and 26) was sent to the owner; 11 is the default until the owner chooses.
+A Haru voice audition (speakers 13, 11, 21 and 12, saying lines 24 and 26) was sent to the owner.
+
+Owner decision on 2026-12-09, in the Claude Code session: "Go with your recommendations". This means:
+- Haru's draft voice is speaker 11 (玄野武宏).
+- The pause of about 1 s after あっ、 in line 28 stays.
+- The v2 voiced preview (commit 4bef369) is accepted as the voiced re-check of Gate D.
+
+Still open: confirming the VOICEVOX licence terms and credit wording for the voices, native or fluent Japanese review of the script and audio, and owner approval before publication.
