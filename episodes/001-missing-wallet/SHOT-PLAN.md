@@ -161,9 +161,7 @@ Each row lists:
   - three story phrases replayed with repeat pauses: lines 15, 29 and 8, covering 上, 下 and 中
   - a two-question quiz
 - **Recap words:** in `recap.kana-draft.json`.
-- **Still needed before publication:**
-  - a fluent re-check of Haru's new audio and the recap
-  - the owner's approval of this version
+- **Approvals (2026-12-09):** fluent re-check passed (reported by the owner), and the owner approved this version for publication.
 
 ## Acceptance
 Owner review of this plan. Then, after animation, Gate D review of a full-episode preview, using the same criteria as the cat-clue sequence: readable captions; purposeful movement with no static staging; camera that helps; outlines only on the named object. Native or fluent Japanese review of the script and audio, voice licence confirmation and publication approval remain separate gates.
