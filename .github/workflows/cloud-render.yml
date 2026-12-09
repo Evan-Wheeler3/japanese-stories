@@ -6,6 +6,7 @@ on:
       - 'episodes/**'
       - 'voices/**'
       - '.github/workflows/cloud-render.yml'
+      - 'render-requests/**'
   workflow_dispatch:
     inputs:
       mode:
@@ -111,7 +112,7 @@ jobs:
           mkdir -p ../out
           start=$((PART*1800))
           end=$((start+1799))
-          npx remotion render src/index.ts FullPilot "../out/part-$PART.mp4" --frames="$start-$end" --codec=h264 --props=/tmp/pilot-props.json --concurrency=2
+          npx remotion render src/index.ts FullPilot "../out/part-$PART.mp4" --frames="$start-$end" --muted --codec=h264 --props=/tmp/pilot-props.json --concurrency=2
       - uses: actions/upload-artifact@v4
         with:
           name: part-${{ matrix.part }}
@@ -128,6 +129,10 @@ jobs:
           pattern: part-*
           path: parts
           merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          name: draft-dialogue
+          path: audio
       - run: |
           sudo apt-get update && sudo apt-get install -y ffmpeg
           cd parts
@@ -135,7 +140,26 @@ jobs:
             test -s "part-$i.mp4"
             printf "file 'part-%s.mp4'\n" "$i" >> concat.txt
           done
-          ffmpeg -v error -f concat -safe 0 -i concat.txt -c copy -movflags +faststart pilot.mp4
+          ffmpeg -v error -f concat -safe 0 -i concat.txt -c copy silent.mp4
+          python3 - <<'PY'
+          import json, wave, pathlib
+          root=pathlib.Path('../audio')
+          lines=json.loads((root/'timing.json').read_text())['lines']
+          rate=24000
+          mix=bytearray(300*rate*2)
+          for line in lines:
+              with wave.open(str(root/line['audio']),'rb') as w:
+                  assert (w.getframerate(),w.getnchannels(),w.getsampwidth())==(rate,1,2)
+                  data=w.readframes(w.getnframes())
+              offset=round(line['start']*rate)*2
+              assert offset>=0 and offset+len(data)<=len(mix)
+              mix[offset:offset+len(data)]=data
+          with wave.open('dialogue.wav','wb') as w:
+              w.setparams((1,2,rate,0,'NONE','not compressed'))
+              w.writeframes(mix)
+          PY
+          ffmpeg -v error -i silent.mp4 -i dialogue.wav -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 128k -movflags +faststart pilot.mp4
+          test -n "$(ffprobe -v error -select_streams a:0 -show_entries stream=codec_name -of csv=p=0 pilot.mp4)"
           frames=$(ffprobe -v error -select_streams v:0 -show_entries stream=nb_frames -of csv=p=0 pilot.mp4)
           test "$frames" = 9000
           python3 - <<'PY'
