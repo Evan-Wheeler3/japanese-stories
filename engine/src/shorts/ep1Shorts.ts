@@ -10,14 +10,16 @@ export const OUTRO = 2.2;
 export const SERIES = {label: 'JAPANESE LISTENING PRACTICE', level: 'Beginner', story: "Where's My Wallet?", outro: 'Full story on the channel'};
 
 /** poster: the episode moment frozen behind the closing card (a calm, well-framed frame). */
-export type Short = {id: number; from: number; to: number; poster: number; hook: string; title: string};
+export type Short = {id: number; from: number; to: number; poster: number; hook: string};
 export const SHORTS: Short[] = [
-  {id: 1, from: 1.6, to: 27.0, poster: 21.0, hook: "Haru can't find his wallet!", title: "How to say \"My wallet is missing!\" in Japanese"},
-  {id: 2, from: 28.5, to: 51.4, poster: 45.0, hook: 'On the desk? In the bag?', title: 'Japanese for beginners: on the desk, inside the bag'},
-  {id: 3, from: 82.5, to: 115.0, poster: 104.5, hook: 'Yui helps him look', title: 'Easy Japanese listening: "Is it on the desk?"'},
-  {id: 4, from: 132.8, to: 165.3, poster: 158.0, hook: 'The cat knows where it is...', title: "Can you understand this Japanese? The cat found the wallet!"},
-  {id: 5, from: 165.8, to: STORY_END, poster: 189.5, hook: 'Wallet found... but wait!', title: 'Simple Japanese listening practice: "Oh, my keys!"'},
+  {id: 1, from: 1.6, to: 27.0, poster: 21.0, hook: "Haru can't find his wallet!"},
+  {id: 2, from: 28.5, to: 51.4, poster: 45.0, hook: 'On the desk? In the bag?'},
+  {id: 3, from: 82.5, to: 115.0, poster: 104.5, hook: 'Yui helps him look'},
+  {id: 4, from: 132.8, to: 165.3, poster: 158.0, hook: 'The cat knows where it is...'},
+  {id: 5, from: 165.8, to: STORY_END, poster: 189.5, hook: 'Wallet found... but wait!'},
 ];
+/** YouTube title (owner's format, 2026-12-09): series label | story | part number. */
+export const shortTitle = (s: Short) => `Japanese Listening Practice | ${SERIES.story} Pt.${s.id}`;
 export const shortSeconds = (s: Short) => s.to - s.from + OUTRO;
 export const shortFrames = (s: Short) => Math.round(shortSeconds(s) * SHORT_FPS);
 /** Cues inside a clip (all of them must fit whole). */
