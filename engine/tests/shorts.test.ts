@@ -79,3 +79,27 @@ for (const s of SHORTS3) {
 for (let i = 1; i < SHORTS3.length; i++) assert.ok(SHORTS3[i].from >= SHORTS3[i - 1].to - 1e-9, 'Episode 3 Shorts do not overlap');
 for (const c of CUES3) assert.ok(SHORTS3.some(s => c.start >= s.from && c.end <= s.to), `Episode 3 line ${c.id} is in a Short`);
 console.log(`episode 3 shorts tests passed (${SHORTS3.map(s => shortSeconds3(s).toFixed(1) + ' s').join(', ')})`);
+// ---------- Episode 4 Shorts: same rules ----------
+import {SHORTS4, SERIES4, shortSeconds4, shortTitle4, cuesIn4, cropLeft4} from '../src/shorts/ep4Shorts.ts';
+import {STORY_END as STORY_END4, CUES as CUES4} from '../src/episode/ep4.ts';
+assert.deepEqual(SHORTS4.map(s => s.id), [1, 2, 3, 4, 5], 'Episode 4: five Shorts, numbered 1-5');
+assert.ok(!JAPANESE.test(SERIES4.story + SERIES4.outro + SERIES4.label), 'Episode 4 series text is English-only');
+for (const s of SHORTS4) {
+  const name = `Episode 4 Short ${s.id}`;
+  assert.ok(s.from >= 0 && s.to <= STORY_END4 && s.from < s.to, `${name}: inside the story`);
+  assert.ok(s.poster >= s.from && s.poster <= s.to, `${name}: poster frame inside the clip`);
+  const secs = shortSeconds4(s);
+  assert.ok(secs >= 15 && secs <= 60, `${name}: ${secs.toFixed(1)} s (15-60 s)`);
+  const cues = cuesIn4(s);
+  assert.ok(cues.length >= 3, `${name}: at least three lines`);
+  for (const c of cues) assert.ok(c.start >= s.from && c.end <= s.to + 1e-9, `${name}: line ${c.id} (${c.start}-${c.end}) is cut by the clip`);
+  for (const text of [s.hook, shortTitle4(s)]) assert.ok(!JAPANESE.test(text), `${name}: new text must be English-only: ${text}`);
+  assert.ok(s.hook.length <= 40, `${name}: hook fits the header (${s.hook.length} chars)`);
+  for (let t = s.from; t <= s.to; t += 0.5) {
+    const l = cropLeft4(t);
+    assert.ok(Number.isFinite(l) && l <= 0 && l >= SHORT_W - WIDTH2 * SCALE - 1e-6, `${name}: crop at ${t.toFixed(1)} s stays inside the frame (${l})`);
+  }
+}
+for (let i = 1; i < SHORTS4.length; i++) assert.ok(SHORTS4[i].from >= SHORTS4[i - 1].to - 1e-9, 'Episode 4 Shorts do not overlap');
+for (const c of CUES4) assert.ok(SHORTS4.some(s => c.start >= s.from && c.end <= s.to), `Episode 4 line ${c.id} is in a Short`);
+console.log(`episode 4 shorts tests passed (${SHORTS4.map(s => shortSeconds4(s).toFixed(1) + ' s').join(', ')})`);

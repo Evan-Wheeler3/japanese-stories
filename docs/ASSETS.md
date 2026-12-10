@@ -18,6 +18,8 @@ Binaries (audio, music, renders) are not in Git: each has a script that regenera
 | Konbini, inside and street (Episode 2) | src/rig/store.ts | `drawStoreExterior(doorOpen)` (automatic doors, vending machine, bikes, pole), `drawStore(chime)`, onigiri shelf (`drawShelf(taken, from)`), drinks fridge (`drawFridge(open, teaTaken)`), counter back/front layers, register (`drawRegister(total, beep)`), onigiri, tea, price tag, coin, shop bag. Original branding only: no real chain's name, logo or stripes. Stills: `scripts/store-sheet.ts`. |
 | Haru's cross-body bag | `shoulderBagParts(flapOpen)` / `drawShoulderBag` in props.ts; `drawHaruWithBag(actor, held, wiggle, momo, bagHl, cat)` and `bagPoint` in src/rig/haruBag.ts | Back layer, contents (clip them, e.g. Momo), front layer; the flap hinges open. haruBag.ts draws Haru wearing it with the strap, Momo peeking and the bag outline (Episodes 2 and 3). |
 | Clock and tickets (Episode 3) | `drawClock(hour, minute, r)`, `drawTickets()` in props.ts; `ROOM_CLOCK` in set.ts | Any time on a clock face (room clock, recap pictures, time cards, thumbnail). Tickets have no text. |
+| Umbrellas and stand (Episode 4) | `drawUmbrella('closed' \| 'open', color, openness)`, `umbrellaBowlParts(color)` (open, upside down on the floor, two layers so Momo can sit inside), `drawUmbrellaStand(umbrellas)`, `UMBRELLA` colours (Haru blue, Yui pink) in props.ts | Closed umbrellas hang from the grip (held, or in the stand); rotate 160° to hold one up. |
+| Rain (Episode 4) | `drawRainWindow(t, amount)` passed to `drawRoom(inWindow)` in set.ts; `WINDOW` | Grey sky, clouds and falling streaks on the window glass, under the curtains. Sound: `sfx/rain.wav`. |
 
 ## Learning layer
 | Asset | Where | Notes |
@@ -27,13 +29,13 @@ Binaries (audio, music, renders) are not in Git: each has a script that regenera
 | Caption hold rule | episode files (`cue(...)` helpers) | 0.6 s lead; hold = max(3 s, speech + 1.8 s, reading time), rounded up to 0.5 s. |
 | Recap (cards, say-it phrases, quiz) | src/episode/Recap.tsx (`RecapKit`), recap.ts / recap2.ts | A new episode adds `recapN.ts` (WORDS, PHRASE_IDS, QUIZ, illustrations) and a `recap.kana-draft.json`. |
 | Staging helpers | src/sequence/staging.ts | `armTrack` (keyed arm poses incl. pocket, bow, wave, palm), `doorDepth` (enter/exit through the door), `mouthFor` (lip sync from cues), `walkPhase`, `osc`. Use these instead of copying an episode's helpers. |
-| Manga "Japanese feel" | src/fx/manga.ts | `exclaim`, `questions`, `sweat`, `sparkles`, `hearts` (world space); `soundWord` (katakana onomatopoeia), `focusLines`, `titleBanner`, `wordCard` with an `icon` of `'onigiri'` or `{clock: [h, m]}` (time cards, Episode 3) (screen space). New sound words or card words are new on-screen Japanese: fluent review. |
+| Manga "Japanese feel" | src/fx/manga.ts | `exclaim`, `questions`, `sweat`, `sparkles`, `hearts` (world space); `soundWord` (katakana onomatopoeia), `focusLines`, `titleBanner`, `wordCard` with an `icon` of `'onigiri'`, `{clock: [h, m]}` (time cards, Episode 3) or `{node}` (any drawing; Episode 4 uses `positionIcon('on' | 'under')` for 上 and 下) (screen space). New sound words or card words are new on-screen Japanese: fluent review. |
 
 ## Sound
 | Asset | Script | Notes |
 |---|---|---|
 | Voices | voices/build_episode.py + voices/cast.json | VOICEVOX (Docker, port 50021). Approved settings: Haru speaker 11 at 0.9 speed, intonation 1.6, no gaps; Yui speaker 2 with `--speed 0.85 --phrase-gap 0.25`. A line can carry a `tts` text when the kana reading parses badly. |
-| Effects | `python3 scripts/make-sfx.py` | doorbell, door-open, store-chime, auto-door, register-beep, coins (public/sfx/). |
+| Effects | `python3 scripts/make-sfx.py` | doorbell, door-open, store-chime, auto-door, register-beep, coins, rain (a 12 s loop with soft ends; Episode 4 loops it under the story with `RAIN.volume`) (public/sfx/). |
 | Music | `scripts/make-music.py` (piano, Episode 1), `scripts/make-music-ep2.py` (konbini pluck tune, yo pentatonic) | Both original; ducked under speech by the `MUSIC` rule in src/episode/mix.ts. A new episode can reuse either track or add a new script. |
 | Loudness | `python3 scripts/loudness.py in.mp4 out.mp4` | Every upload file: about −16 LUFS, true peak under −1 dBTP. |
 
@@ -43,8 +45,8 @@ Binaries (audio, music, renders) are not in Git: each has a script that regenera
 | Shorts | src/shorts/Short.tsx (shared layout) + `epNShorts.ts` (five clips, hooks, crop that follows the characters); register `EpNShort` in Root.tsx; tests in tests/shorts.test.ts. |
 | Thumbnails | scripts/channel-art.ts (Episode 1, channel art), scripts/thumbnail-ep2.ts, scripts/thumbnail-ep3.ts (an episode frame plus text and one big icon; copy the latest for the next episode). |
 | Publish copy | episodes/00N-*/PUBLISH.md (template: Episode 2's), formulas in docs/CHANNEL.md. |
-| CI | .github/workflows/cloud-render.yml: tests, voices, masters and Shorts as artifacts (Episode 1 in `preview`, Episode 2 in `episode2`, Episode 3 in `episode3`). |
-| Check sheets | `node --experimental-strip-types scripts/stills.ts <ep3> <out.png> <t1,t2,...> [timing.json]` tiles frames straight from an episode's frameSvg, without Remotion; use it for every staging round. |
+| CI | .github/workflows/cloud-render.yml: tests, voices, masters and Shorts as artifacts (Episode 1 in `preview`, Episodes 2–4 in `episode2`, `episode3`, `episode4`). |
+| Check sheets | `node --experimental-strip-types scripts/stills.ts <ep3> <out.png> <t1,t2,...> [timing.json]` tiles frames straight from an episode's frameSvg, without Remotion; use it for every staging round. `scripts/recap-sheet.ts recapN <out.png>` does the same for a recap's word pictures. |
 
 ## When a shared asset changes
 Shared code also draws the published episodes. Keep changes backward compatible (new options with defaults that keep the old look), run `npm test` and tests/shorts.test.ts, and compare a still of Episode 1 and Episode 2 before and after.

@@ -27,6 +27,7 @@ Habits: commit and push after each approved step; record every render (file, com
 
 ## Technical traps
 - Keyword `reading`s must be a contiguous piece of the line's reading, so write them without spaces when the caption has none (`'さんじさんじゅうごふん'`).
+- Check the pitch accent, not only the reading: あめ came out with the accent of 飴 (candy) instead of 雨 (rain); sending 雨 as `tts` fixed it (Episode 4). The `kana` field marks the accent with '.
 - Minute readings (三十五分, 四十分) came out choppy from kana; sending the kanji as `tts` fixed them (Episode 3). Check the engine's `kana` field for よじ, いちじ, ～ふん/ぷん.
 - Caption keywords must match the caption text exactly, spaces included (`'もう 一つ'`, not `'もう一つ'`); caption QA fails otherwise. Run `npm test` before every full render.
 - build_episode.py drops caption word spaces before synthesis, except after sentence punctuation.
@@ -39,3 +40,6 @@ Habits: commit and push after each approved step; record every render (file, com
 
 ## Episode 3 no-gate test (2026-12-10)
 The owner asked for Episode 3 to be built start to finish without review stops, as a test. Reusing the room, rigs, recap kit, Shorts layout and fx made it possible in one pass: script, voices, 103 s story, recap, master, thumbnail, five Shorts and copy. The self-checks that caught real problems were the tests (camera left the set at 92 s), the still sheets (a book over Haru's face, characters crowding at the door, a sound word over a face, long recap words wrapping) and the thumbnail check (a cut head). Fluent review and owner approval were skipped by design and are still required before posting.
+
+## Episode 4 (2026-12-10)
+Built the same way, start to finish. Staging lessons from the still sheets: plan who stands where for the whole episode before keying (Yui on the window side and Momo's corner off screen made every later move clean; a first layout had the characters walking through each other twice); keep the thing being asked about visible (Haru stood in front of the chair while Yui asked about it); a prop hanging from a hand must clear the floor; make the hidden reveal big enough to read (Momo was too small in the umbrella at first).
