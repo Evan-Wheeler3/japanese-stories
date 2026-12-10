@@ -26,6 +26,8 @@ Habits: commit and push after each approved step; record every render (file, com
 - **Konbini look**: typical Japanese konbini features and a street outside, but original branding (no real chain's name, logo or stripe pattern).
 
 ## Technical traps
+- Keyword `reading`s must be a contiguous piece of the line's reading, so write them without spaces when the caption has none (`'さんじさんじゅうごふん'`).
+- Minute readings (三十五分, 四十分) came out choppy from kana; sending the kanji as `tts` fixed them (Episode 3). Check the engine's `kana` field for よじ, いちじ, ～ふん/ぷん.
 - Caption keywords must match the caption text exactly, spaces included (`'もう 一つ'`, not `'もう一つ'`); caption QA fails otherwise. Run `npm test` before every full render.
 - build_episode.py drops caption word spaces before synthesis, except after sentence punctuation.
 - Camera framing: keep the camera inside the set bounds (tested); pick the outside camera so the set edge never shows.
@@ -34,3 +36,6 @@ Habits: commit and push after each approved step; record every render (file, com
 - ffmpeg `hstack` needs equal heights: scale the inputs first.
 - Node tests cannot import `.tsx` files with `--experimental-strip-types`; keep test-facing logic in `.ts`.
 - Treat new on-screen Japanese (sound words, banners, card labels, thumbnail words, description romaji) like script text: it needs fluent review.
+
+## Episode 3 no-gate test (2026-12-10)
+The owner asked for Episode 3 to be built start to finish without review stops, as a test. Reusing the room, rigs, recap kit, Shorts layout and fx made it possible in one pass: script, voices, 103 s story, recap, master, thumbnail, five Shorts and copy. The self-checks that caught real problems were the tests (camera left the set at 92 s), the still sheets (a book over Haru's face, characters crowding at the door, a sound word over a face, long recap words wrapping) and the thumbnail check (a cut head). Fluent review and owner approval were skipped by design and are still required before posting.

@@ -16,7 +16,8 @@ Binaries (audio, music, renders) are not in Git: each has a script that regenera
 |---|---|---|
 | Haru's room (Episode 1) | src/rig/set.ts | room, door (opens), doorbell, `contactShadow`. Props in props.ts: desk, chair (back/front layers), blanket (lift, fold), wallet, keys, phone, notebook, pen, tissues, sock, bag (open, tip). |
 | Konbini, inside and street (Episode 2) | src/rig/store.ts | `drawStoreExterior(doorOpen)` (automatic doors, vending machine, bikes, pole), `drawStore(chime)`, onigiri shelf (`drawShelf(taken, from)`), drinks fridge (`drawFridge(open, teaTaken)`), counter back/front layers, register (`drawRegister(total, beep)`), onigiri, tea, price tag, coin, shop bag. Original branding only: no real chain's name, logo or stripes. Stills: `scripts/store-sheet.ts`. |
-| Haru's cross-body bag | `shoulderBagParts(flapOpen)` / `drawShoulderBag` in props.ts | Back layer, contents (clip them, e.g. Momo), front layer; the flap hinges open. The Episode 2 helper `haruAndBag` in src/episode/ep2.ts shows the layering and strap. |
+| Haru's cross-body bag | `shoulderBagParts(flapOpen)` / `drawShoulderBag` in props.ts; `drawHaruWithBag(actor, held, wiggle, momo, bagHl, cat)` and `bagPoint` in src/rig/haruBag.ts | Back layer, contents (clip them, e.g. Momo), front layer; the flap hinges open. haruBag.ts draws Haru wearing it with the strap, Momo peeking and the bag outline (Episodes 2 and 3). |
+| Clock and tickets (Episode 3) | `drawClock(hour, minute, r)`, `drawTickets()` in props.ts; `ROOM_CLOCK` in set.ts | Any time on a clock face (room clock, recap pictures, time cards, thumbnail). Tickets have no text. |
 
 ## Learning layer
 | Asset | Where | Notes |
@@ -25,7 +26,8 @@ Binaries (audio, music, renders) are not in Git: each has a script that regenera
 | Object highlight | `outlined(nodes, strength)` + `highlightFilter()` in props.ts | Light-blue outline timed with `highlight(t, target, voice, cues)` / `wordTime` (catClue.ts) from the voice morae. |
 | Caption hold rule | episode files (`cue(...)` helpers) | 0.6 s lead; hold = max(3 s, speech + 1.8 s, reading time), rounded up to 0.5 s. |
 | Recap (cards, say-it phrases, quiz) | src/episode/Recap.tsx (`RecapKit`), recap.ts / recap2.ts | A new episode adds `recapN.ts` (WORDS, PHRASE_IDS, QUIZ, illustrations) and a `recap.kana-draft.json`. |
-| Manga "Japanese feel" | src/fx/manga.ts | `exclaim`, `questions`, `sweat`, `sparkles`, `hearts` (world space); `soundWord` (katakana onomatopoeia), `focusLines`, `titleBanner`, `wordCard` with `onigiriIcon` (screen space). New sound words or card words are new on-screen Japanese: fluent review. |
+| Staging helpers | src/sequence/staging.ts | `armTrack` (keyed arm poses incl. pocket, bow, wave, palm), `doorDepth` (enter/exit through the door), `mouthFor` (lip sync from cues), `walkPhase`, `osc`. Use these instead of copying an episode's helpers. |
+| Manga "Japanese feel" | src/fx/manga.ts | `exclaim`, `questions`, `sweat`, `sparkles`, `hearts` (world space); `soundWord` (katakana onomatopoeia), `focusLines`, `titleBanner`, `wordCard` with an `icon` of `'onigiri'` or `{clock: [h, m]}` (time cards, Episode 3) (screen space). New sound words or card words are new on-screen Japanese: fluent review. |
 
 ## Sound
 | Asset | Script | Notes |
@@ -39,9 +41,10 @@ Binaries (audio, music, renders) are not in Git: each has a script that regenera
 | Asset | Where |
 |---|---|
 | Shorts | src/shorts/Short.tsx (shared layout) + `epNShorts.ts` (five clips, hooks, crop that follows the characters); register `EpNShort` in Root.tsx; tests in tests/shorts.test.ts. |
-| Thumbnails | scripts/channel-art.ts (Episode 1, channel art), scripts/thumbnail-ep2.ts (Episode 2: an episode frame plus text; copy it for the next episode). |
+| Thumbnails | scripts/channel-art.ts (Episode 1, channel art), scripts/thumbnail-ep2.ts, scripts/thumbnail-ep3.ts (an episode frame plus text and one big icon; copy the latest for the next episode). |
 | Publish copy | episodes/00N-*/PUBLISH.md (template: Episode 2's), formulas in docs/CHANNEL.md. |
-| CI | .github/workflows/cloud-render.yml: tests, voices, masters and Shorts as artifacts (Episode 1 in `preview`, Episode 2 in `episode2`). |
+| CI | .github/workflows/cloud-render.yml: tests, voices, masters and Shorts as artifacts (Episode 1 in `preview`, Episode 2 in `episode2`, Episode 3 in `episode3`). |
+| Check sheets | `node --experimental-strip-types scripts/stills.ts <ep3> <out.png> <t1,t2,...> [timing.json]` tiles frames straight from an episode's frameSvg, without Remotion; use it for every staging round. |
 
 ## When a shared asset changes
 Shared code also draws the published episodes. Keep changes backward compatible (new options with defaults that keep the old look), run `npm test` and tests/shorts.test.ts, and compare a still of Episode 1 and Episode 2 before and after.
