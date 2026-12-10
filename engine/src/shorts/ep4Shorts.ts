@@ -2,18 +2,20 @@
 // Times are seconds on the Episode 4 timeline. Each clip holds whole caption cues.
 import {CUES, STORY_END, UMBRELLA_AT, camera, haru, yui, WIDTH} from '../episode/ep4.ts';
 import type {Voice} from '../sequence/catClue.ts';
-import {SCALE, SHORT_W, SHORT_FPS, OUTRO, type Short} from './ep1Shorts.ts';
+import {SCALE, SHORT_W, SHORT_FPS, OUTRO, coldSeconds, type Short} from './ep1Shorts.ts';
 
 export const SERIES4 = {label: 'JAPANESE LISTENING PRACTICE', level: 'Beginner', story: 'Do You Have an Umbrella?', outro: 'Full story on the channel'};
 export const SHORTS4: Short[] = [
-  {id: 1, from: 4.0, to: 24.8, poster: 18.0, hook: 'Oh no, it\'s raining!'},
+  // Test 1 (owner plan 2026-12-10: one change per new Short, starting with the first 1-2 s): a 1.1 s cold open on the
+  // rain arriving (rain sound, Haru's "!", ザーザー) before the calm start. Compare its viewed-vs-swiped with Shorts 2-5.
+  {id: 1, from: 4.0, to: 24.8, poster: 18.0, hook: 'Oh no, it\'s raining!', coldOpen: [15.4, 16.5]},
   {id: 2, from: 24.8, to: 48.2, poster: 46.0, hook: "Where's his umbrella?"},
   {id: 3, from: 48.2, to: 65.8, poster: 54.0, hook: 'Under the desk? On the chair?'},
   {id: 4, from: 65.8, to: 83.2, poster: 76.0, hook: 'Who took his umbrella?'},
   {id: 5, from: 83.2, to: STORY_END, poster: 92.0, hook: "Let's go together!"},
 ]
 export const shortTitle4 = (s: Short) => `Japanese Listening Practice | ${SERIES4.story} Pt.${s.id}`;
-export const shortSeconds4 = (s: Short) => s.to - s.from + OUTRO;
+export const shortSeconds4 = (s: Short) => coldSeconds(s) + s.to - s.from + OUTRO;
 export const shortFrames4 = (s: Short) => Math.round(shortSeconds4(s) * SHORT_FPS);
 export const cuesIn4 = (s: Short) => CUES.filter(c => c.end > s.from && c.start < s.to);
 

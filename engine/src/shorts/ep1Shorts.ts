@@ -10,7 +10,9 @@ export const OUTRO = 2.2;
 export const SERIES = {label: 'JAPANESE LISTENING PRACTICE', level: 'Beginner', story: "Where's My Wallet?", outro: 'Full story on the channel'};
 
 /** poster: the episode moment frozen behind the closing card (a calm, well-framed frame). */
-export type Short = {id: number; from: number; to: number; poster: number; hook: string};
+/** coldOpen: optional teaser played before the clip (episode seconds [from, to]), e.g. the most striking moment as the first second. */
+export type Short = {id: number; from: number; to: number; poster: number; hook: string; coldOpen?: [number, number]};
+export const coldSeconds = (s: Short) => s.coldOpen ? s.coldOpen[1] - s.coldOpen[0] : 0;
 export const SHORTS: Short[] = [
   {id: 1, from: 1.6, to: 27.0, poster: 21.0, hook: "Haru can't find his wallet!"},
   {id: 2, from: 28.5, to: 51.4, poster: 45.0, hook: 'On the desk? In the bag?'},

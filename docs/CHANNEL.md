@@ -54,6 +54,7 @@ The Japanese line was flagged for fluent review.
 - Proposed for the Episode 2 master onward (owner to confirm): apply the same step to the final 1080p master.
 
 ## Release schedule (owner decision 2026-12-10)
+Times are US Central (America/Chicago). Results of each video and the one-change-per-Short tests: docs/RESULTS-LOG.md.
 - **Wednesday and Thursday at noon:** a full episode each day (two episodes a week).
 - **Friday–Tuesday:** the Shorts, spread over the days between (ten a week: five per episode).
 - First weeks: Episode 3 on Thursday 2026-12-10 at noon, Episode 2 (konbini) on Wednesday 2026-12-16. Episodes can go out of number order, so a description should only point back to episodes already public.

@@ -11,7 +11,7 @@ import {CUES as CUES4} from '../episode/ep4.ts';
 import type {CaptionCue as Cue} from '../sequence/Captions.tsx';
 import {Caption, JA_FONT} from '../sequence/Captions.tsx';
 import {voiceFromTiming} from '../sequence/catClue.ts';
-import {OUTRO, SCALE, SERIES, SHORTS, SHORT_FPS, SHORT_W, VIDEO_H, VIDEO_TOP, cropLeft, type Short as Clip} from './ep1Shorts.ts';
+import {OUTRO, SCALE, SERIES, SHORTS, SHORT_FPS, SHORT_W, VIDEO_H, VIDEO_TOP, coldSeconds, cropLeft, type Short as Clip} from './ep1Shorts.ts';
 import {SERIES2, SHORTS2, cropLeft2} from './ep2Shorts.ts';
 import {SERIES3, SHORTS3, cropLeft3} from './ep3Shorts.ts';
 import {SERIES4, SHORTS4, cropLeft4} from './ep4Shorts.ts';
@@ -40,10 +40,11 @@ export const Short: React.FC<ShortProps> = ({short, episode: epNo = 1, ...ep}) =
   const {shorts, series, cues, crop, Episode} = KITS[epNo];
   const s = shorts.find(x => x.id === short);
   if (!s) throw new Error(`No Short ${short}`);
-  const frame = useCurrentFrame(), fps = SHORT_FPS;
+  const fps = SHORT_FPS, coldFrames = Math.round(coldSeconds(s) * fps), rawFrame = useCurrentFrame();
+  const inCold = rawFrame < coldFrames, frame = rawFrame - coldFrames;  // the clip proper starts after the cold open
   const clipFrames = Math.round((s.to - s.from) * fps), fromFrame = Math.round(s.from * fps);
   const inClip = frame < clipFrames;
-  const t = inClip ? s.from + frame / fps : s.poster;                 // episode time (the poster frame in the outro)
+  const t = inCold ? s.coldOpen![0] + rawFrame / fps : inClip ? s.from + frame / fps : s.poster;  // episode time (the poster frame in the outro)
   const voice = useMemo(() => ep.timing ? voiceFromTiming(ep.timing) : undefined, [ep.timing]);
   const left = crop(t, voice);
   const cue = inClip ? cues.find(c => t >= c.start && t < c.end) : undefined;
@@ -54,7 +55,10 @@ export const Short: React.FC<ShortProps> = ({short, episode: epNo = 1, ...ep}) =
       {/* the episode, scaled to VIDEO_H and cropped to the action */}
       <div style={{position: 'absolute', left: 0, top: VIDEO_TOP, width: SHORT_W, height: VIDEO_H, overflow: 'hidden'}}>
         <div style={{position: 'absolute', left, top: 0, width: 1920, height: 1080, transform: `scale(${SCALE})`, transformOrigin: '0 0'}}>
-          <Sequence from={-fromFrame} durationInFrames={fromFrame + clipFrames} layout="none">{episode}</Sequence>
+          {inCold && s.coldOpen ? <Sequence from={-Math.round(s.coldOpen[0] * fps)} durationInFrames={Math.round(s.coldOpen[0] * fps) + coldFrames} layout="none">
+            <Episode {...ep} captions={false} musicWindow={s.coldOpen} />
+          </Sequence> : null}
+          {inCold ? null : <Sequence from={coldFrames - fromFrame} durationInFrames={fromFrame + clipFrames} layout="none">{episode}</Sequence>}
           {inClip ? null : <Freeze frame={Math.round(s.poster * fps)}><Episode {...ep} captions={false} silent /></Freeze>}
         </div>
       </div>
@@ -78,4 +82,4 @@ export const Short: React.FC<ShortProps> = ({short, episode: epNo = 1, ...ep}) =
     </AbsoluteFill>
   );
 };
-export const shortDuration = (id: number, episode = 1) => { const s = KITS[episode].shorts.find(x => x.id === id)!; return Math.round((s.to - s.from + OUTRO) * SHORT_FPS); };
+export const shortDuration = (id: number, episode = 1) => { const s = KITS[episode].shorts.find(x => x.id === id)!; return Math.round((coldSeconds(s) + s.to - s.from + OUTRO) * SHORT_FPS); };

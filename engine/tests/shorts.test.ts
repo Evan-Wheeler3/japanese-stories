@@ -100,6 +100,12 @@ for (const s of SHORTS4) {
     assert.ok(Number.isFinite(l) && l <= 0 && l >= SHORT_W - WIDTH2 * SCALE - 1e-6, `${name}: crop at ${t.toFixed(1)} s stays inside the frame (${l})`);
   }
 }
+for (const s of SHORTS4.filter(x => x.coldOpen)) {
+  const [a, b] = s.coldOpen!;
+  assert.ok(b > a && b - a >= 0.8 && b - a <= 2.5, `Episode 4 Short ${s.id}: cold open lasts 0.8-2.5 s`);
+  assert.ok(a >= 0 && b <= 110, `Episode 4 Short ${s.id}: cold open is inside the story`);
+  for (const c of CUES4) assert.ok(b <= c.start || a >= c.end, `Episode 4 Short ${s.id}: cold open does not cut into line ${c.id}`);
+}
 for (let i = 1; i < SHORTS4.length; i++) assert.ok(SHORTS4[i].from >= SHORTS4[i - 1].to - 1e-9, 'Episode 4 Shorts do not overlap');
 for (const c of CUES4) assert.ok(SHORTS4.some(s => c.start >= s.from && c.end <= s.to), `Episode 4 line ${c.id} is in a Short`);
 console.log(`episode 4 shorts tests passed (${SHORTS4.map(s => shortSeconds4(s).toFixed(1) + ' s').join(', ')})`);

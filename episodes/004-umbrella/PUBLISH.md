@@ -70,7 +70,7 @@ learn japanese, japanese for beginners, easy japanese, japanese story, japanese 
 `Where was Haru's umbrella? 😹 How do you say "under" in Japanese? 👇` (answer: 下 / した)
 
 ## Shorts (five highlights, draft)
-`Ep4Short` (engine/src/shorts/ep4Shorts.ts). Together they cover all 20 story lines. Files `out/shorts/ep4-short-1.mp4` … `ep4-short-5.mp4` (1080×1920, not in Git). Not approved for posting yet.
+`Ep4Short` (engine/src/shorts/ep4Shorts.ts). Together they cover all 20 story lines. Files `out/shorts/ep4-short-1.mp4` … `ep4-short-5.mp4` (1080×1920, not in Git). Not approved for posting yet. Short 1 carries Shorts test 1 (a 1.1 s cold open on the rain arriving, docs/RESULTS-LOG.md); the version without it is kept locally as `ep4-short-1-before-test.mp4`. Release plan (US Central): episodes/004-umbrella/RELEASE.json.
 
 | # | Episode time | Lines | Hook (header) |
 |---|---|---|---|
