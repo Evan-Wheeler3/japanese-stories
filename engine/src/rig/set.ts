@@ -7,7 +7,8 @@ const WALL = '#FCEBD2', WALL_LOW = '#F6DDBB', FLOOR = '#E2B888', PLANK = '#D4A57
 
 export const SET_BOUNDS = {x0: -1700, x1: 2300, top: -1300, bottom: 600};
 
-export function drawRoom(): SvgNode {
+/** The room. `inWindow` is drawn on the window glass, under the frame and curtains (Episode 4: drawRainWindow). */
+export function drawRoom(inWindow: SvgNode[] = []): SvgNode {
   const {x0, x1, top, bottom} = SET_BOUNDS, W = x1 - x0, wallBase = -120;
   const nodes: SvgNode[] = [
     h('rect', {x: x0, y: top, width: W, height: wallBase - top, fill: WALL}),
@@ -24,6 +25,7 @@ export function drawRoom(): SvgNode {
     h('rect', {x: wx, y: wy, width: ww, height: wh, rx: 10, fill: SKY}),
     h('ellipse', {cx: wx + 120, cy: wy + 110, rx: 70, ry: 26, fill: '#FFFFFF', opacity: 0.9}),
     h('ellipse', {cx: wx + 300, cy: wy + 180, rx: 54, ry: 20, fill: '#FFFFFF', opacity: 0.8}),
+    ...inWindow,
     h('rect', {x: wx + ww / 2 - 7, y: wy, width: 14, height: wh, fill: '#FFFFFF'}),
     h('rect', {x: wx, y: wy + wh / 2 - 7, width: ww, height: 14, fill: '#FFFFFF'}),
     h('path', {d: `M${wx - 60},${wy - 40} L${wx + 40},${wy - 40} Q${wx + 10},${wy + 200} ${wx + 30},${wy + wh + 60} L${wx - 60},${wy + wh + 60} Z`, fill: '#F28C6A'}),
@@ -73,3 +75,20 @@ export const drawDoorbell = (ring = 0): SvgNode => g([
   h('circle', {cx: DOOR.x - DOOR.w / 2 - 63, cy: -395, r: 9, fill: ring > 0 ? '#FFD23F' : '#D9C3A0'}),
   ...(ring > 0 ? [0, 1].map(i => h('path', {d: `M${DOOR.x - DOOR.w / 2 - 100 - i * 16},${-415 - i * 8} q-10,20 0,40`, fill: 'none', stroke: '#FFB627', 'stroke-width': 5, 'stroke-linecap': 'round', opacity: ring})) : []),
 ]);
+
+/** Rain on the room's window (Episode 4): amount 0..1 greys the sky and adds falling streaks. Pass to drawRoom(inWindow). */
+export const WINDOW = {x: 180, y: -900, w: 420, h: 380};
+export function drawRainWindow(t: number, amount: number): SvgNode {
+  if (amount <= 0) return g([]);
+  const {x, y, w, h: ht} = WINDOW, streaks: SvgNode[] = [];
+  for (let i = 0; i < 34; i++) {
+    const sx = x + ((i * 97) % w), fall = ((t * 900 + i * 131) % (ht + 120)) - 60, sy = y + fall;
+    if (sy < y - 10 || sy > y + ht - 30) continue;
+    streaks.push(h('path', {d: `M${sx},${sy} l-10,34`, stroke: '#FFFFFF', 'stroke-width': 4, 'stroke-linecap': 'round', opacity: 0.75 * amount}));
+  }
+  return g([
+    h('rect', {x, y, width: w, height: ht, rx: 10, fill: '#8EA3B5', opacity: 0.85 * amount}),
+    ...[[x + 110, y + 70, 110], [x + 300, y + 60, 120], [x + 210, y + 120, 140]].map(([cx, cy, r]) => h('ellipse', {cx, cy, rx: r, ry: r * 0.32, fill: '#C4CDD6', opacity: 0.9 * amount})),
+    ...streaks,
+  ]);
+}

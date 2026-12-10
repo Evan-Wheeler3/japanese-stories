@@ -90,8 +90,22 @@ export function titleBanner(t: number, a: number, b: number, ja: string, en: str
     label(en, {x: 22, y: 172, 'font-family': FX_FONT, 'font-weight': 800, 'font-size': 36, fill: '#FFF7D6'}),
   ], {transform: `translate(${x.toFixed(1)} 90)`})];
 }
-/** icon: a drawing, or {clock: [hour, minute]} for a time card (Episode 3: the time as a clock face, digits and its reading). */
-export type WordCard = {ja: string; romaji: string; icon: 'onigiri' | {clock: [number, number]}; at: number; until: number; pulses: number[]};
+/** icon: a drawing, {clock: [hour, minute]} for a time card (Episode 3: the time as a clock face, digits and its reading),
+ * or {node} for any drawing about 200 px across centred on the origin (Episode 4: positionIcon). */
+export type WordCard = {ja: string; romaji: string; icon: 'onigiri' | {clock: [number, number]} | {node: SvgNode}; at: number; until: number; pulses: number[]};
+/** Position picture (Episode 4): a small table with a red ball on it ('on', うえ) or under it ('under', した), and an arrow to the ball. */
+export function positionIcon(where: 'on' | 'under'): SvgNode {
+  const ballY = where === 'on' ? -62 : 62, arrowY = -150;
+  return g([
+    h('ellipse', {cx: 0, cy: 104, rx: 110, ry: 10, fill: '#000', opacity: 0.1}),
+    h('rect', {x: -110, y: -30, width: 220, height: 24, rx: 8, fill: '#C98B55'}),
+    h('rect', {x: -96, y: -8, width: 18, height: 110, rx: 6, fill: '#B07A4F'}), h('rect', {x: 78, y: -8, width: 18, height: 110, rx: 6, fill: '#B07A4F'}),
+    h('circle', {cx: 0, cy: ballY + (where === 'under' ? 12 : 0), r: 32, fill: '#E26D5C'}), h('circle', {cx: -10, cy: ballY + (where === 'under' ? 2 : -10), r: 9, fill: '#FFFFFF', opacity: 0.7}),
+    ...(where === 'on'
+      ? [h('path', {d: `M70,${arrowY} L24,${ballY - 26}`, stroke: '#2EB5A5', 'stroke-width': 12, 'stroke-linecap': 'round'}), h('path', {d: `M20,${ballY - 22} l30,-4 l-14,-24 Z`, fill: '#2EB5A5'})]
+      : [h('path', {d: `M170,${ballY + 12} L66,${ballY + 12}`, stroke: '#2EB5A5', 'stroke-width': 12, 'stroke-linecap': 'round'}), h('path', {d: `M42,${ballY + 12} l28,-18 l0,36 Z`, fill: '#2EB5A5'})]),
+  ]);
+}
 /** Large, instantly readable onigiri for the word card (the classic shape: rounded rice triangle, nori wrap). ~200 px tall. */
 export function onigiriIcon(): SvgNode {
   const tri = 'M0,-100 C18,-100 30,-88 44,-62 L96,34 C110,62 96,84 66,84 L-66,84 C-96,84 -110,62 -96,34 L-44,-62 C-30,-88 -18,-100 0,-100 Z';
@@ -112,7 +126,7 @@ export function onigiriIcon(): SvgNode {
   ]);
 }
 const ICONS = {onigiri: onigiriIcon};
-const iconNode = (icon: WordCard['icon']): SvgNode => typeof icon === 'string' ? ICONS[icon]() : g([drawClock(icon.clock[0], icon.clock[1], 96)], {transform: 'translate(0 -6)'});
+const iconNode = (icon: WordCard['icon']): SvgNode => typeof icon === 'string' ? ICONS[icon]() : 'node' in icon ? icon.node : g([drawClock(icon.clock[0], icon.clock[1], 96)], {transform: 'translate(0 -6)'});
 /** Picture card for a word kept in Japanese: bursts in at the top-left corner when the word is first spoken. */
 export function wordCard(c: WordCard, t: number): SvgNode[] {
   if (t < c.at || t > c.until) return [];

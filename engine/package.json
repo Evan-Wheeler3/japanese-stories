@@ -8,7 +8,7 @@
     "proof": "remotion render src/index.ts PilotProof ../out/pilot-proof.mp4 --scale=0.5",
     "render": "remotion render src/index.ts PilotProof ../out/pilot.mp4",
     "sheets": "node --experimental-strip-types scripts/character-sheets.ts",
-    "test": "node --experimental-strip-types tests/captionQA.test.ts && node --experimental-strip-types tests/kanjiPolicy.test.ts && node --experimental-strip-types tests/rig.test.ts && node --experimental-strip-types tests/catClue.test.ts && node --experimental-strip-types tests/episode1.test.ts && node --experimental-strip-types tests/episode2.test.ts && node --experimental-strip-types tests/episode3.test.ts"
+    "test": "node --experimental-strip-types tests/captionQA.test.ts && node --experimental-strip-types tests/kanjiPolicy.test.ts && node --experimental-strip-types tests/rig.test.ts && node --experimental-strip-types tests/catClue.test.ts && node --experimental-strip-types tests/episode1.test.ts && node --experimental-strip-types tests/episode2.test.ts && node --experimental-strip-types tests/episode3.test.ts && node --experimental-strip-types tests/episode4.test.ts"
   },
   "dependencies": {
     "@remotion/cli": "4.0.544",

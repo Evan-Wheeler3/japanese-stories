@@ -191,3 +191,55 @@ export function drawTickets(): SvgNode {
   ], {transform: `rotate(${rot})`});
   return g([ticket(-12, '#E26D5C'), g([ticket(8, '#F2C14E')], {transform: 'translate(10 -8)'})]);
 }
+
+/** Umbrella (Episode 4 on). Colours: Haru's blue, Yui's pink. Three states, all centred on the handle grip unless noted:
+ * 'closed'  furled, hanging down from the grip (held at the side, or standing in the stand), about 290 long;
+ * 'open'    canopy up, the grip at the bottom of the shaft (held overhead);
+ * 'bowl'    open and upside down on the floor (origin on the floor under the canopy), as two layers so something
+ *           (Momo) can sit inside: `back` (the dark inside of the canopy) and `front` (the outer canopy and the handle). */
+export const UMBRELLA = {haru: '#3B82D6', yui: '#FF8FB1'};
+const HANDLE = '#7A4A2E';
+export function drawUmbrella(state: 'closed' | 'open', color = UMBRELLA.haru, openness = 1): SvgNode {
+  if (state === 'closed') return g([
+    h('path', {d: 'M0,0 L0,280', stroke: '#8C8C96', 'stroke-width': 7, 'stroke-linecap': 'round'}),
+    h('path', {d: 'M-3,40 C-26,90 -22,190 0,262 C22,190 26,90 3,40 Z', fill: color}),
+    h('path', {d: 'M0,46 C-8,110 -6,190 0,258', stroke: darken(color, 0.18), 'stroke-width': 4, fill: 'none'}),
+    h('rect', {x: -10, y: 96, width: 20, height: 9, rx: 4, fill: darken(color, 0.25)}),
+    h('path', {d: 'M0,10 L0,-28 Q0,-58 -26,-58 Q-50,-58 -50,-34', stroke: HANDLE, 'stroke-width': 13, fill: 'none', 'stroke-linecap': 'round'}),
+  ]);
+  // open: the canopy spreads with `openness` (0 = just furled, 1 = fully open)
+  const o = Math.max(0, Math.min(1, openness)), rx = lerp(26, 190, o), top = -300, depth = lerp(170, 92, o);
+  const scallop: string[] = [];
+  for (let i = 1; i <= 6; i++) { const x = rx - (2 * rx * i) / 6; scallop.push(`Q${(x + rx / 6).toFixed(1)},${(top + depth - 22 * o).toFixed(1)} ${x.toFixed(1)},${(top + depth).toFixed(1)}`); }
+  const ribs = [-2, -1, 0, 1, 2].map(i => h('path', {d: `M0,${top - 4} Q${(i * rx / 4).toFixed(1)},${(top + 10).toFixed(1)} ${(i * rx / 3).toFixed(1)},${(top + depth).toFixed(1)}`, stroke: darken(color, 0.15), 'stroke-width': 4, fill: 'none'}));
+  return g([
+    h('path', {d: `M0,0 L0,${top}`, stroke: '#8C8C96', 'stroke-width': 7, 'stroke-linecap': 'round'}),
+    h('path', {d: `M${-rx},${top + depth} Q${-rx},${top - 12} 0,${top - 12} Q${rx},${top - 12} ${rx},${top + depth} ${scallop.join(' ')} Z`, fill: color}),
+    ...ribs,
+    h('circle', {cx: 0, cy: top - 16, r: 8, fill: darken(color, 0.3)}),
+    h('path', {d: 'M0,0 L0,24 Q0,50 -22,50 Q-42,50 -42,30', stroke: HANDLE, 'stroke-width': 13, fill: 'none', 'stroke-linecap': 'round'}),
+  ]);
+}
+export function umbrellaBowlParts(color = UMBRELLA.haru): {back: SvgNode[]; front: SvgNode[]} {
+  const rx = 190, rim = -118;
+  return {
+    back: [h('ellipse', {cx: 0, cy: rim, rx, ry: 34, fill: darken(color, 0.38)}),
+      h('path', {d: `M-10,${rim} L-130,${rim - 210}`, stroke: '#8C8C96', 'stroke-width': 7, 'stroke-linecap': 'round'})],
+    front: [
+      h('path', {d: `M${-rx},${rim} Q${-rx + 6},-6 0,-6 Q${rx - 6},-6 ${rx},${rim} Q${rx * 0.5},${rim + 30} 0,${rim + 34} Q${-rx * 0.5},${rim + 30} ${-rx},${rim} Z`, fill: color}),
+      ...[-0.55, 0, 0.55].map(f => h('path', {d: `M${(f * rx).toFixed(1)},${rim + 32} Q${(f * rx * 0.8).toFixed(1)},-30 0,-8`, stroke: darken(color, 0.15), 'stroke-width': 4, fill: 'none'})),
+      h('circle', {cx: 0, cy: -8, r: 8, fill: darken(color, 0.3)}),
+      h('path', {d: `M-130,${rim - 210} Q-150,${rim - 250} -176,${rim - 236} Q-196,${rim - 222} -186,${rim - 202}`, stroke: HANDLE, 'stroke-width': 13, fill: 'none', 'stroke-linecap': 'round'}),
+    ],
+  };
+}
+/** Umbrella stand (Episode 4): a cylinder about 170 tall, origin on the floor at its centre; `umbrellas` are drawn standing in it. */
+export function drawUmbrellaStand(umbrellas: string[] = []): SvgNode {
+  const col = '#5A7D8C';
+  return g([
+    ...umbrellas.map((c, i) => g([drawUmbrella('closed', c)], {transform: `translate(${(-14 + i * 26)} -270) rotate(${(-6 + i * 10)})`})),
+    h('path', {d: 'M-52,-170 L52,-170 L46,-6 Q46,0 40,0 L-40,0 Q-46,0 -46,-6 Z', fill: col}),
+    h('ellipse', {cx: 0, cy: -170, rx: 52, ry: 12, fill: darken(col, 0.35)}),
+    h('rect', {x: -50, y: -130, width: 100, height: 10, fill: darken(col, 0.12)}), h('rect', {x: -48, y: -46, width: 96, height: 10, fill: darken(col, 0.12)}),
+  ]);
+}
