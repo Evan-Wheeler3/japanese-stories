@@ -31,6 +31,8 @@ jobs:
       - run: npm install --no-audit --no-fund
       - run: npm run typecheck
       - run: node --experimental-strip-types tests/captionQA.test.ts
+      - name: Test audio timeline mixer
+        run: python3 -m unittest discover -s ../voices/tests -v
       - name: Start Japanese speech engine
         run: |
           docker run -d --name voicevox -p 127.0.0.1:50021:50021 voicevox/voicevox_engine:cpu-ubuntu20.04-latest
@@ -141,23 +143,7 @@ jobs:
             printf "file 'part-%s.mp4'\n" "$i" >> concat.txt
           done
           ffmpeg -v error -f concat -safe 0 -i concat.txt -c copy silent.mp4
-          python3 - <<'PY'
-          import json, wave, pathlib
-          root=pathlib.Path('../audio')
-          lines=json.loads((root/'timing.json').read_text())['lines']
-          rate=24000
-          mix=bytearray(300*rate*2)
-          for line in lines:
-              with wave.open(str(root/line['audio']),'rb') as w:
-                  assert (w.getframerate(),w.getnchannels(),w.getsampwidth())==(rate,1,2)
-                  data=w.readframes(w.getnframes())
-              offset=round(line['start']*rate)*2
-              assert offset>=0 and offset+len(data)<=len(mix)
-              mix[offset:offset+len(data)]=data
-          with wave.open('dialogue.wav','wb') as w:
-              w.setparams((1,2,rate,0,'NONE','not compressed'))
-              w.writeframes(mix)
-          PY
+          python3 ../voices/mix_timeline.py --audio-root audio --output dialogue.wav --duration 300
           ffmpeg -v error -i silent.mp4 -i dialogue.wav -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 128k -movflags +faststart pilot.mp4
           test -n "$(ffprobe -v error -select_streams a:0 -show_entries stream=codec_name -of csv=p=0 pilot.mp4)"
           frames=$(ffprobe -v error -select_streams v:0 -show_entries stream=nb_frames -of csv=p=0 pilot.mp4)
