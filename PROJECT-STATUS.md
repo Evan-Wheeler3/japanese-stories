@@ -8,7 +8,7 @@
 - Owner considers preview a good starting point but animation quality lackluster. No creative approval for production.
 
 ## In progress
-- Phase 23 audio mixing: added reusable `voices/mix_timeline.py`. Dialogue lines are summed at sample offsets instead of overwriting one another; the mixer validates PCM16 mono 24 kHz WAV inputs, rejects negative starts and timeline overruns, and applies deterministic global gain when overlap peaks exceed PCM16 headroom. Added unit tests for placement, overlap summation, format rejection and overruns. Cloud render now runs these tests and calls the reusable mixer. Awaiting GitHub Actions verification; Phase 23 is not yet complete.
+- Phase 23 audio mixing implementation: added reusable `voices/mix_timeline.py`. Dialogue lines are summed at sample offsets instead of overwriting one another; the mixer validates PCM16 mono 24 kHz WAV inputs, rejects negative starts and timeline overruns, and applies deterministic global gain when overlap peaks exceed PCM16 headroom. Added unit tests for placement, overlap summation, format rejection and overruns. Cloud render runs these tests and calls the reusable mixer. GitHub Actions run 48556705270 completed successfully: preview/typecheck/caption regression, audio timeline mixer unit tests, VOICEVOX draft dialogue generation and preview render all passed. Full five-chunk/stitch integration was not exercised in this run (those jobs were skipped because this was a normal push, not a full-render dispatch). Phase 23 remains open pending a full-render integration check of the mixed WAV in the stitched MP4.
 
 ## Next
 - After Phase 23 checks pass: Phase 24 reusable episode generation, Phase 25 automated QC, Phase 26 Claude handoff. Require successful checks before advancing.
