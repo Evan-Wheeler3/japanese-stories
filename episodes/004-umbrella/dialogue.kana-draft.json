@@ -1,0 +1,235 @@
+{
+  "status": "draft-needs-fluent-review",
+  "timing": "provisional windows for build_episode.py, not scene times",
+  "note": "Episode 4 kana-first draft under docs/KANJI-POLICY.md, built straight through like Episode 3 (owner asked to start the umbrella episode, 2026-12-10). Needs native/fluent review of text and audio before publication.",
+  "targetVocabulary": [
+    "あめ",
+    "かさ",
+    "ほんとう",
+    "あります",
+    "ありません",
+    "どこ",
+    "{下|した}",
+    "{上|うえ}",
+    "つくえ",
+    "いす",
+    "みて ください",
+    "いっしょに"
+  ],
+  "patterns": [
+    "〜は ありますか？",
+    "〜が ありません。",
+    "〜の {上|うえ} / 〜の {下|した}"
+  ],
+  "review": [
+    "いきましょう",
+    "あそこ",
+    "あれ？",
+    "いってきます",
+    "それ",
+    "も"
+  ],
+  "lines": [
+    {
+      "id": 1,
+      "start": 10,
+      "end": 20,
+      "speaker": "Yui",
+      "ja": "ハルさん、コンビニに いきましょう！",
+      "jaRuby": "ハルさん、コンビニに いきましょう！",
+      "en": "Haru, let's go to the konbini!",
+      "action": "Yui by the door, a folded pink umbrella on her wrist; Haru at the desk"
+    },
+    {
+      "id": 2,
+      "start": 20,
+      "end": 30,
+      "speaker": "Haru",
+      "ja": "はい、いきましょう！",
+      "jaRuby": "はい、いきましょう！",
+      "en": "Sure, let's go!",
+      "action": "Haru stands up, bag on"
+    },
+    {
+      "id": 3,
+      "start": 30,
+      "end": 40,
+      "speaker": "Yui",
+      "ja": "あれ？ あめですよ。",
+      "jaRuby": "あれ？ あめですよ。",
+      "en": "Huh? It's raining.",
+      "action": "Rain starts on the window (ザーザー); Yui points at the window",
+      "tts": "あれ？雨ですよ。"
+    },
+    {
+      "id": 4,
+      "start": 40,
+      "end": 50,
+      "speaker": "Haru",
+      "ja": "あ、ほんとうですね。",
+      "jaRuby": "あ、ほんとうですね。",
+      "en": "Oh, it really is.",
+      "action": "Haru looks out of the window"
+    },
+    {
+      "id": 5,
+      "start": 50,
+      "end": 60,
+      "speaker": "Yui",
+      "ja": "ハルさん、かさは ありますか？",
+      "jaRuby": "ハルさん、かさは ありますか？",
+      "en": "Haru, do you have an umbrella?",
+      "action": "Yui turns to Haru"
+    },
+    {
+      "id": 6,
+      "start": 60,
+      "end": 70,
+      "speaker": "Haru",
+      "ja": "はい、あります。",
+      "jaRuby": "はい、あります。",
+      "en": "Yes, I do.",
+      "action": "Haru nods, relaxed"
+    },
+    {
+      "id": 7,
+      "start": 70,
+      "end": 80,
+      "speaker": "Yui",
+      "ja": "どこですか？",
+      "jaRuby": "どこですか？",
+      "en": "Where is it?",
+      "action": "Yui looks around"
+    },
+    {
+      "id": 8,
+      "start": 80,
+      "end": 90,
+      "speaker": "Haru",
+      "ja": "あそこです。",
+      "jaRuby": "あそこです。",
+      "en": "It's over there.",
+      "action": "Haru points at the umbrella stand by the door"
+    },
+    {
+      "id": 9,
+      "start": 90,
+      "end": 100,
+      "speaker": "Haru",
+      "ja": "あれ？ かさが ありません！",
+      "jaRuby": "あれ？ かさが ありません！",
+      "en": "Huh? My umbrella isn't here!",
+      "action": "The stand is empty; ? marks"
+    },
+    {
+      "id": 10,
+      "start": 100,
+      "end": 110,
+      "speaker": "Yui",
+      "ja": "つくえの 下は？",
+      "jaRuby": "つくえの {下|した}は？",
+      "en": "Under the desk?",
+      "action": "Yui points at the desk"
+    },
+    {
+      "id": 11,
+      "start": 110,
+      "end": 120,
+      "speaker": "Haru",
+      "ja": "ありません。",
+      "jaRuby": "ありません。",
+      "en": "It's not there.",
+      "action": "Haru crouches and looks under the desk"
+    },
+    {
+      "id": 12,
+      "start": 120,
+      "end": 130,
+      "speaker": "Yui",
+      "ja": "いすの 上は？",
+      "jaRuby": "いすの {上|うえ}は？",
+      "en": "On the chair?",
+      "action": "Yui points at the chair"
+    },
+    {
+      "id": 13,
+      "start": 130,
+      "end": 140,
+      "speaker": "Haru",
+      "ja": "いすの 上にも ありません。",
+      "jaRuby": "いすの {上|うえ}にも ありません。",
+      "en": "It's not on the chair either.",
+      "action": "Haru checks the chair; sweat"
+    },
+    {
+      "id": 14,
+      "start": 140,
+      "end": 150,
+      "speaker": "Yui",
+      "ja": "あ！ ハルさん、あそこを みて ください。",
+      "jaRuby": "あ！ ハルさん、あそこを みて ください。",
+      "en": "Oh! Haru, look over there.",
+      "action": "Yui points to the corner: Momo's blanket"
+    },
+    {
+      "id": 15,
+      "start": 150,
+      "end": 160,
+      "speaker": "Haru",
+      "ja": "モモ！ それは ぼくの かさです！",
+      "jaRuby": "モモ！ それは ぼくの かさです！",
+      "en": "Momo! That's my umbrella!",
+      "action": "Momo is curled up asleep in the open umbrella, upside down"
+    },
+    {
+      "id": 16,
+      "start": 160,
+      "end": 170,
+      "speaker": "Yui",
+      "ja": "モモちゃんの かさですね。",
+      "jaRuby": "モモちゃんの かさですね。",
+      "en": "Looks like it's Momo's umbrella now.",
+      "action": "Momo yawns (ニャー) and goes back to sleep; Yui laughs"
+    },
+    {
+      "id": 17,
+      "start": 170,
+      "end": 180,
+      "speaker": "Haru",
+      "ja": "じゃあ… ユイさん、かさは ありますか？",
+      "jaRuby": "じゃあ… ユイさん、かさは ありますか？",
+      "en": "Well then… Yui, do you have an umbrella?",
+      "action": "Haru sighs and turns to Yui"
+    },
+    {
+      "id": 18,
+      "start": 180,
+      "end": 190,
+      "speaker": "Yui",
+      "ja": "はい、あります！",
+      "jaRuby": "はい、あります！",
+      "en": "Yes, I do!",
+      "action": "Yui holds up her pink umbrella"
+    },
+    {
+      "id": 19,
+      "start": 190,
+      "end": 200,
+      "speaker": "Yui",
+      "ja": "いっしょに いきましょう！",
+      "jaRuby": "いっしょに いきましょう！",
+      "en": "Let's go together!",
+      "action": "At the door Yui opens it; sparkles"
+    },
+    {
+      "id": 20,
+      "start": 200,
+      "end": 210,
+      "speaker": "Haru",
+      "ja": "モモ、いってきます！",
+      "jaRuby": "モモ、いってきます！",
+      "en": "I'm off, Momo!",
+      "action": "Haru waves; they leave; Momo sleeps in the umbrella (スヤスヤ) as it rains"
+    }
+  ]
+}

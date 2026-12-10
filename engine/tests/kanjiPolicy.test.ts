@@ -24,9 +24,9 @@ for(const w of script.targetVocabulary)assert.deepEqual(checkKanji(w),[],w);
 const ep2=JSON.parse(readFileSync(new URL('../../episodes/002-convenience-store/dialogue.kana-draft.json',import.meta.url),'utf8'));
 for(const l of ep2.lines)assert.deepEqual(checkKanji(l.jaRuby,l.ja),[],`ep2 line ${l.id}: ${l.jaRuby}`);
 for(const w of [...ep2.targetVocabulary,...ep2.review])assert.deepEqual(checkKanji(w),[],w);
-// Episode 3 draft and recap: same policy.
-for(const f of ['dialogue.kana-draft.json','recap.kana-draft.json']){
-  const ep3=JSON.parse(readFileSync(new URL('../../episodes/003-what-time/'+f,import.meta.url),'utf8'));
+// Episode 3 and later drafts and recaps: same policy.
+for(const dir of ['003-what-time','004-umbrella'])for(const f of ['dialogue.kana-draft.json','recap.kana-draft.json']){
+  const ep3=JSON.parse(readFileSync(new URL(`../../episodes/${dir}/`+f,import.meta.url),'utf8'));
   for(const l of ep3.lines)assert.deepEqual(checkKanji(l.jaRuby,l.ja),[],`ep3 ${f} line ${l.id}: ${l.jaRuby}`);
   for(const w of [...(ep3.targetVocabulary??[]),...(ep3.review??[])])assert.deepEqual(checkKanji(w),[],w);
 }

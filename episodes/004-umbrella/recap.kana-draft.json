@@ -1,0 +1,134 @@
+{
+  "status": "draft-needs-fluent-review",
+  "timing": "one word per card; start/end are a generous window for build_episode.py, not scene times",
+  "note": "Episode 4 recap words, spoken by Yui. Needs fluent review.",
+  "onScreen": [
+    {
+      "ja": "ふくしゅう",
+      "en": "Review"
+    }
+  ],
+  "lines": [
+    {
+      "id": 401,
+      "start": 0,
+      "end": 10,
+      "speaker": "Yui",
+      "ja": "あめ",
+      "jaRuby": "あめ",
+      "en": "rain",
+      "action": "Recap keyword card",
+      "tts": "雨"
+    },
+    {
+      "id": 402,
+      "start": 0,
+      "end": 10,
+      "speaker": "Yui",
+      "ja": "かさ",
+      "jaRuby": "かさ",
+      "en": "umbrella",
+      "action": "Recap keyword card"
+    },
+    {
+      "id": 403,
+      "start": 0,
+      "end": 10,
+      "speaker": "Yui",
+      "ja": "ほんとう",
+      "jaRuby": "ほんとう",
+      "en": "really, true",
+      "action": "Recap keyword card"
+    },
+    {
+      "id": 404,
+      "start": 0,
+      "end": 10,
+      "speaker": "Yui",
+      "ja": "あります",
+      "jaRuby": "あります",
+      "en": "have, there is",
+      "action": "Recap keyword card"
+    },
+    {
+      "id": 405,
+      "start": 0,
+      "end": 10,
+      "speaker": "Yui",
+      "ja": "ありません",
+      "jaRuby": "ありません",
+      "en": "don't have, there isn't",
+      "action": "Recap keyword card"
+    },
+    {
+      "id": 406,
+      "start": 0,
+      "end": 10,
+      "speaker": "Yui",
+      "ja": "どこ",
+      "jaRuby": "どこ",
+      "en": "where",
+      "action": "Recap keyword card"
+    },
+    {
+      "id": 407,
+      "start": 0,
+      "end": 10,
+      "speaker": "Yui",
+      "ja": "下",
+      "jaRuby": "{下|した}",
+      "en": "under",
+      "action": "Recap keyword card"
+    },
+    {
+      "id": 408,
+      "start": 0,
+      "end": 10,
+      "speaker": "Yui",
+      "ja": "上",
+      "jaRuby": "{上|うえ}",
+      "en": "on, above",
+      "action": "Recap keyword card"
+    },
+    {
+      "id": 409,
+      "start": 0,
+      "end": 10,
+      "speaker": "Yui",
+      "ja": "つくえ",
+      "jaRuby": "つくえ",
+      "en": "desk",
+      "action": "Recap keyword card"
+    },
+    {
+      "id": 410,
+      "start": 0,
+      "end": 10,
+      "speaker": "Yui",
+      "ja": "いす",
+      "jaRuby": "いす",
+      "en": "chair",
+      "action": "Recap keyword card"
+    },
+    {
+      "id": 411,
+      "start": 0,
+      "end": 10,
+      "speaker": "Yui",
+      "ja": "みて ください",
+      "jaRuby": "みて ください",
+      "en": "please look",
+      "action": "Recap keyword card"
+    },
+    {
+      "id": 412,
+      "start": 0,
+      "end": 10,
+      "speaker": "Yui",
+      "ja": "いっしょに",
+      "jaRuby": "いっしょに",
+      "en": "together",
+      "action": "Recap keyword card"
+    }
+  ]
+}
