@@ -1,6 +1,9 @@
-# Episode 4: publication copy (draft)
+# Episode 4: publication copy
 
-Not reviewed or approved. On the owner's plan (2026-12-10), the title, thumbnail and recap length are decided last, after the first performance data from Episodes 1–3. The description, tags and Shorts below are drafts that should not need to change.
+## Status
+- 2026-12-10: the owner approved the draft render ("I approve the draft. Let's get full version"). Final master: `out/episode4-final-1080p.mp4` (not in Git), rendered with `final: true`.
+- No fluent review of Episode 4 has been reported here (REVIEW-SHEET.md).
+- Title, thumbnail and recap length can still change once the first performance data from Episodes 1–3 is in; the thumbnail below is a first version.
 
 ## Title (to decide)
 Same pattern as Episodes 1–3. Candidates:
@@ -59,14 +62,15 @@ Chapter times: the story ends at 110 s (1:50); recap title 2.5 s and 12 cards ×
 learn japanese, japanese for beginners, easy japanese, japanese story, japanese stories for beginners, learn japanese with stories, japanese listening practice, beginner japanese, japanese lesson, japanese vocabulary, JLPT N5, comprehensible input japanese, japanese with subtitles, arimasu arimasen, umbrella in japanese, japanese position words, ue shita, 日本語, やさしいにほんご
 ```
 
-## Thumbnail (to decide)
-To make after the first data, from a frame of the episode (copy engine/scripts/thumbnail-ep3.ts). Strong frames: the reveal of Momo asleep in the umbrella (70.5 s), the empty stand with ? marks (46 s).
+## Thumbnail
+- `out/ep4-thumb/thumbnail.png` (1280×720, not in Git), made by `node --experimental-strip-types scripts/thumbnail-ep4.ts` from engine/.
+- The episode's frame at 76 s (Haru points at Momo asleep in his upside-down umbrella, Yui laughing, rain on the window), big yellow "RAINY DAY!" about the whole video, and one small word (かさ). Alternative frame: the empty stand with ? marks (46 s).
 
 ## Pinned comment idea
 `Where was Haru's umbrella? 😹 How do you say "under" in Japanese? 👇` (answer: 下 / した)
 
 ## Shorts (five highlights, draft)
-`Ep4Short` (engine/src/shorts/ep4Shorts.ts). Together they cover all 20 story lines. Not rendered for posting yet.
+`Ep4Short` (engine/src/shorts/ep4Shorts.ts). Together they cover all 20 story lines. Files `out/shorts/ep4-short-1.mp4` … `ep4-short-5.mp4` (1080×1920, not in Git). Not approved for posting yet.
 
 | # | Episode time | Lines | Hook (header) |
 |---|---|---|---|
