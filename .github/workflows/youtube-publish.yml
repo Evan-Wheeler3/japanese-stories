@@ -1,0 +1,100 @@
+name: YouTube publish
+# Uploads and schedules an episode and its Shorts once the owner has approved its RELEASE.json.
+# Setup and safety notes: docs/YOUTUBE-PUBLISHING.md. Secrets: YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN.
+on:
+  push:
+    paths:
+      - 'tools/youtube/**'
+      - 'episodes/*/RELEASE.json'
+      - '.github/workflows/youtube-publish.yml'
+  workflow_dispatch:
+    inputs:
+      episode:
+        description: 'Episode folder, e.g. 004-umbrella'
+        required: true
+      dry_run:
+        type: boolean
+        default: false
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: youtube-publish
+  cancel-in-progress: false
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m unittest discover -s tools/youtube -v
+
+  publish:
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    environment: youtube
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Which approved releases changed?
+        id: pick
+        env:
+          BEFORE: ${{ github.event.before }}
+          INPUT: ${{ inputs.episode }}
+        run: |
+          if [ "${{ github.event_name }}" = workflow_dispatch ]; then
+            # by hand: take the folder as given; publish.py itself still refuses an unapproved release
+            test -f "episodes/$INPUT/RELEASE.json" || { echo "episodes/$INPUT/RELEASE.json not found"; exit 1; }
+            echo "episodes=$INPUT" >> "$GITHUB_OUTPUT"; exit 0
+          elif [ -z "$BEFORE" ] || [ "$BEFORE" = 0000000000000000000000000000000000000000 ]; then
+            files=$(ls episodes/*/RELEASE.json 2>/dev/null || true)
+          else
+            files=$(git diff --name-only "$BEFORE" "$GITHUB_SHA" -- 'episodes/*/RELEASE.json')
+          fi
+          eps=$(for f in $files; do [ -f "$f" ] && python3 -c "import json,sys; sys.exit(0 if json.load(open('$f')).get('approved') is True else 1)" && dirname "$f"; done | xargs -r -n1 basename | tr '\n' ' ')
+          echo "episodes=$eps" >> "$GITHUB_OUTPUT"
+          echo "Approved releases to publish: ${eps:-none}"
+      - name: Install fonts, ffmpeg and a browser for the thumbnail
+        if: steps.pick.outputs.episodes != ''
+        timeout-minutes: 20
+        run: |
+          for i in 1 2 3; do
+            sudo timeout 180 apt-get -o Acquire::Retries=3 -o Acquire::http::Timeout=30 update && sudo timeout 300 apt-get -o Acquire::Retries=3 install -y fonts-noto-cjk ffmpeg && break
+            test "$i" = 3 && exit 1; echo "apt attempt $i failed; retrying"; sleep 15
+          done
+          cd engine && npm install --no-audit --no-fund && npm install --no-save --no-audit --no-fund playwright && npx playwright install --with-deps chromium
+      - name: Publish
+        if: steps.pick.outputs.episodes != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          YT_AUDITED: ${{ vars.YT_AUDITED }}
+          DRY: ${{ inputs.dry_run }}
+        run: |
+          set -e
+          for ep in ${{ steps.pick.outputs.episodes }}; do
+            n=$(echo "$ep" | sed -E 's/^0*([0-9]+).*/\1/')
+            echo "::group::Episode $n ($ep): renders from the latest successful Cloud render run on this branch"
+            run=""
+            for id in $(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/cloud-render.yml/runs?branch=$GITHUB_REF_NAME&status=success&per_page=30" --jq '.workflow_runs[].id'); do
+              if gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id/artifacts?per_page=100" --jq '.artifacts[] | select(.expired == false) | .name' | grep -qx "episode$n-shorts"; then run=$id; break; fi
+            done
+            test -n "$run" || { echo "No Cloud render run on $GITHUB_REF_NAME has episode$n artifacts (they expire after 30 days): run Cloud render first."; exit 1; }
+            echo "Using Cloud render run $run"
+            mkdir -p out/shorts
+            gh run download "$run" -n "episode$n-final-1080p" -D out
+            gh run download "$run" -n "episode$n-shorts" -D out/shorts
+            if [ -f "engine/scripts/thumbnail-ep$n.ts" ]; then (cd engine && node --experimental-strip-types "scripts/thumbnail-ep$n.ts"); fi
+            ls -lR out
+            echo "::endgroup::"
+            if [ "$DRY" = true ]; then
+              python3 tools/youtube/publish.py "episodes/$ep" --dry-run
+            else
+              test -n "$YT_REFRESH_TOKEN" || { echo "YT_CLIENT_ID / YT_CLIENT_SECRET / YT_REFRESH_TOKEN secrets are not set (docs/YOUTUBE-PUBLISHING.md)."; exit 1; }
+              python3 tools/youtube/publish.py "episodes/$ep"
+            fi
+          done

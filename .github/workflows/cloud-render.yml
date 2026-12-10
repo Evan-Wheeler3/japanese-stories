@@ -4,6 +4,7 @@ on:
     paths:
       - 'engine/**'
       - 'episodes/**'
+      - '!episodes/*/RELEASE.json'
       - 'voices/**'
       - '.github/workflows/cloud-render.yml'
       - 'render-requests/**'

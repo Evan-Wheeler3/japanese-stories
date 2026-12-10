@@ -67,4 +67,5 @@ The Japanese line was flagged for fluent review.
 4. Add to the playlist "Japanese Listening for Beginners (Stories)"; end screen pointing at the next episode or the playlist; pinned comment with a simple question in Japanese.
 5. Five Shorts rendered and approved; each linked to the full episode; schedule them in the days between the Wednesday and Thursday episodes.
 6. Write the episode's PUBLISH.md (this file's Episode 1 version is the template).
+6a. Uploading and scheduling can be automated from PUBLISH.md with `tools/youtube/` (docs/YOUTUBE-PUBLISHING.md): draft RELEASE.json, owner approves it, push.
 7. A week later: note click-through rate, average view duration, the retention dips and traffic sources in PROJECT-STATUS.md, and what to change next time.
