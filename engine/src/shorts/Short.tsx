@@ -2,13 +2,16 @@ import React, {useMemo} from 'react';
 import {AbsoluteFill, Freeze, Sequence, useCurrentFrame} from 'remotion';
 import {Episode1, type Episode1Props} from '../episode/Episode1.tsx';
 import {Episode2} from '../episode/Episode2.tsx';
+import {Episode3} from '../episode/Episode3.tsx';
 import {CUES} from '../episode/ep1.ts';
 import {CUES as CUES2} from '../episode/ep2.ts';
+import {CUES as CUES3} from '../episode/ep3.ts';
 import type {CaptionCue as Cue} from '../sequence/Captions.tsx';
 import {Caption, JA_FONT} from '../sequence/Captions.tsx';
 import {voiceFromTiming} from '../sequence/catClue.ts';
 import {OUTRO, SCALE, SERIES, SHORTS, SHORT_FPS, SHORT_W, VIDEO_H, VIDEO_TOP, cropLeft, type Short as Clip} from './ep1Shorts.ts';
 import {SERIES2, SHORTS2, cropLeft2} from './ep2Shorts.ts';
+import {SERIES3, SHORTS3, cropLeft3} from './ep3Shorts.ts';
 import type {Voice} from '../sequence/catClue.ts';
 
 /** What a Short needs from its episode. */
@@ -17,10 +20,11 @@ type ShortKit = {shorts: Clip[]; series: typeof SERIES; cues: Cue[]; crop: (t: n
 const KITS: Record<number, ShortKit> = {
   1: {shorts: SHORTS, series: SERIES, cues: CUES, crop: cropLeft, Episode: Episode1},
   2: {shorts: SHORTS2, series: SERIES2, cues: CUES2, crop: cropLeft2, Episode: Episode2 as unknown as React.FC<Episode1Props>},
+  3: {shorts: SHORTS3, series: SERIES3, cues: CUES3, crop: cropLeft3, Episode: Episode3 as unknown as React.FC<Episode1Props>},
 };
 
 /**
- * A vertical Short cut from an episode (Episode 1 or 2): series header and hook on top, the episode scene (cropped to follow the
+ * A vertical Short cut from an episode (Episodes 1-3): series header and hook on top, the episode scene (cropped to follow the
  * characters), the episode's own bilingual captions below, then a short closing card over the frozen last frame.
  * Reuses the approved master's audio and visuals; it adds English-only text (header, hook, closing card).
  */
