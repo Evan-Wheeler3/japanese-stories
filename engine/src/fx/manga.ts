@@ -4,6 +4,7 @@
 // (おにぎり = onigiri) is first spoken. New sound words are new on-screen Japanese: they need fluent review.
 import {h, g, label, type SvgNode} from '../rig/svg.ts';
 import {smoother} from '../sequence/catClue.ts';
+import {drawClock} from '../rig/props.ts';
 
 export const FX_FONT = "'Noto Sans CJK JP', 'Noto Sans JP', sans-serif";
 const W = 1920, H = 1080;
@@ -89,7 +90,8 @@ export function titleBanner(t: number, a: number, b: number, ja: string, en: str
     label(en, {x: 22, y: 172, 'font-family': FX_FONT, 'font-weight': 800, 'font-size': 36, fill: '#FFF7D6'}),
   ], {transform: `translate(${x.toFixed(1)} 90)`})];
 }
-export type WordCard = {ja: string; romaji: string; icon: 'onigiri'; at: number; until: number; pulses: number[]};
+/** icon: a drawing, or {clock: [hour, minute]} for a time card (Episode 3: the time as a clock face, digits and its reading). */
+export type WordCard = {ja: string; romaji: string; icon: 'onigiri' | {clock: [number, number]}; at: number; until: number; pulses: number[]};
 /** Large, instantly readable onigiri for the word card (the classic shape: rounded rice triangle, nori wrap). ~200 px tall. */
 export function onigiriIcon(): SvgNode {
   const tri = 'M0,-100 C18,-100 30,-88 44,-62 L96,34 C110,62 96,84 66,84 L-66,84 C-96,84 -110,62 -96,34 L-44,-62 C-30,-88 -18,-100 0,-100 Z';
@@ -110,6 +112,7 @@ export function onigiriIcon(): SvgNode {
   ]);
 }
 const ICONS = {onigiri: onigiriIcon};
+const iconNode = (icon: WordCard['icon']): SvgNode => typeof icon === 'string' ? ICONS[icon]() : g([drawClock(icon.clock[0], icon.clock[1], 96)], {transform: 'translate(0 -6)'});
 /** Picture card for a word kept in Japanese: bursts in at the top-left corner when the word is first spoken. */
 export function wordCard(c: WordCard, t: number): SvgNode[] {
   if (t < c.at || t > c.until) return [];
@@ -121,9 +124,9 @@ export function wordCard(c: WordCard, t: number): SvgNode[] {
   return [g([
     g(rays, {opacity: (0.85 * (1 - 0.5 * burst)).toFixed(2), transform: `scale(${(0.5 + 0.5 * burst).toFixed(3)})`}),
     h('rect', {x: -160, y: -175, width: 320, height: 390, rx: 28, fill: '#FFFFFF', stroke: '#2EB5A5', 'stroke-width': 10}),
-    g([ICONS[c.icon]()], {transform: 'translate(0 -62) scale(0.98)'}),
+    g([iconNode(c.icon)], {transform: 'translate(0 -62) scale(0.98)'}),
     label(c.ja, {x: 0, y: 122, 'text-anchor': 'middle', 'font-family': FX_FONT, 'font-weight': 900, 'font-size': 56, fill: '#2B2440'}),
-    label(c.romaji, {x: 0, y: 176, 'text-anchor': 'middle', 'font-family': FX_FONT, 'font-weight': 800, 'font-size': 36, fill: '#2EB5A5'}),
+    label(c.romaji, {x: 0, y: 176, 'text-anchor': 'middle', 'font-family': FX_FONT, 'font-weight': 800, 'font-size': Math.min(36, Math.floor(290 / [...c.romaji].length)), fill: '#2EB5A5'}),
     ...sparkles(0, -40, t, clamp01((t - c.at) / 0.3) * clamp01((c.at + 2.2 - t) / 0.4), 150),
   ], {transform: `translate(240 280) rotate(${((1 - clamp01((t - c.at) / 0.45)) * -18).toFixed(1)}) scale(${(s * (1 + pulse)).toFixed(3)})`})];
 }

@@ -167,3 +167,27 @@ export function drawShoulderBag(flapOpen = 0): SvgNode {
   const p = shoulderBagParts(flapOpen);
   return g([...p.back, ...p.front]);
 }
+
+/** Round wall clock (Episode 3 on), centred on the origin, radius 52 like the clock on the room's shelf. h 0-12, m 0-59. */
+export function drawClock(hour: number, minute: number, r = 52): SvgNode {
+  const ang = (deg: number, len: number) => [Math.sin(deg * Math.PI / 180) * len, -Math.cos(deg * Math.PI / 180) * len];
+  const [hx, hy] = ang(((hour % 12) + minute / 60) * 30, r * 0.5), [mx, my] = ang(minute * 6, r * 0.74);
+  const ticks: SvgNode[] = [];
+  for (let i = 0; i < 12; i++) { const [x0, y0] = ang(i * 30, r * 0.78), [x1, y1] = ang(i * 30, r * (i % 3 ? 0.7 : 0.64));
+    ticks.push(h('path', {d: `M${x0.toFixed(1)},${y0.toFixed(1)} L${x1.toFixed(1)},${y1.toFixed(1)}`, stroke: '#C9B8A0', 'stroke-width': r * (i % 3 ? 0.05 : 0.09), 'stroke-linecap': 'round'})); }
+  return g([
+    h('circle', {r, fill: '#FFFFFF'}), h('circle', {r: r * 0.81, fill: '#FFF7EA'}), ...ticks,
+    h('path', {d: `M0,0 L${hx.toFixed(1)},${hy.toFixed(1)}`, stroke: '#3A3532', 'stroke-width': r * 0.14, 'stroke-linecap': 'round'}),
+    h('path', {d: `M0,0 L${mx.toFixed(1)},${my.toFixed(1)}`, stroke: '#3A3532', 'stroke-width': r * 0.09, 'stroke-linecap': 'round'}),
+    h('circle', {r: r * 0.08, fill: '#E26D5C'}),
+  ]);
+}
+/** Two movie tickets fanned out (Episode 3), centred on the origin; no text. */
+export function drawTickets(): SvgNode {
+  const ticket = (rot: number, fill: string) => g([
+    h('rect', {x: -42, y: -22, width: 84, height: 44, rx: 6, fill}),
+    h('path', {d: 'M18,-22 L18,22', stroke: '#FFFFFF', 'stroke-width': 3, 'stroke-dasharray': '5 5'}),
+    h('circle', {cx: -14, cy: 0, r: 9, fill: '#FFFFFF', opacity: 0.85}), h('path', {d: 'M-18,-5 L-8,0 L-18,5 Z', fill}),
+  ], {transform: `rotate(${rot})`});
+  return g([ticket(-12, '#E26D5C'), g([ticket(8, '#F2C14E')], {transform: 'translate(10 -8)'})]);
+}

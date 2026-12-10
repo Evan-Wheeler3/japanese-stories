@@ -48,6 +48,9 @@ export function drawRoom(): SvgNode {
   return g(nodes);
 }
 
+/** Centre and radius of the wall clock on the shelf (Episode 3 draws drawClock over it to set the hands). */
+export const ROOM_CLOCK = {x: -880, y: -738, r: 52};
+
 /** Soft contact shadow on the floor under a character. */
 export const contactShadow = (x: number, w: number, y = 0): SvgNode => h('ellipse', {cx: x, cy: y - 4, rx: w, ry: w * 0.16, fill: '#000', opacity: 0.1});
 

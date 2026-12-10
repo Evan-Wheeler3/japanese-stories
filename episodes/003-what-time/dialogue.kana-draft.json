@@ -1,0 +1,225 @@
+{
+ "status": "draft-needs-fluent-review",
+ "timing": "provisional windows for build_episode.py, not scene times",
+ "note": "Episode 3 kana-first draft under docs/KANJI-POLICY.md, built straight through as an owner-requested no-gate test (2026-12-09). Needs native/fluent review of text and audio before publication.",
+ "targetVocabulary": [
+  "いま",
+  "なんじ",
+  "{一時|いちじ}",
+  "{三時|さんじ}",
+  "{四時|よじ}",
+  "はん",
+  "とけい",
+  "えいが",
+  "はやく",
+  "ちょっと まって",
+  "いきましょう",
+  "いってきます"
+ ],
+ "patterns": [
+  "いま なんじですか？",
+  "〜は 〜時からです。",
+  "〜時 〜分です。"
+ ],
+ "review": [
+  "さいふ",
+  "かぎ",
+  "けいたい",
+  "かばん",
+  "あります"
+ ],
+ "lines": [
+  {
+   "id": 1,
+   "start": 10,
+   "end": 20,
+   "speaker": "Haru",
+   "ja": "はーい！",
+   "jaRuby": "はーい！",
+   "en": "Coming!",
+   "action": "Doorbell rings; Haru looks up from his book at the desk"
+  },
+  {
+   "id": 2,
+   "start": 20,
+   "end": 30,
+   "speaker": "Yui",
+   "ja": "ハルさん、こんにちは！",
+   "jaRuby": "ハルさん、こんにちは！",
+   "en": "Hi, Haru!",
+   "action": "Haru opens the door; Yui waves"
+  },
+  {
+   "id": 3,
+   "start": 30,
+   "end": 40,
+   "speaker": "Yui",
+   "ja": "えいがは 四時からですよ。",
+   "jaRuby": "えいがは {四時|よじ}からですよ。",
+   "en": "The movie starts at four, you know.",
+   "action": "Yui holds up two movie tickets"
+  },
+  {
+   "id": 4,
+   "start": 40,
+   "end": 50,
+   "speaker": "Haru",
+   "ja": "はい。いま なんじですか？",
+   "jaRuby": "はい。いま なんじですか？",
+   "en": "Sure. What time is it now?",
+   "action": "Relaxed, Haru asks"
+  },
+  {
+   "id": 5,
+   "start": 50,
+   "end": 60,
+   "speaker": "Yui",
+   "ja": "三時はんです。",
+   "jaRuby": "{三時|さんじ}はんです。",
+   "en": "It's half past three.",
+   "action": "Yui checks her phone; clock card shows 3:30"
+  },
+  {
+   "id": 6,
+   "start": 60,
+   "end": 70,
+   "speaker": "Haru",
+   "ja": "えっ！？ でも、とけいは 一時ですよ。",
+   "jaRuby": "えっ！？ でも、とけいは {一時|いちじ}ですよ。",
+   "en": "What!? But the clock says one o'clock.",
+   "action": "Haru points at the wall clock (stopped at 1:00)"
+  },
+  {
+   "id": 7,
+   "start": 70,
+   "end": 80,
+   "speaker": "Yui",
+   "ja": "けいたいは？",
+   "jaRuby": "けいたいは？",
+   "en": "What about your phone?",
+   "action": "Yui gestures at the phone on the desk"
+  },
+  {
+   "id": 8,
+   "start": 80,
+   "end": 90,
+   "speaker": "Haru",
+   "ja": "あ…三時三十五分！",
+   "jaRuby": "あ…{三時|さんじ}{三十五分|さんじゅうごふん}！",
+   "en": "Oh… 3:35!",
+   "action": "Haru picks up his phone; clock card shows 3:35",
+   "tts": "あ…三時三十五分！"
+  },
+  {
+   "id": 9,
+   "start": 90,
+   "end": 100,
+   "speaker": "Haru",
+   "ja": "たいへん！",
+   "jaRuby": "たいへん！",
+   "en": "Oh no!",
+   "action": "Panic: focus lines"
+  },
+  {
+   "id": 10,
+   "start": 100,
+   "end": 110,
+   "speaker": "Yui",
+   "ja": "はやく！",
+   "jaRuby": "はやく！",
+   "en": "Hurry!",
+   "action": "Yui taps her wrist"
+  },
+  {
+   "id": 11,
+   "start": 110,
+   "end": 120,
+   "speaker": "Haru",
+   "ja": "ちょっと まって ください！",
+   "jaRuby": "ちょっと まって ください！",
+   "en": "Just a moment, please!",
+   "action": "Haru rushes to the desk"
+  },
+  {
+   "id": 12,
+   "start": 120,
+   "end": 130,
+   "speaker": "Haru",
+   "ja": "さいふ、かぎ、けいたい…",
+   "jaRuby": "さいふ、かぎ、けいたい…",
+   "en": "Wallet, keys, phone…",
+   "action": "Grabs each from the desk (callback to Episode 1)"
+  },
+  {
+   "id": 13,
+   "start": 130,
+   "end": 140,
+   "speaker": "Yui",
+   "ja": "かばんは？",
+   "jaRuby": "かばんは？",
+   "en": "And your bag?",
+   "action": "Yui points at the bag on the floor"
+  },
+  {
+   "id": 14,
+   "start": 140,
+   "end": 150,
+   "speaker": "Haru",
+   "ja": "はい、あります！",
+   "jaRuby": "はい、あります！",
+   "en": "Yes, got it!",
+   "action": "Haru puts on his cross-body bag"
+  },
+  {
+   "id": 15,
+   "start": 150,
+   "end": 160,
+   "speaker": "Haru",
+   "ja": "いきましょう！",
+   "jaRuby": "いきましょう！",
+   "en": "Let's go!",
+   "action": "Haru heads for the door"
+  },
+  {
+   "id": 16,
+   "start": 160,
+   "end": 170,
+   "speaker": "Yui",
+   "ja": "あれ？ モモちゃんも いきますか？",
+   "jaRuby": "あれ？ モモちゃんも いきますか？",
+   "en": "Huh? Is Momo coming too?",
+   "action": "Momo peeks out of the bag (she climbed in earlier)"
+  },
+  {
+   "id": 17,
+   "start": 170,
+   "end": 180,
+   "speaker": "Haru",
+   "ja": "モモ！",
+   "jaRuby": "モモ！",
+   "en": "Momo!",
+   "action": "Haru lifts Momo out and puts her on her blanket"
+  },
+  {
+   "id": 18,
+   "start": 180,
+   "end": 190,
+   "speaker": "Haru",
+   "ja": "モモ、いってきます！",
+   "jaRuby": "モモ、いってきます！",
+   "en": "I'm off, Momo!",
+   "action": "Haru waves to Momo at the door"
+  },
+  {
+   "id": 19,
+   "start": 190,
+   "end": 200,
+   "speaker": "Yui",
+   "ja": "いま 三時四十分です。はやく！",
+   "jaRuby": "いま {三時|さんじ}{四十分|よんじゅっぷん}です。はやく！",
+   "en": "It's 3:40 now. Hurry!",
+   "action": "Clock card shows 3:40; they run out; Momo naps under the stopped clock",
+   "tts": "いま三時四十分です。はやく！"
+  }
+ ]
+}

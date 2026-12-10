@@ -5,7 +5,8 @@ import {h, g, toSvg, type SvgNode} from '../rig/svg.ts';
 import type {P} from '../rig/geometry.ts';
 import {drawHuman, handPosition, solveReach, type ArmPose, type HumanOptions} from '../rig/body.ts';
 import {drawCat} from '../rig/cat.ts';
-import {shoulderBagParts, drawWallet, highlightFilter, outlined} from '../rig/props.ts';
+import {drawWallet, highlightFilter, outlined} from '../rig/props.ts';
+import {drawHaruWithBag, bagPoint} from '../rig/haruBag.ts';
 import {contactShadow} from '../rig/set.ts';
 import type {HumanKey} from '../rig/style.ts';
 import {STORE, TUNA, drawCoin, drawCounterBack, drawCounterFront, drawFridge, drawOnigiri, drawPriceTag, drawRegister, drawShelf, drawShopBag, drawStore, drawStoreExterior, drawTea} from '../rig/store.ts';
@@ -173,23 +174,6 @@ export function camera(t: number): {x: number; y: number; zoom: number} {
 }
 
 // ---------- the frame ----------
-/** Haru's shoulder bag on the side facing the viewer, with an optional wiggle (Momo inside) and Momo peeking. */
-function haruAndBag(A: Actor, held: {left?: SvgNode[]; right?: SvgNode[]}, wiggle: number, momo = 0, bagHl = 0, cat: SvgNode[] = []): SvgNode {
-  // cross-body: strap from the far shoulder, across the chest, to a messenger bag resting against the near hip
-  const side = Math.sin(A.o.turn! * Math.PI / 180) >= 0 ? 1 : -1, facing = Math.abs(Math.sin(A.o.turn! * Math.PI / 180));
-  const bagX = side * (40 + 22 * facing), bagTop = -228, swing = A.o.walk ? Math.sin(A.o.walkPhase ?? 0) * 5 * A.o.walk : 0;
-  const corner = bagX - side * 56;
-  // Momo sits inside the bag: drawn between the open flap and the front panel, clipped at the bag's bottom,
-  // rising until her head and shoulders peek out over the opening
-  const parts = shoulderBagParts(Math.min(1, momo * 1.6));
-  const catNodes = momo > 0 ? [h('clipPath', {id: 'momo-in-bag'}, [h('rect', {x: -200, y: -400, width: 400, height: 500})]),
-    g([g(cat, {transform: `translate(0 ${(150 - 135 * momo).toFixed(1)}) scale(0.62)`})], {'clip-path': 'url(#momo-in-bag)'})] : [];
-  return g([
-    drawHuman('haru', {...A.o, held}),
-    h('path', {d: `M${(-58 * side * (1 - 0.75 * facing)).toFixed(1)},${(-338 + 58 * facing).toFixed(1)} C${-40 * side * (1 - 0.75 * facing)},-280 ${corner - side * 20},${bagTop - 30} ${corner},${bagTop + 6}`, stroke: '#4F4380', 'stroke-width': 11, fill: 'none', 'stroke-linecap': 'round'}),
-    g([...outlined(parts.back, bagHl), ...catNodes, ...outlined(parts.front, bagHl)], {transform: `translate(${bagX.toFixed(1)} ${bagTop}) rotate(${(wiggle + swing).toFixed(1)} 0 0)`}),
-  ], {transform: `translate(${A.x.toFixed(1)} ${A.y.toFixed(1)})${A.scale !== 1 ? ` scale(${A.scale.toFixed(3)})` : ''}`});
-}
 /** Foreshadowing: the bag twitches twice before Momo is revealed (line 19, later in the episode). */
 const bagWiggle = (t: number) => osc(t, 2.4, 3.0, 4, 6) + osc(t, 26.6, 27.1, 4, 5) + osc(t, 96.6, 97.2, 4, 5) + osc(t, 98.2, 99.4, 4.5, 9) + osc(t, 100.4, 101.4, 5, 11) + osc(t, 102.6, 104.4, 5, 12) + osc(t, 107.2, 108.4, 6, 14);
 
@@ -200,7 +184,7 @@ export function sceneAt(t: number, voice?: Voice): SvgNode {
   let world: SvgNode[];
   if (isOutside(t)) {
     const doorOpen = k(t, [[3.4, 0], [4.0, 1]]);
-    world = [drawStoreExterior(doorOpen), contactShadow(H.x, 86 * H.scale, H.y * 0.2), haruAndBag(H, heldH, bagWiggle(t))];
+    world = [drawStoreExterior(doorOpen), contactShadow(H.x, 86 * H.scale, H.y * 0.2), drawHaruWithBag(H, heldH, bagWiggle(t))];
   } else {
     const Y = yui(t, voice), chime = t > INSIDE_AT && t < INSIDE_AT + 1.2 ? 1 - (t - INSIDE_AT) / 1.2 : 0;
     const P = props(t, voice), heldY: {left?: SvgNode[]; right?: SvgNode[]} = P.heldY;
@@ -212,7 +196,7 @@ export function sceneAt(t: number, voice?: Voice): SvgNode {
       ...(yuiOnFloor ? [] : [g([drawHuman('yui', {...Y.o, held: heldY})], {transform: `translate(${Y.x.toFixed(1)} ${Y.y.toFixed(1)})`})]),
       drawCounterFront(), ...P.onCounter, g(outlined([drawRegister(P.total, P.beep)], hl('register')), {transform: `translate(${STORE.register.x} ${STORE.counter.top})`}),
       ...(yuiOnFloor ? [contactShadow(Y.x, 80), g([drawHuman('yui', {...Y.o, held: heldY})], {transform: `translate(${Y.x.toFixed(1)} 0)`})] : []),
-      contactShadow(H.x, 86 * H.scale, H.y * 0.2), haruAndBag(H, heldH, bagWiggle(t), momoOut(t), hl('haruBag'), [drawCat(momoPose(t))]),
+      contactShadow(H.x, 86 * H.scale, H.y * 0.2), drawHaruWithBag(H, heldH, bagWiggle(t), momoOut(t), hl('haruBag'), [drawCat(momoPose(t))]),
     ];
   }
   world.push(...marks(t, H, isOutside(t) ? null : yui(t, voice)));
@@ -286,11 +270,6 @@ function momoPose(t: number) {
   // in the bag: peeks out, eyes the tuna onigiri on the counter, smitten, then content and purring
   return {pose: 'sit' as const, turn: t < 112.6 ? 0 : 35, headTurn: t < 110.4 ? osc(t, 109.3, 110.4, 1.4, 30) : t < 112.6 ? 20 : 55, headTilt: t > 113.4 && t < 117.6 ? -10 : 0,
     expr: (t < 110.4 ? 'surprised' : 'happy') as Expression, blink: t > 123.6 ? 1 : blinkAt(t, 2.7, 2.9)};
-}
-/** Where Momo appears: just above Haru's bag. */
-function bagPoint(H: Actor): P {
-  const side = Math.sin((H.o.turn ?? 0) * Math.PI / 180) >= 0 ? 1 : -1, facing = Math.abs(Math.sin((H.o.turn ?? 0) * Math.PI / 180));
-  return [H.x + side * (40 + 22 * facing), -228];
 }
 
 function lateHaru(t: number, voice?: Voice): Actor {

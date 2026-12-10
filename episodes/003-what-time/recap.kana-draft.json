@@ -1,0 +1,133 @@
+{
+ "status": "draft-needs-fluent-review",
+ "timing": "one word per card; start/end are a generous window for build_episode.py, not scene times",
+ "note": "Episode 3 recap: Yui says each target word once on its card, then a pause to repeat it. On-screen recap text also includes the title ふくしゅう (Review) and quiz choices made from these words.",
+ "onScreen": [
+  {
+   "ja": "ふくしゅう",
+   "en": "Review"
+  }
+ ],
+ "lines": [
+  {
+   "id": 301,
+   "start": 0,
+   "end": 10,
+   "speaker": "Yui",
+   "ja": "いま",
+   "jaRuby": "いま",
+   "en": "now",
+   "action": "Recap keyword card"
+  },
+  {
+   "id": 302,
+   "start": 0,
+   "end": 10,
+   "speaker": "Yui",
+   "ja": "なんじ",
+   "jaRuby": "なんじ",
+   "en": "what time",
+   "action": "Recap keyword card"
+  },
+  {
+   "id": 303,
+   "start": 0,
+   "end": 10,
+   "speaker": "Yui",
+   "ja": "一時",
+   "jaRuby": "{一時|いちじ}",
+   "en": "one o'clock",
+   "action": "Recap keyword card"
+  },
+  {
+   "id": 304,
+   "start": 0,
+   "end": 10,
+   "speaker": "Yui",
+   "ja": "三時",
+   "jaRuby": "{三時|さんじ}",
+   "en": "three o'clock",
+   "action": "Recap keyword card"
+  },
+  {
+   "id": 305,
+   "start": 0,
+   "end": 10,
+   "speaker": "Yui",
+   "ja": "四時",
+   "jaRuby": "{四時|よじ}",
+   "en": "four o'clock",
+   "action": "Recap keyword card"
+  },
+  {
+   "id": 306,
+   "start": 0,
+   "end": 10,
+   "speaker": "Yui",
+   "ja": "はん",
+   "jaRuby": "はん",
+   "en": "half past",
+   "action": "Recap keyword card"
+  },
+  {
+   "id": 307,
+   "start": 0,
+   "end": 10,
+   "speaker": "Yui",
+   "ja": "とけい",
+   "jaRuby": "とけい",
+   "en": "clock",
+   "action": "Recap keyword card"
+  },
+  {
+   "id": 308,
+   "start": 0,
+   "end": 10,
+   "speaker": "Yui",
+   "ja": "えいが",
+   "jaRuby": "えいが",
+   "en": "movie",
+   "action": "Recap keyword card"
+  },
+  {
+   "id": 309,
+   "start": 0,
+   "end": 10,
+   "speaker": "Yui",
+   "ja": "はやく",
+   "jaRuby": "はやく",
+   "en": "hurry",
+   "action": "Recap keyword card"
+  },
+  {
+   "id": 310,
+   "start": 0,
+   "end": 10,
+   "speaker": "Yui",
+   "ja": "ちょっと まって",
+   "jaRuby": "ちょっと まって",
+   "en": "just a moment",
+   "action": "Recap keyword card"
+  },
+  {
+   "id": 311,
+   "start": 0,
+   "end": 10,
+   "speaker": "Yui",
+   "ja": "いきましょう",
+   "jaRuby": "いきましょう",
+   "en": "let's go",
+   "action": "Recap keyword card"
+  },
+  {
+   "id": 312,
+   "start": 0,
+   "end": 10,
+   "speaker": "Yui",
+   "ja": "いってきます",
+   "jaRuby": "いってきます",
+   "en": "I'm off",
+   "action": "Recap keyword card"
+  }
+ ]
+}

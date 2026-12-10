@@ -47,6 +47,9 @@ type RecapModule = {WORDS: {id: number; jaRuby: string; en: string; illus: strin
 export type RecapKit = {story: {CUES: Cue[]; STORY_END: number; frameSvg: (t: number, v?: Voice) => string; speechEnd: (c: Cue, v?: Voice) => number}; recap: RecapModule};
 export const EP1_RECAP: RecapKit = {story: {CUES: E1.CUES, STORY_END: E1.DURATION, frameSvg: E1.frameSvg, speechEnd: E1.speechEnd}, recap: R1 as unknown as RecapModule};
 
+/** Word-card text size: 190 px, smaller for words over 4 characters so they stay on one line (Episodes 1-2 unchanged). */
+const cardSize = (jaRuby: string) => { const n = [...jaRuby.replace(/\{([^{}|]+)\|[^{}|]+\}/g, '$1').replace(/\s/g, '')].length; return n > 4 ? Math.floor(760 / n) : 190; };
+
 export type RecapProps = {r: number; voice?: Voice; recapVoice?: Voice; audioDir: string; recapAudioDir: string; startFrame: number; kit?: RecapKit};
 
 /** Everything shown and heard after the story. r = seconds since the story ended. */
@@ -73,7 +76,7 @@ export const RecapLayer: React.FC<RecapProps> = ({r, voice, recapVoice, kit = EP
       <div style={{flex: '0 0 620px', height: 620, display: 'flex', alignItems: 'center', justifyContent: 'center'}} dangerouslySetInnerHTML={{__html: illustrationSvg(w.illus, 600, 560)}} />
       <div style={{flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 18}}>
         <div style={{fontFamily: JA_FONT, fontSize: 30, color: INK, opacity: 0.55}}>{st.index + 1} / {WORDS.length}</div>
-        <Ruby jaRuby={w.jaRuby} size={190} color={st.local >= WORD_VOICE_AT && st.local < said + 0.2 ? BLUE : INK} />
+        <Ruby jaRuby={w.jaRuby} size={cardSize(w.jaRuby)} color={st.local >= WORD_VOICE_AT && st.local < said + 0.2 ? BLUE : INK} />
         <div style={{fontFamily: JA_FONT, fontWeight: 700, fontSize: 60, color: INK}}>{w.en}</div>
         <div style={{height: 90}}><YourTurn from={said + 0.25} to={CARD_LEN - 0.2} local={st.local} /></div>
       </div>
