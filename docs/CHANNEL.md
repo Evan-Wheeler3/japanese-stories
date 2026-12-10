@@ -53,10 +53,11 @@ The Japanese line was flagged for fluent review.
 - From now on every upload file goes through `engine/scripts/loudness.py` (one gain for the whole file plus a peak limiter, so the mix is unchanged). Target -16 LUFS (speech-focused content; well above the old level, a little under YouTube's reference so peaks stay clean). Shorts already do this in CI.
 - Proposed for the Episode 2 master onward (owner to confirm): apply the same step to the final 1080p master.
 
-## Release schedule (proposed 2026-12-09; owner to confirm)
-- **Wednesday:** the full episode.
-- **Thursday–Monday:** Shorts 1–5 of that episode, one per day.
-- **Tuesday:** a teaser Short for the next day's episode (or a re-cut of the best-performing Short).
+## Release schedule (owner decision 2026-12-10)
+- **Wednesday and Thursday at noon:** a full episode each day (two episodes a week).
+- **Friday–Tuesday:** the Shorts, spread over the days between (ten a week: five per episode).
+- First weeks: Episode 3 on Thursday 2026-12-10 at noon, Episode 2 (konbini) on Wednesday 2026-12-16. Episodes can go out of number order, so a description should only point back to episodes already public.
+- Older proposal (2026-12-09, replaced): Wednesday episode, Shorts Thursday–Monday, Tuesday teaser.
 - A second weekly long video only once an episode reliably finishes production and fluent review with time to spare. A low-cost option: a "Japanese-only challenge" re-edit of the same episode (no English, for listening practice).
 
 ## Release checklist (each episode)
@@ -64,6 +65,6 @@ The Japanese line was flagged for fluent review.
 2. Final 1080p master rendered with `final: true`; checked for size, audio, duration and no DRAFT label; CI run ID recorded.
 3. Title (formula), description (template, chapters checked against the upload), tags, thumbnail (formula), voice credit block.
 4. Add to the playlist "Japanese Listening for Beginners (Stories)"; end screen pointing at the next episode or the playlist; pinned comment with a simple question in Japanese.
-5. Five Shorts rendered and approved; each linked to the full episode; schedule them Thursday–Monday.
+5. Five Shorts rendered and approved; each linked to the full episode; schedule them in the days between the Wednesday and Thursday episodes.
 6. Write the episode's PUBLISH.md (this file's Episode 1 version is the template).
 7. A week later: note click-through rate, average view duration, the retention dips and traffic sources in PROJECT-STATUS.md, and what to change next time.

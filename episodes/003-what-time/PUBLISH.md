@@ -1,10 +1,11 @@
-# Episode 3: publication copy (draft, no-gate test)
+# Episode 3: publication copy
 
 Same format as Episode 2. Nothing is uploaded from this repository; the owner uploads.
 
 ## Status
 - Built start to finish without review stops, as an owner-requested test (2026-12-10, PROJECT-STATUS.md).
-- **Not fluent-reviewed and not owner-approved.** The script, voices, title, romaji and English here are all drafts. Fluent review (REVIEW-SHEET.md) and owner approval are required before anything is posted.
+- 2026-12-10: the owner wrote "All approved" for the full video, thumbnail, Shorts and copy, and is posting the full episode on 2026-12-10 at noon (uploaded by the owner). The Shorts' posting dates are still to be decided. No separate fluent review of Episode 3 has been reported here.
+- Episode 3 goes public before Episode 2 (scheduled for Wednesday 2026-12-16), so the description points back to Episode 1, not Episode 2.
 - Master: `out/episode3-final-1080p.mp4` (not in Git), rendered locally with `final: true`.
 
 ## Title
@@ -44,7 +45,7 @@ Every line has Japanese subtitles in hiragana, with furigana over any kanji, plu
 2:33 Key phrases: your turn!
 2:56 Quick quiz
 
-Great for complete beginners and JLPT N5 learners. Missed Episode 2? Watch "How Much Is It?" on our channel. Subscribe for a new short story each episode!
+Great for complete beginners and JLPT N5 learners. Missed Episode 1? Watch "Where's My Wallet?" on our channel. Subscribe for a new short story each episode!
 
 #LearnJapanese #JapaneseForBeginners #EasyJapanese
 
@@ -70,7 +71,7 @@ learn japanese, japanese for beginners, easy japanese, japanese story, japanese 
 `Haru's clock says 1:00, but it's really 3:30! How do you say "half past three" in Japanese? 🕒👇` (answer: 三時はん / さんじはん)
 
 ## Shorts (five highlights)
-Rendered by `Ep3Short` (engine/src/shorts/ep3Shorts.ts) from the master's scenes, captions and audio. Together they cover all 19 story lines. Files `out/shorts/ep3-short-1.mp4` … `ep3-short-5.mp4` (1080×1920, not in Git). Not approved.
+Rendered by `Ep3Short` (engine/src/shorts/ep3Shorts.ts) from the master's scenes, captions and audio. Together they cover all 19 story lines. Files `out/shorts/ep3-short-1.mp4` … `ep3-short-5.mp4` (1080×1920, not in Git). Approved by the owner on 2026-12-10; posting dates to be decided.
 
 | # | Episode time | Lines | Hook (header) | YouTube title |
 |---|---|---|---|---|
