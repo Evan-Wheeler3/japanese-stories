@@ -7,8 +7,11 @@
 - Phase 22: GitHub Actions run 48204591778 completed successfully: preview/typecheck/caption regression, all five one-minute render workers, stitch and standalone full MP4 publication. https://github.com/Evan-Wheeler3/japanese-stories/actions/runs/48204591778 . Technical workflow success only; independent playback and human approvals remain pending.
 - Owner considers preview a good starting point but animation quality lackluster. No creative approval for production.
 
+## In progress
+- Phase 23 audio mixing: added reusable `voices/mix_timeline.py`. Dialogue lines are summed at sample offsets instead of overwriting one another; the mixer validates PCM16 mono 24 kHz WAV inputs, rejects negative starts and timeline overruns, and applies deterministic global gain when overlap peaks exceed PCM16 headroom. Added unit tests for placement, overlap summation, format rejection and overruns. Cloud render now runs these tests and calls the reusable mixer. Awaiting GitHub Actions verification; Phase 23 is not yet complete.
+
 ## Next
-- Codex: Phase 23 audio mixing next, then Phase 24 reusable episode generation, Phase 25 automated QC, Phase 26 Claude handoff. Require successful checks before advancing.
+- After Phase 23 checks pass: Phase 24 reusable episode generation, Phase 25 automated QC, Phase 26 Claude handoff. Require successful checks before advancing.
 - Claude: overhaul representative 30-second sequence using docs/LEARNING-VISUAL-DIRECTION.md, then obtain owner approval before scaling.
 - Fluent Japanese script/audio review, voice rights and attribution, reading-time review and final publication approval remain pending.
 - Existing test video remains unchanged. Original prototype migration not verified. Repository is public; do not commit private recordings or secrets.
