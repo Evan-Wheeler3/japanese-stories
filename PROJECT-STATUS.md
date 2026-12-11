@@ -25,3 +25,5 @@
 - Initial 3-second short bilingual cue baseline is a proposed QA starting point, not a fixed owner-approved threshold.
 
 - Owner clarified that learning editions have no fixed 17-minute runtime. Use flexible segment selection and timing; no artificial padding.
+
+- Phase 24 follow-up: reusable episode contract and generator integration are present on this branch. `python3 -m unittest discover -s voices/tests -v` is included in CI; run 48764021647 passed preview/typecheck/caption regression, mixer tests, VOICEVOX draft generation and preview render, but its full-render `chunks` and `stitch` jobs were skipped because the commit lacked `[full-render]`. Added contract usage and limitations to `voices/README.md` in commit 18592283bc1ffe71949377b8a71a90421d2ab021; full-render workflow run 48782743213 is queued. Phase 24 remains incomplete until that run's required chunks/stitch succeed and reusable generation output is verified.
