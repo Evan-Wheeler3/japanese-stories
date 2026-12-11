@@ -1,5 +1,6 @@
 """Generate draft line audio and measured timing using a local VOICEVOX server."""
-import argparse, json, pathlib, urllib.request, urllib.parse, wave, re
+import argparse, json, pathlib, urllib.request, urllib.parse, wave
+from episode_contract import load_episode, load_speakers
 p=argparse.ArgumentParser()
 p.add_argument('episode',type=pathlib.Path)
 p.add_argument('--speakers',type=pathlib.Path,required=True)
@@ -9,13 +10,13 @@ a=p.parse_args()
 def post(path,params,body=b''):
     req=urllib.request.Request(a.base+path+'?'+urllib.parse.urlencode(params),data=body,headers={'Content-Type':'application/json'})
     with urllib.request.urlopen(req,timeout=180) as r: return r.read()
-lines=json.loads((a.episode/'dialogue.json').read_text())['lines']
-speakers=json.loads(a.speakers.read_text())
+payload, episode_duration = load_episode(a.episode)
+lines=payload['lines']
+speakers=load_speakers(a.speakers,lines)
 a.out.mkdir(parents=True,exist_ok=True)
 timing=[]
 for line in lines:
     speaker=speakers[line['speaker']]
-    if not isinstance(speaker,int): raise ValueError('Speaker IDs must be integers')
     stem=f"line-{line['id']:03d}"
     query=json.loads(post('/audio_query',{'text':line['ja'],'speaker':speaker}))
     query['speedScale']=1.0
@@ -43,5 +44,5 @@ for line in lines:
         for m in mouth: m['start']*=ratio; m['end']*=ratio
     timing.append({'id':line['id'],'speaker':line['speaker'],'ja':line['ja'],'en':line['en'],'start':start,'end':start+duration,'audio':stem+'.wav','mouth':mouth})
     (a.out/(stem+'.query.json')).write_text(json.dumps(query,ensure_ascii=False,indent=2),encoding='utf-8')
-(a.out/'timing.json').write_text(json.dumps({'status':'draft-unreviewed','alignment':'estimated-from-synthesis-query','lines':timing},ensure_ascii=False,indent=2),encoding='utf-8')
-print(f'Generated {len(timing)} draft lines in {a.out}')
+(a.out/'timing.json').write_text(json.dumps({'status':'draft-unreviewed','alignment':'estimated-from-synthesis-query','episode_duration':episode_duration,'lines':timing},ensure_ascii=False,indent=2),encoding='utf-8')
+print(f"Generated {len(timing)} draft lines ({episode_duration:g}s episode) in {a.out}")
