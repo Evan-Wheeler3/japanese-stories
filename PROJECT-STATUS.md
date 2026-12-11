@@ -38,3 +38,9 @@
 - Added `voices/tests/test_episode_qc.py` covering passing packages, transcript mismatch, missing audio, wrong sample format and false approval status.
 - Wired QC as a required step immediately after local VOICEVOX episode generation in `.github/workflows/cloud-render.yml`; full-render validation will be triggered after tests pass. Automated QC is limited to structural/audio integrity; it cannot approve Japanese, pronunciation, reading time, visual quality, licensing or creative decisions.
 - Implementation commits: 61254c4 (QC), fae0991 (tests), ed5772a (required CI gate). Phase 25 is NOT complete pending unit tests and a successful preview + all five full-render chunks + stitch run.
+
+
+## Phase 25 validation update — 2026-12-11
+- The first full-render attempt against the QC integration (run 48825406385, commit 797516cf4b39328e5b4db845f0eb353ee26482a6) failed before render validation. Inspection of the workflow source found the preview-props Python heredoc incorrectly indented under the artifact action's `with:` block, so the props file was not created as a run step.
+- Corrected the workflow by moving props generation into its own shell step before QC-report artifact upload. Fix committed as 5bfb59c653fa53b1e0f2287b6867ff7e490d4b06 with `[full-render]` in the commit message, so the required matrix render should be triggered automatically.
+- Phase 25 remains NOT VERIFIED until the new run's preview, QC report artifact, all five chunks and stitch succeed. Do not advance to Phase 26 before that evidence exists.
