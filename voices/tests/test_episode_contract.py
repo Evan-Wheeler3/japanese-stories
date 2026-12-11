@@ -58,6 +58,7 @@ class EpisodeContractTests(unittest.TestCase):
             load_episode(self.episode)
         self.payload["status"] = "draft-needs-fluent-review"
         (self.episode / "dialogue.json").write_text(json.dumps(self.payload), encoding="utf-8")
+        self.speakers.write_text(json.dumps({}), encoding="utf-8")
         with self.assertRaisesRegex(EpisodeContractError, "speaker"):
             load_speakers(self.speakers, self.payload["lines"])
 
