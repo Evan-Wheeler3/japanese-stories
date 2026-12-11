@@ -54,6 +54,13 @@ jobs:
           PY
           python3 ../voices/build_episode.py ../episodes/001-missing-wallet --speakers /tmp/pilot-speakers.json --out public/audio/pilot
           python3 ../voices/episode_qc.py --episode ../episodes/001-missing-wallet --audio public/audio/pilot --report /tmp/episode-qc.json
+      - name: Prepare preview props
+        run: |
+          python3 - <<'PY'
+          import json
+          data=json.load(open('public/audio/pilot/timing.json'))
+          json.dump({'lines':data['lines'],'mode':'bilingual'},open('/tmp/pilot-props.json','w'),ensure_ascii=False)
+          PY
       - name: Preserve automated QC report
         uses: actions/upload-artifact@v4
         with:
@@ -61,11 +68,6 @@ jobs:
           path: /tmp/episode-qc.json
           if-no-files-found: error
           retention-days: 7
-          python3 - <<'PY'
-          import json
-          data=json.load(open('public/audio/pilot/timing.json'))
-          json.dump({'lines':data['lines'],'mode':'bilingual'},open('/tmp/pilot-props.json','w'),ensure_ascii=False)
-          PY
       - uses: actions/upload-artifact@v4
         with:
           name: draft-dialogue
