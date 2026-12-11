@@ -73,7 +73,7 @@ learn japanese, japanese for beginners, easy japanese, japanese story, japanese 
 `Momo wants one more onigiri! How do you ask for "one more, please" in Japanese? 👇` (answer: もう一つ ください)
 
 ## Shorts (five highlights)
-Rendered by the `Ep2Short` composition (engine/src/shorts/ep2Shorts.ts, shared layout in Short.tsx) from the final master's scenes, captions and audio, same format as Episode 1 (docs/CHANNEL.md). The only new text is English (series header, hook, closing card). Together they cover all 24 story lines. Files: `out/shorts/ep2-short-1.mp4` … `ep2-short-5.mp4` (1080×1920, not in Git), rendered locally from the same voices as the master and normalised to about −16 LUFS. **Approved by the owner for posting on 2026-12-09.** CI job `episode2` also renders them (artifact `episode2-shorts`).
+Rendered by the `Ep2Short` composition (engine/src/shorts/ep2Shorts.ts, shared layout in Short.tsx) from the final master's scenes, captions and audio, same format as Episode 1 (docs/CHANNEL.md). The only new text is English (series header, hook, closing card). Together they cover all 24 story lines. Files: `out/shorts/ep2-short-1.mp4` … `ep2-short-5.mp4` (1080×1920, not in Git), rendered locally from the same voices as the master and normalised to about −16 LUFS. **Approved by the owner for posting on 2026-12-09.** Planned slots (owner, 2026-12-10): one a day at noon Central, Pt.1–5 on Fri 2026-12-18 to Tue 2026-12-22 (docs/CHANNEL.md). CI job `episode2` also renders them (artifact `episode2-shorts`).
 
 | # | Episode time | Lines | Hook (header) | YouTube title |
 |---|---|---|---|---|

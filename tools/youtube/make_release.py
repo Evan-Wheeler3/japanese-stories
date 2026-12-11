@@ -87,7 +87,7 @@ def duration(rel_path):
         return None
 
 
-def build(ep_dir, date, time, tz, playlist=''):
+def build(ep_dir, date, time, tz, playlist='', shorts_after=None):
     md = open(os.path.join(ep_dir, 'PUBLISH.md'), encoding='utf-8').read()
     p = parse_publish(md)
     num = int(re.match(r'(\d+)', os.path.basename(os.path.normpath(ep_dir))).group(1))
@@ -107,7 +107,7 @@ def build(ep_dir, date, time, tz, playlist=''):
         'shorts': [{'file': f'out/shorts/ep{num}-short-{s["n"]}.mp4', 'title': s['title'],
                     'description': f'{s["hook"]}\nFull episode: {{EPISODE_URL}}\n#shorts #LearnJapanese',
                     'tags': p['shorts_tags'], 'publish_at': at(d), 'pinned_comment': pins[i] if i < len(pins) else ''}
-                   for i, (s, d) in enumerate(zip(p['shorts'], short_days(day, len(p['shorts']))))],
+                   for i, (s, d) in enumerate(zip(p['shorts'], short_days(dt.date.fromisoformat(shorts_after) if shorts_after else day, len(p['shorts']))))],
     }
     for it in [rel['video']] + rel['shorts']:
         it['duration_s'] = duration(it['file'])
@@ -120,13 +120,14 @@ def main(argv=None):
     ap.add_argument('--date', required=True, help='episode release day, YYYY-MM-DD')
     ap.add_argument('--time', default='12:00')
     ap.add_argument('--timezone', required=True, help='IANA name, e.g. America/New_York')
+    ap.add_argument('--shorts-after', help='start the Shorts on the first non-episode day after this date (default: the episode day)')
     ap.add_argument('--playlist', default='', help='playlist id to add the episode to (optional)')
     ap.add_argument('--force', action='store_true', help='overwrite an existing RELEASE.json')
     a = ap.parse_args(argv)
     out = os.path.join(a.episode_dir, 'RELEASE.json')
     if os.path.exists(out) and not a.force:
         sys.exit(f'{out} exists (use --force to redraft; that resets "approved" to false)')
-    rel = build(a.episode_dir, a.date, a.time, a.timezone, a.playlist)
+    rel = build(a.episode_dir, a.date, a.time, a.timezone, a.playlist, a.shorts_after)
     with open(out, 'w', encoding='utf-8') as f:
         json.dump(rel, f, ensure_ascii=False, indent=2)
         f.write('\n')

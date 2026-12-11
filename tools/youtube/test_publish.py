@@ -211,6 +211,8 @@ class TestMakeRelease(unittest.TestCase):
         self.assertEqual(days[0], dt.date(2026, 12, 18))
         self.assertIn('{EPISODE_URL}', rel['shorts'][0]['description'])
         self.assertIn('duration_s', rel['video'])
+        later = m.build(os.path.join(ROOT, 'episodes', '004-umbrella'), '2026-12-17', '12:00', 'America/Chicago', shorts_after='2026-12-24')
+        self.assertEqual([s['publish_at'][:10] for s in later['shorts']], ['2026-12-25', '2026-12-26', '2026-12-27', '2026-12-28', '2026-12-29'])
 
 
 if __name__ == '__main__':

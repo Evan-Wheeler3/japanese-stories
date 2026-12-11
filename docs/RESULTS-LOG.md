@@ -26,7 +26,7 @@ A 9% "viewed" share means about nine in ten viewers swiped away in the first mom
 ## Tests
 | # | Short | One change | Compare with | Result |
 |---|---|---|---|---|
-| 1 | Episode 4 Short 1 (Fri 2026-12-18) | **Cold open:** the first 1.1 s show the rain arriving (episode 15.4–16.5 s: rain on the window, rain sound, Haru's "!", ザーザー), then the clip starts as usual. Everything else is unchanged: hook, header, crop, captions and closing card. Code: `coldOpen` in engine/src/shorts/ep4Shorts.ts. | Episode 4 Shorts 2–5 (no cold open, same week) and the earlier Shorts | Pending. Record viewed-vs-swiped and average % viewed once it has run 48 h. |
+| 1 | Episode 4 Short 1 (Fri 2026-12-25) | **Cold open:** the first 1.1 s show the rain arriving (episode 15.4–16.5 s: rain on the window, rain sound, Haru's "!", ザーザー), then the clip starts as usual. Everything else is unchanged: hook, header, crop, captions and closing card. Code: `coldOpen` in engine/src/shorts/ep4Shorts.ts. | Episode 4 Shorts 2–5 (no cold open, same week) and Episode 2's Shorts (Dec 18–22) | Pending. Record viewed-vs-swiped and average % viewed once it has run 48 h. Christmas Day traffic may be unusual, so compare it with Pt.2–5 of the same week as well as with earlier Shorts. |
 
 Ideas for the next tests (one at a time, pick by what test 1 shows):
 - Caption on the first frame.

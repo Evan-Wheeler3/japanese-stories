@@ -56,7 +56,24 @@ The Japanese line was flagged for fluent review.
 ## Release schedule (owner decision 2026-12-10)
 Times are US Central (America/Chicago). Results of each video and the one-change-per-Short tests: docs/RESULTS-LOG.md.
 - **Wednesday and Thursday at noon:** a full episode each day (two episodes a week).
-- **Friday–Tuesday:** the Shorts, spread over the days between (ten a week: five per episode).
+- **Friday–Tuesday:** one Short a day at noon (owner decision 2026-12-10, via the Claude Duet chat). Two episodes a week make ten Shorts but leave five slots, so Shorts are staggered: each episode's five Shorts run as one block of Friday–Tuesday, queued in release order, and a block can fall a week or more after its episode.
+
+Dated Short slots (noon Central). Nothing is scheduled on YouTube until the owner approves each week's batch:
+
+| Slot | Short |
+|---|---|
+| Fri 2026-12-18 | Episode 2 Pt.1 |
+| Sat 2026-12-19 | Episode 2 Pt.2 |
+| Sun 2026-12-20 | Episode 2 Pt.3 |
+| Mon 2026-12-21 | Episode 2 Pt.4 |
+| Tue 2026-12-22 | Episode 2 Pt.5 |
+| Fri 2026-12-25 | Episode 4 Pt.1 (Shorts test 1: cold open) |
+| Sat 2026-12-26 | Episode 4 Pt.2 |
+| Sun 2026-12-27 | Episode 4 Pt.3 |
+| Mon 2026-12-28 | Episode 4 Pt.4 |
+| Tue 2026-12-29 | Episode 4 Pt.5 |
+
+Episodes 2 and 4 themselves: Wed 2026-12-16 and Thu 2026-12-17, both at noon. Any later episode's Shorts queue after Episode 4's block, from Fri 2027-01-01. Episode 4's release plan (`episodes/004-umbrella/RELEASE.json`) uses these dates. Draft it with `make_release.py --shorts-after <day before the block>`.
 - First weeks: Episode 3 on Thursday 2026-12-10 at noon, Episode 2 (konbini) on Wednesday 2026-12-16. Episodes can go out of number order, so a description should only point back to episodes already public.
 - Older proposal (2026-12-09, replaced): Wednesday episode, Shorts Thursday–Monday, Tuesday teaser.
 - A second weekly long video only once an episode reliably finishes production and fluent review with time to spare. A low-cost option: a "Japanese-only challenge" re-edit of the same episode (no English, for listening practice).
