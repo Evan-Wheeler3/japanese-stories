@@ -31,3 +31,10 @@
 
 - Phase 24 reusable episode generation: VERIFIED on 2026-12-11. Cloud render run 48782743213 (commit 18592283bc1ffe71949377b8a71a90421d2ab021) completed successfully. Preview job passed npm typecheck, caption regression, full Python unittest discovery (including episode contract tests), local VOICEVOX draft generation via voices/build_episode.py, 15-second voiced preview render and ffprobe audio validation. All five full-render matrix chunks (0–4) passed; stitch passed timeline mixing, 300-second audio/video duration checks, 1920x1080 at 30 fps checks, decode validation and standalone full MP4 release upload. This closes the previously skipped full-render gate. Technical validation only; fluent Japanese review, voice licensing, learner review and owner creative/publication approval remain pending.
 - Phase 25 automated QC is now the next implementation phase. Do not alter the existing test animation's creative styling; Claude retains creative direction.
+
+
+## Phase 25 — Automated QC (implementation in progress)
+- Added `voices/episode_qc.py` to compare generated timing manifests against source dialogue, verify draft-only status, exact Japanese/English/speaker correspondence, safe audio filenames, complete line coverage, valid scene bounds, readable PCM16 mono 24 kHz WAVs, and manifest duration agreement. Emits a machine-readable JSON report and exits nonzero on errors.
+- Added `voices/tests/test_episode_qc.py` covering passing packages, transcript mismatch, missing audio, wrong sample format and false approval status.
+- Wired QC as a required step immediately after local VOICEVOX episode generation in `.github/workflows/cloud-render.yml`; full-render validation will be triggered after tests pass. Automated QC is limited to structural/audio integrity; it cannot approve Japanese, pronunciation, reading time, visual quality, licensing or creative decisions.
+- Implementation commits: 61254c4 (QC), fae0991 (tests), ed5772a (required CI gate). Phase 25 is NOT complete pending unit tests and a successful preview + all five full-render chunks + stitch run.
