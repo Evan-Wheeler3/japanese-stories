@@ -53,6 +53,7 @@ jobs:
           json.dump(mapping,open('/tmp/pilot-speakers.json','w'))
           PY
           python3 ../voices/build_episode.py ../episodes/001-missing-wallet --speakers /tmp/pilot-speakers.json --out public/audio/pilot
+          python3 ../voices/episode_qc.py --episode ../episodes/001-missing-wallet --audio public/audio/pilot --report /tmp/episode-qc.json
           python3 - <<'PY'
           import json
           data=json.load(open('public/audio/pilot/timing.json'))
