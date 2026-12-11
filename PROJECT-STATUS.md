@@ -44,3 +44,10 @@
 - The first full-render attempt against the QC integration (run 48825406385, commit 797516cf4b39328e5b4db845f0eb353ee26482a6) failed before render validation. Inspection of the workflow source found the preview-props Python heredoc incorrectly indented under the artifact action's `with:` block, so the props file was not created as a run step.
 - Corrected the workflow by moving props generation into its own shell step before QC-report artifact upload. Fix committed as 5bfb59c653fa53b1e0f2287b6867ff7e490d4b06 with `[full-render]` in the commit message, so the required matrix render should be triggered automatically.
 - Phase 25 remains NOT VERIFIED until the new run's preview, QC report artifact, all five chunks and stitch succeed. Do not advance to Phase 26 before that evidence exists.
+
+
+## Phase 25 validation — VERIFIED 2026-12-11
+- Cloud render run 48836691442 completed with conclusion success on commit 5bfb59c653fa53b1e0f2287b6867ff7e490d4b06: https://github.com/Evan-Wheeler3/japanese-stories/actions/runs/48836691442
+- Preview passed npm typecheck, caption regression, full Python unittest discovery (including mixer, episode-contract and episode-QC tests), local VOICEVOX draft generation, required episode QC, preview-props preparation, QC report preservation, 15-second voiced preview rendering and ffprobe audio-stream validation. All five matrix chunks (0–4) passed; stitch passed dialogue timeline mixing, 300-second duration checks, 1920x1080/30fps checks, full decode and voiced MP4 artifact upload.
+- Inspected the actual `episode-qc-report` artifact (artifact 16550069305; SHA-256 a59d56dbb7e0e4c29856ed7e46d9e3a724a45adf245f40eaf21950105e0fe905). Report: status=pass, source_lines=33, generated_lines=33, audio_files_checked=33, errors=[]. Scope is structural/audio integrity only; human Japanese and creative review remain required.
+- This successful full-render run supersedes the earlier pending Phase 25 notes above. It closes technical Phase 25 acceptance; it does not constitute fluent Japanese, pronunciation, learner, visual, licensing or owner creative/publication approval.
