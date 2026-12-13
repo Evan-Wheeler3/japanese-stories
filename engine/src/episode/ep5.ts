@@ -83,7 +83,7 @@ export function haru(t: number, voice?: Voice): Actor {
   // あーん: the mouth stays open while the doctor looks
   const mouth: MouthShape | undefined = t > 48.8 && t < 50.9 ? 'a' : mouthFor('Haru', t, voice);
   const bob = walk > 0.1 ? 0 : Math.sin(t * 2.1) * 2;
-  const o: HumanOptions = {turn, headTurn, lean, sit, walk, walkPhase: walkPhase(x, turn), expr, mouth, blink: blinkAt(t, 0.4), bob, headTilt};
+  const o: HumanOptions = {turn, headTurn, lean, sit, walk, walkPhase: walkPhase(x, turn), expr, mouth, blink: blinkAt(t, 0.4), bob, headTilt, plantFeet: true};
   const ctxL: Ctx = {key: 'haru', side: 'left', x, o}, ctxR: Ctx = {key: 'haru', side: 'right', x, o};
   const head: P = [x + 40, -505], tummy: P = [x + 70, -205];
   // he faces right, so his left arm is the near one: it does the gestures and takes the props
@@ -109,7 +109,7 @@ export function yui(t: number, voice?: Voice): Actor {
   const lean = room ? k(t, [[14.6, 0], [15.0, 8], [17.6, 8], [18.0, 0]]) : k(t, [[108.0, 0], [108.4, 10], [111.4, 10], [111.8, 0]]);
   const expr = step<Expression>(t, [[0, 'worried'], [22.4, 'happy'], [24.8, 'neutral'], [CUT, 'worried'], [64.8, 'neutral'], [69.6, 'happy'], [73.2, 'neutral'],
     [83.8, 'surprised'], [86.0, 'neutral'], [107.6, 'surprised'], [109.6, 'happy']]);
-  const o: HumanOptions = {turn, headTurn, lean, walk, walkPhase: walkPhase(x, turn), expr, mouth: mouthFor('Yui', t, voice), blink: blinkAt(t, 1.9), bob: walk > 0.1 ? 0 : Math.sin(t * 2.1 + 1) * 2.5, headTilt};
+  const o: HumanOptions = {turn, headTurn, lean, walk, plantFeet: true, walkPhase: walkPhase(x, turn), expr, mouth: mouthFor('Yui', t, voice), blink: blinkAt(t, 1.9), bob: walk > 0.1 ? 0 : Math.sin(t * 2.1 + 1) * 2.5, headTilt};
   const ctxL: Ctx = {key: 'yui', side: 'left', x, o}, ctxR: Ctx = {key: 'yui', side: 'right', x, o};
   const H = haru(t, voice), bag = bagPoint(H);
   const right = armTrack(t, [[0, 'rest'], [6.0, 'ask'], [8.6, 'rest'], [14.8, {reach: [ROOM_CHAIR[0] + 95, -470], hand: 'open'}], [17.4, 'rest'], [22.8, 'cheer'], [24.6, 'rest'],
@@ -129,7 +129,7 @@ export function doctor(t: number, voice?: Voice): Actor {
   const headTilt = osc(t, 33.6, 35.2, 1.4, 6) + osc(t, 51.8, 52.8, 2, 6) + (t > 64.4 && t < 66.6 ? 10 : 0) + osc(t, 102.9, 104.2, 1.5, 8);
   const expr = step<Expression>(t, [[0, 'happy'], [33.4, 'neutral'], [52.0, 'happy'], [53.6, 'neutral'], [64.6, 'happy'], [73.2, 'neutral'], [84.0, 'surprised'],
     [85.4, 'neutral'], [87.6, 'happy'], [94.4, 'neutral'], [96.8, 'happy'], [105.8, 'surprised'], [108.0, 'happy']]);
-  const o: HumanOptions = {turn: -60, headTurn, headTilt, lean, sit: 1, expr, mouth: mouthFor('Doctor', t, voice), blink: blinkAt(t, 2.3)};
+  const o: HumanOptions = {turn: -60, headTurn, headTilt, lean, sit: 1, plantFeet: true, expr, mouth: mouthFor('Doctor', t, voice), blink: blinkAt(t, 2.3)};
   const ctxL: Ctx = {key: 'doctor', side: 'left', x, o}, ctxR: Ctx = {key: 'doctor', side: 'right', x, o};
   const right = armTrack(t, [[0, 'rest'], [30.9, 'wave'], [32.4, 'rest'], [33.6, 'ask'], [36.0, 'rest'],
     [43.6, {reach: [MOUTH_AT[0] + 40, MOUTH_AT[1] - 40], hand: 'grip'}], [44.4, {reach: MOUTH_AT, hand: 'grip'}], [51.0, 'rest'],
@@ -141,6 +141,9 @@ export function doctor(t: number, voice?: Voice): Actor {
   o.pose = {left, right: {...right, fore: right.fore + wag, hand: t > 94.6 && t < 97.6 ? 'point' : right.hand}};
   return {x, y: 0, scale: 1, o, visible: sceneOf(t) === 'clinic'};
 }
+
+/** Haru's bag at the clinic, smaller than in Episodes 2-4 (owner, 2026-12-13: it looked huge). */
+export const BAG_SCALE = 0.75;
 
 // ---------- Momo (hidden in Haru's bag; pops out at the end with cream on her nose) ----------
 export const momoOut = (t: number) => k(t, [[107.2, 0], [107.8, 1]]);
@@ -232,7 +235,8 @@ function roomScene(t: number, voice?: Voice): SvgNode[] {
     drawRoom([]), drawDoor(doorOpen), ...(yuiInDoor ? person(Y, 'yui') : []),
     drawDesk(), emptyPlates(), drawChair('all'), drawBlanket(),
     ...(Y.visible && !yuiInDoor ? [contactShadow(Y.x, 80)] : []), ...(H.visible ? [contactShadow(H.x, 86)] : []),
-    ...(H.visible ? [drawHaruWithBag(H, {}, 0, 0, 0)] : []),
+    // at home Haru has no bag on (owner, 2026-12-13); he wears it, smaller, at the clinic
+    ...(H.visible ? [g([drawHuman('haru', H.o)], {transform: `translate(${H.x.toFixed(1)} 0)`})] : []),
     ...(yuiInDoor ? [] : person(Y, 'yui')),
     ...marks(t, H, Y),
   ];
@@ -249,7 +253,7 @@ function clinicScene(t: number, voice?: Voice): SvgNode[] {
     contactShadow(D.x, 96), contactShadow(STOOL_X, 90), contactShadow(Y.x, 80),
     ...person(D, 'doctor', {right: docHeld}), drawDoctorChair('front', D.x),
     drawStool(),
-    drawHaruWithBag(H, {left: haruHeld}, bagWiggle(t), momoOut(t), 0, cat),
+    drawHaruWithBag(H, {left: haruHeld}, bagWiggle(t), momoOut(t), 0, cat, BAG_SCALE),
     ...person(Y, 'yui'),
     ...marks(t, H, Y),
   ];

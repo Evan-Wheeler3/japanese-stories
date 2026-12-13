@@ -40,6 +40,8 @@ export type HumanOptions = {
   bob?: number;
   /** shop apron colour (Yui at the convenience store); drawn over the shirt and skirt */
   apron?: string;
+  /** shoes follow the ankle (under the shins when seated). Off by default so published episodes re-render unchanged; Episode 5 on. */
+  plantFeet?: boolean;
   /** props drawn at the hands, centred on the hand */
   held?: {left?: SvgNode[]; right?: SvgNode[]};
 };
@@ -121,7 +123,7 @@ export function drawHuman(key: HumanKey, o: HumanOptions = {}): SvgNode {
     const far = leg.z < -5 ? 0.14 : 0;
     const pts = [leg.hip, leg.knee, leg.ankle].map(([x, y, z]) => project(f, x, y, z));
     out.push(h('path', {d: 'M' + pts.map(pt).join(' L'), fill: 'none', stroke: darken(pal.pants, far), 'stroke-width': legW, 'stroke-linecap': 'round', 'stroke-linejoin': 'round'}));
-    const toe = project(f, leg.ankle[0], 0, leg.stride + 10)[0];
+    const toe = project(f, leg.ankle[0], 0, (o.plantFeet ? leg.ankle[2] : leg.stride) + 10)[0];
     out.push(h('ellipse', {cx: toe, cy: -9 - leg.lift, rx: legW * 0.72 * Math.abs(c) + legW * 1.0 * Math.abs(s), ry: 13, fill: darken(pal.shoe, far)}));
   }
 
