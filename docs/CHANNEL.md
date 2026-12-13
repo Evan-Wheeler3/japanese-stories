@@ -39,7 +39,7 @@ The Japanese line was flagged for fluent review.
 - **Thumbnail formula (owner feedback 2026-12-09):** one character with a big emotion, nobody's head cut off; a big English hook in yellow with a dark outline; at most one small Japanese word; little other text; the story's object visible. Same layout every episode so the series is recognisable. Owner feedback 2026-12-09 (Episode 2): the big text says what the whole video is about ("GOING SHOPPING!"), not a phrase from the script; the title carries the phrase.
 - **Description template:** a 2-sentence story hook with the target words in English → how the video teaches (subtitles, pace, recap) → word list (kana, romaji, English) → 3–4 key phrases → chapters (first at 0:00) → audience line + 3 hashtags → the voice credit block (required).
 - **Tags:** start from Episode 1's list and swap in the episode's words and story.
-- **Thumbnail format v2 (2026-12-13, proposed after about 2% CTR at best; not yet owner-approved):** engine/scripts/thumbnail-v2.ts, output out/thumbs-v2/ (not in Git).
+- **Thumbnail format v2 (2026-12-13, made after about 2% CTR at best; the owner approved Episode 5's v2 variants a/b/c on 2026-12-13 with "I approve everything"):** engine/scripts/thumbnail-v2.ts, output out/thumbs-v2/ (not in Git).
   - Big expressive characters cut out on a bold colour with manga burst lines; faces large enough to read at feed size.
   - A red "BEGINNER JAPANESE" badge top-left. This niche signals language and level up front. Nothing goes bottom-right (YouTube's duration stamp).
   - Two leads, to be tested against each other with YouTube Studio's thumbnail Test & compare (up to three per video):
@@ -85,7 +85,7 @@ Dated Short slots (noon Central). Nothing is scheduled on YouTube until the owne
 | Mon 2027-01-04 | Episode 5 Pt.4 |
 | Tue 2027-01-05 | Episode 5 Pt.5 |
 
-Episodes 2 and 4 themselves: Wed 2026-12-16 and Thu 2026-12-17, both at noon. Episode 5 (draft, proposed slot, not approved): Wed 2026-12-23 at noon, its Shorts from Fri 2027-01-01 (`episodes/005-doctor/RELEASE.json`). Any later episode's Shorts queue after Episode 4's block, from Fri 2027-01-01. Episode 4's release plan (`episodes/004-umbrella/RELEASE.json`) uses these dates. Draft it with `make_release.py --shorts-after <day before the block>`.
+Episodes 2 and 4 themselves: Wed 2026-12-16 and Thu 2026-12-17, both at noon. Episode 5 (owner approved the video 2026-12-13; scheduling not yet asked for): Wed 2026-12-23 at noon, its Shorts from Fri 2027-01-01 (`episodes/005-doctor/RELEASE.json`). Any later episode's Shorts queue after Episode 4's block, from Fri 2027-01-01. Episode 4's release plan (`episodes/004-umbrella/RELEASE.json`) uses these dates. Draft it with `make_release.py --shorts-after <day before the block>`.
 - First weeks: Episode 3 on Thursday 2026-12-10 at noon, Episode 2 (konbini) on Wednesday 2026-12-16. Episodes can go out of number order, so a description should only point back to episodes already public.
 - Older proposal (2026-12-09, replaced): Wednesday episode, Shorts Thursday–Monday, Tuesday teaser.
 - A second weekly long video only once an episode reliably finishes production and fluent review with time to spare. A low-cost option: a "Japanese-only challenge" re-edit of the same episode (no English, for listening practice).

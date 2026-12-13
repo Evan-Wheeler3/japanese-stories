@@ -3,7 +3,8 @@
 Same format as episodes/004-umbrella/PUBLISH.md. Nothing is uploaded from this repository without the owner's approval (docs/YOUTUBE-PUBLISHING.md).
 
 ## Status
-- 2026-12-13: draft render `out/ep5/ep5-draft.mp4` (not in Git, DRAFT label on), from the draft voices. **Not approved by the owner. No fluent review yet** (REVIEW-SHEET.md).
+- 2026-12-13: draft render `out/ep5/ep5-draft.mp4` sent to the owner, who replied "Finish it all they way through render I approve everything" (the draft, the Shorts, the three v2 thumbnails and this copy). Final master `out/episode5-final-1080p.mp4` and Shorts `out/shorts/ep5-short-1..5.mp4` (not in Git), rendered with `final: true`.
+- **No fluent review of Episode 5 has been reported here** (REVIEW-SHEET.md).
 - **Blocker before publishing:** the doctor's voice (VOICEVOX 九州そら) licence has not been verified (BRIEF.md, voices/LICENSING.md).
 - The romaji and English in this copy are new text: include them in fluent review.
 
@@ -74,8 +75,8 @@ Suggested test: a, b and c together.
 ## Pinned comment idea
 `What did Haru eat too much of? 🍰 And how do you say "My head hurts" in Japanese? 👇` (ケーキ / あたまが いたいです)
 
-## Shorts (five highlights, draft)
-`Ep5Short` (engine/src/shorts/ep5Shorts.ts). Together they cover all 21 story lines; none crosses the cut from the room to the clinic. Files `out/shorts/ep5-short-1.mp4` … `ep5-short-5.mp4` (1080×1920, not in Git). Not approved for posting. Short 1 repeats Shorts test 1 (a cold open, docs/RESULTS-LOG.md): 1.4 s of Haru's bag wiggling (ゴソゴソ) before the clip. Release plan (US Central): episodes/005-doctor/RELEASE.json, episode Wed 2026-12-23 noon, Shorts Pt.1–5 on Fri 2027-01-01 to Tue 2027-01-05 after Episode 4's (docs/CHANNEL.md).
+## Shorts (five highlights)
+`Ep5Short` (engine/src/shorts/ep5Shorts.ts). Together they cover all 21 story lines; none crosses the cut from the room to the clinic. Files `out/shorts/ep5-short-1.mp4` … `ep5-short-5.mp4` (1080×1920, not in Git). Approved by the owner on 2026-12-13. Short 1 repeats Shorts test 1 (a cold open, docs/RESULTS-LOG.md): 1.4 s of Haru's bag wiggling (ゴソゴソ) before the clip. Release plan (US Central): episodes/005-doctor/RELEASE.json, episode Wed 2026-12-23 noon, Shorts Pt.1–5 on Fri 2027-01-01 to Tue 2027-01-05 after Episode 4's (docs/CHANNEL.md).
 
 | # | Episode time | Lines | Hook (header) |
 |---|---|---|---|
