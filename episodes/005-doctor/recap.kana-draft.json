@@ -1,0 +1,135 @@
+{
+  "status": "draft-needs-fluent-review",
+  "timing": "one word per card; start/end are a generous window for build_episode.py, not scene times",
+  "note": "Episode 5 recap words, spoken by Yui. Needs fluent review.",
+  "onScreen": [
+    {
+      "ja": "ふくしゅう",
+      "en": "Review"
+    }
+  ],
+  "lines": [
+    {
+      "id": 501,
+      "start": 0,
+      "end": 10,
+      "speaker": "Yui",
+      "ja": "だいじょうぶ",
+      "jaRuby": "だいじょうぶ",
+      "en": "okay, all right",
+      "action": "Recap keyword card"
+    },
+    {
+      "id": 502,
+      "start": 0,
+      "end": 10,
+      "speaker": "Yui",
+      "ja": "あたま",
+      "jaRuby": "あたま",
+      "en": "head",
+      "action": "Recap keyword card"
+    },
+    {
+      "id": 503,
+      "start": 0,
+      "end": 10,
+      "speaker": "Yui",
+      "ja": "おなか",
+      "jaRuby": "おなか",
+      "en": "stomach",
+      "action": "Recap keyword card"
+    },
+    {
+      "id": 504,
+      "start": 0,
+      "end": 10,
+      "speaker": "Yui",
+      "ja": "いたい",
+      "jaRuby": "いたい",
+      "en": "hurts, painful",
+      "action": "Recap keyword card"
+    },
+    {
+      "id": 505,
+      "start": 0,
+      "end": 10,
+      "speaker": "Yui",
+      "ja": "ねつ",
+      "jaRuby": "ねつ",
+      "en": "fever",
+      "action": "Recap keyword card",
+      "tts": "熱"
+    },
+    {
+      "id": 506,
+      "start": 0,
+      "end": 10,
+      "speaker": "Yui",
+      "ja": "びょういん",
+      "jaRuby": "びょういん",
+      "en": "clinic, hospital",
+      "action": "Recap keyword card"
+    },
+    {
+      "id": 507,
+      "start": 0,
+      "end": 10,
+      "speaker": "Yui",
+      "ja": "口",
+      "jaRuby": "{口|くち}",
+      "en": "mouth",
+      "action": "Recap keyword card"
+    },
+    {
+      "id": 508,
+      "start": 0,
+      "end": 10,
+      "speaker": "Yui",
+      "ja": "あけて ください",
+      "jaRuby": "あけて ください",
+      "en": "please open",
+      "action": "Recap keyword card"
+    },
+    {
+      "id": 509,
+      "start": 0,
+      "end": 10,
+      "speaker": "Yui",
+      "ja": "のど",
+      "jaRuby": "のど",
+      "en": "throat",
+      "action": "Recap keyword card"
+    },
+    {
+      "id": 510,
+      "start": 0,
+      "end": 10,
+      "speaker": "Yui",
+      "ja": "たべすぎ",
+      "jaRuby": "たべすぎ",
+      "en": "eating too much",
+      "action": "Recap keyword card",
+      "tts": "たべすぎ。"
+    },
+    {
+      "id": 511,
+      "start": 0,
+      "end": 10,
+      "speaker": "Yui",
+      "ja": "くすり",
+      "jaRuby": "くすり",
+      "en": "medicine",
+      "action": "Recap keyword card"
+    },
+    {
+      "id": 512,
+      "start": 0,
+      "end": 10,
+      "speaker": "Yui",
+      "ja": "おだいじに",
+      "jaRuby": "おだいじに",
+      "en": "take care (get well)",
+      "action": "Recap keyword card"
+    }
+  ]
+}

@@ -1,0 +1,247 @@
+{
+  "status": "draft-needs-fluent-review",
+  "timing": "provisional windows for build_episode.py, not scene times",
+  "note": "Episode 5 kana-first draft under docs/KANJI-POLICY.md (owner chose the doctor story, 2026-12-13). Needs native/fluent review of text and audio before publication.",
+  "targetVocabulary": [
+    "だいじょうぶ",
+    "あたま",
+    "おなか",
+    "いたい",
+    "ねつ",
+    "びょういん",
+    "{口|くち}",
+    "あけて ください",
+    "のど",
+    "たべすぎ",
+    "くすり",
+    "おだいじに"
+  ],
+  "patterns": [
+    "〜が いたいです。",
+    "どこが いたいですか？",
+    "〜を あけて ください。"
+  ],
+  "review": [
+    "ありますか / ありません",
+    "いきましょう",
+    "わかりません",
+    "なに",
+    "{三|みっ}つ",
+    "ケーキ"
+  ],
+  "lines": [
+    {
+      "id": 1,
+      "start": 10,
+      "end": 20,
+      "speaker": "Yui",
+      "ja": "ハルさん、だいじょうぶですか？",
+      "jaRuby": "ハルさん、だいじょうぶですか？",
+      "en": "Haru, are you okay?",
+      "action": "Haru's room. Haru slumped at the desk, holding his head; Yui at the door"
+    },
+    {
+      "id": 2,
+      "start": 20,
+      "end": 30,
+      "speaker": "Haru",
+      "ja": "あたまが いたいです…。",
+      "jaRuby": "あたまが いたいです…。",
+      "en": "My head hurts...",
+      "action": "Haru rubs his head, worried"
+    },
+    {
+      "id": 3,
+      "start": 30,
+      "end": 40,
+      "speaker": "Yui",
+      "ja": "ねつは ありますか？",
+      "jaRuby": "ねつは ありますか？",
+      "en": "Do you have a fever?",
+      "action": "Yui puts a hand on his forehead",
+      "tts": "熱は ありますか？"
+    },
+    {
+      "id": 4,
+      "start": 40,
+      "end": 50,
+      "speaker": "Haru",
+      "ja": "わかりません…。",
+      "jaRuby": "わかりません…。",
+      "en": "I don't know...",
+      "action": "Haru shakes his head weakly; sweat"
+    },
+    {
+      "id": 5,
+      "start": 50,
+      "end": 60,
+      "speaker": "Yui",
+      "ja": "びょういんに いきましょう！",
+      "jaRuby": "びょういんに いきましょう！",
+      "en": "Let's go to the clinic!",
+      "action": "Yui pulls Haru up; cut to the clinic"
+    },
+    {
+      "id": 6,
+      "start": 60,
+      "end": 70,
+      "speaker": "Doctor",
+      "ja": "こんにちは。どこが いたいですか？",
+      "jaRuby": "こんにちは。どこが いたいですか？",
+      "en": "Hello. Where does it hurt?",
+      "action": "Clinic. The doctor turns on her chair; Haru on the patient stool, Yui behind him"
+    },
+    {
+      "id": 7,
+      "start": 70,
+      "end": 80,
+      "speaker": "Haru",
+      "ja": "あたまと おなかが いたいです。",
+      "jaRuby": "あたまと おなかが いたいです。",
+      "en": "My head and my stomach hurt.",
+      "action": "Haru points at his head, then his stomach"
+    },
+    {
+      "id": 8,
+      "start": 80,
+      "end": 90,
+      "speaker": "Doctor",
+      "ja": "口を あけて ください。",
+      "jaRuby": "{口|くち}を あけて ください。",
+      "en": "Please open your mouth.",
+      "action": "The doctor leans in with a small light"
+    },
+    {
+      "id": 9,
+      "start": 90,
+      "end": 100,
+      "speaker": "Haru",
+      "ja": "あーん。",
+      "jaRuby": "あーん。",
+      "en": "Aaah.",
+      "action": "Haru opens his mouth wide"
+    },
+    {
+      "id": 10,
+      "start": 100,
+      "end": 110,
+      "speaker": "Doctor",
+      "ja": "のどは だいじょうぶですね。",
+      "jaRuby": "のどは だいじょうぶですね。",
+      "en": "Your throat is fine.",
+      "action": "The doctor nods, clicks the light off"
+    },
+    {
+      "id": 11,
+      "start": 110,
+      "end": 120,
+      "speaker": "Doctor",
+      "ja": "ねつを はかりましょう。",
+      "jaRuby": "ねつを はかりましょう。",
+      "en": "Let's take your temperature.",
+      "action": "The doctor hands Haru a thermometer; it beeps (ピピッ)",
+      "tts": "熱を はかりましょう。"
+    },
+    {
+      "id": 12,
+      "start": 120,
+      "end": 130,
+      "speaker": "Doctor",
+      "ja": "ねつは ありません。",
+      "jaRuby": "ねつは ありません。",
+      "en": "You don't have a fever.",
+      "action": "The doctor reads the thermometer",
+      "tts": "熱は ありません。"
+    },
+    {
+      "id": 13,
+      "start": 130,
+      "end": 140,
+      "speaker": "Yui",
+      "ja": "よかった！",
+      "jaRuby": "よかった！",
+      "en": "Thank goodness!",
+      "action": "Yui claps, relieved"
+    },
+    {
+      "id": 14,
+      "start": 140,
+      "end": 150,
+      "speaker": "Doctor",
+      "ja": "きのう、なにを たべましたか？",
+      "jaRuby": "きのう、なにを たべましたか？",
+      "en": "What did you eat yesterday?",
+      "action": "The doctor looks at Haru over her glasses"
+    },
+    {
+      "id": 15,
+      "start": 150,
+      "end": 160,
+      "speaker": "Haru",
+      "ja": "ケーキを… 三つ たべました。",
+      "jaRuby": "ケーキを… {三|みっ}つ たべました。",
+      "en": "Cake... I ate three.",
+      "action": "Haru looks away, embarrassed; picture card of three cakes"
+    },
+    {
+      "id": 16,
+      "start": 160,
+      "end": 170,
+      "speaker": "Yui",
+      "ja": "三つ！？",
+      "jaRuby": "{三|みっ}つ！？",
+      "en": "Three!?",
+      "action": "Yui's shocked face; focus lines"
+    },
+    {
+      "id": 17,
+      "start": 170,
+      "end": 180,
+      "speaker": "Doctor",
+      "ja": "たべすぎですね。",
+      "jaRuby": "たべすぎですね。",
+      "en": "You ate too much.",
+      "action": "The doctor smiles and shakes her head"
+    },
+    {
+      "id": 18,
+      "start": 180,
+      "end": 190,
+      "speaker": "Doctor",
+      "ja": "くすりです。きょうは ケーキは だめですよ。",
+      "jaRuby": "くすりです。きょうは ケーキは だめですよ。",
+      "en": "Here's some medicine. No cake today.",
+      "action": "The doctor hands over a medicine bag"
+    },
+    {
+      "id": 19,
+      "start": 190,
+      "end": 200,
+      "speaker": "Haru",
+      "ja": "はい…。",
+      "jaRuby": "はい…。",
+      "en": "Okay...",
+      "action": "Haru takes the bag, sad"
+    },
+    {
+      "id": 20,
+      "start": 200,
+      "end": 210,
+      "speaker": "Doctor",
+      "ja": "おだいじに。",
+      "jaRuby": "おだいじに。",
+      "en": "Take care.",
+      "action": "The doctor waves; Haru's bag wiggles (ゴソゴソ)"
+    },
+    {
+      "id": 21,
+      "start": 210,
+      "end": 220,
+      "speaker": "Yui",
+      "ja": "あ！ モモちゃんも たべすぎですね！",
+      "jaRuby": "あ！ モモちゃんも たべすぎですね！",
+      "en": "Oh! Momo ate too much too!",
+      "action": "Momo pops out of Haru's bag with cream on her nose; everyone laughs"
+    }
+  ]
+}
