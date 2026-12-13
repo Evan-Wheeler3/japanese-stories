@@ -31,7 +31,7 @@
       "やさしいにほんご"
     ],
     "publish_at": "2026-12-23T12:00:00-06:00",
-    "duration_s": null
+    "duration_s": 202.0
   },
   "shorts": [
     {
@@ -56,7 +56,7 @@
       ],
       "publish_at": "2027-01-01T12:00:00-06:00",
       "pinned_comment": "How do you say \"My head hurts\" in Japanese? 🤕👇",
-      "duration_s": null
+      "duration_s": 26.82
     },
     {
       "file": "out/shorts/ep5-short-2.mp4",
@@ -80,7 +80,7 @@
       ],
       "publish_at": "2027-01-02T12:00:00-06:00",
       "pinned_comment": "What does おなか mean? A) head B) stomach 👇",
-      "duration_s": null
+      "duration_s": 24.7
     },
     {
       "file": "out/shorts/ep5-short-3.mp4",
@@ -104,7 +104,7 @@
       ],
       "publish_at": "2027-01-03T12:00:00-06:00",
       "pinned_comment": "Does Haru have a fever? ねつは… 🌡️👇",
-      "duration_s": null
+      "duration_s": 23.51
     },
     {
       "file": "out/shorts/ep5-short-4.mp4",
@@ -128,7 +128,7 @@
       ],
       "publish_at": "2027-01-04T12:00:00-06:00",
       "pinned_comment": "How many cakes did Haru eat?? 🍰👇",
-      "duration_s": null
+      "duration_s": 20.42
     },
     {
       "file": "out/shorts/ep5-short-5.mp4",
@@ -152,7 +152,7 @@
       ],
       "publish_at": "2027-01-05T12:00:00-06:00",
       "pinned_comment": "Who else ate too much? 🐱 How do you say \"Take care\" in Japanese? 👇",
-      "duration_s": null
+      "duration_s": 28.2
     }
   ]
 }
