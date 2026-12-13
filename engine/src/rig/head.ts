@@ -32,6 +32,11 @@ function hairline(style: HairStyle, lon: number): number {
     const base = a < 50 ? 14 : a < 95 ? lerp(14, 6, smoothstep(50, 95, a)) : lerp(6, -32, smoothstep(95, 170, a));
     return base - 5 * scallop(24) * (1 - smoothstep(45, 62, a));
   }
+  if (style === 'neat') {
+    // short, tidy hair with a side part: higher forehead, short at the back
+    const base = a < 48 ? 22 - 6 * smoothstep(-40, 10, wrap(lon)) : a < 95 ? lerp(18, 2, smoothstep(48, 95, a)) : lerp(2, -26, smoothstep(95, 170, a));
+    return base;
+  }
   const base = a < 52 ? 16 : a < 80 ? lerp(16, -38, smoothstep(52, 80, a)) : lerp(-38, -72, smoothstep(80, 125, a));
   return base - 3 * scallop(26) * (1 - smoothstep(42, 55, a));
 }
@@ -118,12 +123,13 @@ function place(x: number, y: number, turn: number, nodes: SvgNode[], minFacing =
   return [g(nodes, {transform: `translate(${pt([p.x, p.y])}) scale(${Math.max(0.3, p.facing).toFixed(3)} 1)`})];
 }
 
-export type HeadOptions = {pal: HumanPalette; hair: HairStyle; turn?: number; expr?: Expression; mouth?: MouthShape; blink?: number};
+export type HeadOptions = {pal: HumanPalette; hair: HairStyle; turn?: number; expr?: Expression; mouth?: MouthShape; blink?: number; glasses?: boolean};
 /** Head centred at the origin. `back` goes behind the body (ears at the silhouette, hanging hair). */
-export function drawHead({pal, hair, turn = 0, expr = 'neutral', mouth: mouthShape, blink = 0}: HeadOptions): {back: SvgNode[]; front: SvgNode[]} {
+export function drawHead({pal, hair, turn = 0, expr = 'neutral', mouth: mouthShape, blink = 0, glasses = false}: HeadOptions): {back: SvgNode[]; front: SvgNode[]} {
   const back: SvgNode[] = [], front: SvgNode[] = [];
   const {eyeSize: s, eyeGap: gap, eyeY} = FACE;
   if (hair === 'bob') back.push(h('path', {d: bobCurtain(turn), fill: pal.hair}));
+  if (hair === 'neat') back.push(h('circle', {cx: -Math.sin(turn * DEG) * 0.78 * rx, cy: -0.86 * ry, r: 0.36 * rx, fill: pal.hair})); // bun at the back of the head
 
   // ears: sticking out at the silhouette, or on the visible side of the head
   const surfaceEars: SvgNode[] = [];
@@ -163,6 +169,12 @@ export function drawHead({pal, hair, turn = 0, expr = 'neutral', mouth: mouthSha
   for (const side of [-1, 1]) {
     front.push(...place(side * gap, eyeY, turn, eye(pal, expr, blink)));
     front.push(...place(side * gap, browY, turn, brow(pal, expr, side)));
+  }
+  if (glasses) {
+    // round frames over each eye, joined by a bridge; foreshortened with the turn like the eyes
+    const r = FACE.eyeSize * 1.55, frame = {fill: 'none', stroke: '#3A3340', 'stroke-width': 5};
+    for (const side of [-1, 1]) front.push(...place(side * gap, eyeY + 2, turn, [h('circle', {cx: 0, cy: 0, r, ...frame}), h('circle', {cx: 0, cy: 0, r: r - 2.5, fill: '#FFFFFF', opacity: 0.12})]));
+    front.push(...place(0, eyeY - 2, turn, [h('path', {d: `M${-(gap - r)},2 Q0,-6 ${gap - r},2`, ...frame})], 0.4));
   }
   if (expr === 'worried') front.push(...place(0.86 * rx * 0.9, -0.3 * ry, turn, [h('path', {d: `M0,-14 Q8,6 0,10 Q-8,6 0,-14 Z`, fill: HIGHLIGHT})], 0.1));
   return {back, front};

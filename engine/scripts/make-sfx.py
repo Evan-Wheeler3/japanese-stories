@@ -1,4 +1,4 @@
-"""Synthesise the original sound effects (no third-party samples): Episode 1 doorbell and door; Episode 2 shop chime, automatic door, register beep and coins.
+"""Synthesise the original sound effects (no third-party samples): Episode 1 doorbell and door; Episode 2 shop chime, automatic door, register beep and coins; Episode 4 rain; Episode 5 thermometer beep and bag rustle.
 Writes 16-bit mono WAVs to engine/public/sfx/ (gitignored, regenerated in CI)."""
 import math, pathlib, random, struct, wave
 RATE = 44100
@@ -61,6 +61,27 @@ def register_beep():
     total = int(0.3 * RATE)
     return [math.sin(2 * math.pi * 2400 * (i / RATE)) * min(1, i / 200, (int(0.14 * RATE) - i) / 400) if i < int(0.14 * RATE) else 0.0 for i in range(total)]
 
+def thermometer():
+    # Episode 5 digital thermometer: two short, soft high beeps ("pi-pi").
+    total, out = int(0.5 * RATE), []
+    for i in range(total):
+        t = i / RATE
+        v = 0.0
+        for a in (0.0, 0.16):
+            if a <= t < a + 0.09: v += math.sin(2 * math.pi * 3100 * (t - a)) * min(1, (t - a) / 0.004, (a + 0.09 - t) / 0.01)
+        out.append(v)
+    return out
+
+def rustle():
+    # Episode 5: Momo wriggling in Haru's bag (ゴソゴソ): bursts of soft filtered noise.
+    rnd, total, lp, out = random.Random(5), int(1.4 * RATE), 0.0, []
+    for i in range(total):
+        t = i / RATE
+        env = max(0.0, math.sin(math.pi * ((t * 5.0) % 1))) ** 2 * min(1, (1.4 - t) / 0.2)
+        lp += 0.18 * (rnd.uniform(-1, 1) - lp)
+        out.append(env * lp)
+    return out
+
 def coins():
     # Episode 2 coins set down on the counter: three small metallic clinks.
     total = int(0.8 * RATE); out = [0.0] * total
@@ -91,4 +112,5 @@ if __name__ == '__main__':
     write('store-chime.wav', store_chime()); write('auto-door.wav', auto_door())
     write('register-beep.wav', register_beep()); write('coins.wav', coins())
     write('rain.wav', rain())
-    print(f'wrote doorbell.wav, door-open.wav, store-chime.wav, auto-door.wav, register-beep.wav, coins.wav and rain.wav to {OUT}')
+    write('thermometer.wav', thermometer()); write('rustle.wav', rustle())
+    print(f'wrote doorbell.wav, door-open.wav, store-chime.wav, auto-door.wav, register-beep.wav, coins.wav, rain.wav, thermometer.wav and rustle.wav to {OUT}')

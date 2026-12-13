@@ -44,7 +44,7 @@ export function blinkAt(t: number, offset: number, every = 3.3): number {
 
 // ---------- script ----------
 export type Keyword = {ja: string; en: string; reading?: string; target?: string};
-export type Cue = {id: number; speaker: 'Haru' | 'Yui'; jaRuby: string; ja: string; en: string; start: number; end: number; speech: number; keywords: Keyword[]};
+export type Cue = {id: number; speaker: 'Haru' | 'Yui' | 'Doctor'; jaRuby: string; ja: string; en: string; start: number; end: number; speech: number; keywords: Keyword[]};
 const cue = (id: number, speaker: Cue['speaker'], jaRuby: string, en: string, start: number, end: number, speech: number, keywords: Keyword[]): Cue =>
   ({id, speaker, jaRuby, ja: plainText(jaRuby), en, start, end, speech, keywords});
 

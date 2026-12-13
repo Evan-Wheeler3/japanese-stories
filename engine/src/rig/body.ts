@@ -95,7 +95,7 @@ export function drawHuman(key: HumanKey, o: HumanOptions = {}): SvgNode {
   const pal = PALETTE[key], look = LOOK[key], f = frame(o), {c, s, U} = f;
   const crouch = o.crouch ?? 0, walk = o.walk ?? 0, phase = o.walkPhase ?? 0;
   const headY = top - neck - HEAD.ry * 0.82 + U;
-  const head = drawHead({pal, hair: look.hair, turn: o.headTurn ?? o.turn ?? 0, expr: o.expr, mouth: o.mouth, blink: o.blink});
+  const head = drawHead({pal, hair: look.hair, turn: o.headTurn ?? o.turn ?? 0, expr: o.expr, mouth: o.mouth, blink: o.blink, glasses: look.glasses});
   const behind: SvgNode[] = [], front: SvgNode[] = [];
 
   // legs: hip -> knee -> ankle in 3D; knees bend forward when crouching
@@ -131,6 +131,27 @@ export function drawHuman(key: HumanKey, o: HumanOptions = {}): SvgNode {
   if (look.skirt && pal.skirt) {
     const t = w * 0.94 * Math.abs(c) + depth * Math.abs(s), b = w * 1.24 * Math.abs(c) + depth * 1.3 * Math.abs(s), y0 = B - bodyH * 0.42, y1 = B + legH * 0.3 * (1 - crouch * 0.5);
     torso.push(h('path', {d: roundedPoly([[-t / 2, y0], [t / 2, y0], [b / 2, y1], [-b / 2, y1]], 14), fill: pal.skirt}));
+  }
+  if (look.detail === 'coat') {
+    // white coat skirt hanging over the legs, open down the front
+    const t = W, b = w * 1.12 * Math.abs(c) + depth * 1.15 * Math.abs(s), y0 = B - bodyH * 0.2, y1 = B + legH * 0.48 * (1 - crouch * 0.5) - (o.sit ?? 0) * legH * 0.18;
+    torso.push(h('path', {d: roundedPoly([[-t / 2, y0], [t / 2, y0], [b / 2, y1], [-b / 2, y1]], 14), fill: pal.shirt}));
+    if (c > 0.25) {
+      const cx = project(f, 0, 0, depth / 2)[0];
+      torso.push(h('path', {d: `M${cx},${T + bodyH * 0.42} L${cx},${y1 - 4}`, stroke: pal.dark, 'stroke-width': 4, fill: 'none'}));
+      // teal top showing in the V of the lapels
+      torso.push(h('path', {d: roundedPoly([[cx - w * 0.2 * c, T + 2], [cx + w * 0.2 * c, T + 2], [cx, T + bodyH * 0.42]], 6), fill: pal.accent ?? pal.dark}));
+      for (const sx of [-1, 1]) torso.push(h('path', {d: roundedPoly([[cx + sx * w * 0.2 * c, T + 2], [cx + sx * w * 0.34 * c, T + 4], [cx + sx * w * 0.1 * c, T + bodyH * 0.5], [cx, T + bodyH * 0.42]], 5), fill: pal.dark}));
+      // breast pocket with a pen, two hip pockets
+      const px = project(f, -w * 0.24, 0, depth / 2)[0];
+      torso.push(h('rect', {x: px - w * 0.03 * c, y: T + bodyH * 0.18, width: 6, height: 26, rx: 3, fill: '#2F6FD6'}));
+      torso.push(h('rect', {x: px - w * 0.1 * c, y: T + bodyH * 0.28, width: w * 0.2 * c, height: w * 0.14, rx: 4, fill: pal.dark}));
+      for (const sx of [-1, 1]) torso.push(h('rect', {x: cx + sx * w * 0.3 * c - w * 0.11 * c, y: B + 4, width: w * 0.22 * c, height: w * 0.16, rx: 4, fill: pal.dark}));
+      // stethoscope round the neck: tubing loop, chest piece hanging on the near side
+      const r = w * 0.27 * c;
+      torso.push(h('path', {d: `M${cx - r},${T + 4} Q${cx - r * 1.05},${T + bodyH * 0.34} ${cx - r * 0.35},${T + bodyH * 0.44} M${cx + r},${T + 4} Q${cx + r * 1.08},${T + bodyH * 0.26} ${cx + r * 0.75},${T + bodyH * 0.4}`, stroke: '#3A3340', 'stroke-width': 6, 'stroke-linecap': 'round', fill: 'none'}));
+      torso.push(h('circle', {cx: cx - r * 0.3, cy: T + bodyH * 0.47, r: 10, fill: '#B8C2CC', stroke: '#3A3340', 'stroke-width': 4}));
+    }
   }
   if (c > 0.25) {
     if (look.detail === 'pocket') torso.push(h('rect', {x: project(f, w * 0.2, 0, depth / 2)[0] - w * 0.1 * c, y: T + bodyH * 0.22, width: w * 0.2 * c, height: w * 0.18, rx: 5, fill: pal.dark}));

@@ -4,13 +4,13 @@ import {HIGHLIGHT, PALETTE} from '../rig/style.ts';
 
 /** A caption cue as the caption renderer needs it. */
 export type CaptionKeyword = {ja: string; en: string; target?: string};
-export type CaptionCue = {speaker: 'Haru' | 'Yui'; jaRuby: string; en: string; start: number; end: number; keywords: CaptionKeyword[]};
+export type CaptionCue = {speaker: 'Haru' | 'Yui' | 'Doctor'; jaRuby: string; en: string; start: number; end: number; keywords: CaptionKeyword[]};
 type Cue = CaptionCue; type Keyword = CaptionKeyword;
 
 // Keyword colours: words with an outlined object use the outline colour, others warm yellow.
 // Colour is never the only cue: keywords are also bold and underlined.
 const kwColour = (kw: Keyword) => kw.target ? HIGHLIGHT : '#FFD23F';
-const SPEAKER = {Haru: PALETTE.haru.shirt, Yui: '#E0901A'} as const;
+const SPEAKER = {Haru: PALETTE.haru.shirt, Yui: '#E0901A', Doctor: '#1F8F86'} as const;
 export const JA_FONT = '"Noto Sans CJK JP", "Noto Sans JP", sans-serif';
 
 type Unit = {text: string; ruby?: string; kw?: Keyword};
