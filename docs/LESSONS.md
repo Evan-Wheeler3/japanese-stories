@@ -51,3 +51,4 @@ Built straight through with two sets (room, then a white-fade cut to a new clini
 - **White on white.** A white prop on a white part of a character disappears (cream on Momo's white muzzle). Give it a rim colour and move it onto a coloured area.
 - **Caption holds.** Plan holds with the test's own rule (`…` counts as a character); rounding to the exact minimum fails by a float, so add 0.1 s.
 - **Scenes.** With two sets, keep each scene's camera keys separate, check the camera against each set's bounds, and keep cues and Shorts off the cut.
+- **Owner feedback on the final (2026-12-13):** seated feet must sit under the shins (`plantFeet`), and Haru's bag looked huge and out of place at home. Only give a character a prop where the story needs it, and check its size beside the character.
