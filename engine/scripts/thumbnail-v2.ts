@@ -8,10 +8,11 @@
 import {mkdirSync} from 'node:fs';
 import {createRequire} from 'node:module';
 import {h, g, toSvg, type SvgNode} from '../src/rig/svg.ts';
-import {drawHuman, type Pose} from '../src/rig/body.ts';
+import {drawHuman, solveReach, type Pose} from '../src/rig/body.ts';
 import {drawCat} from '../src/rig/cat.ts';
 import {drawUmbrella, umbrellaBowlParts, UMBRELLA} from '../src/rig/props.ts';
 import {drawOnigiri, drawTea} from '../src/rig/store.ts';
+import {drawCake, creamOnNose} from '../src/rig/clinic.ts';
 import {FX_FONT} from '../src/fx/manga.ts';
 
 type Actor = {node: SvgNode; x: number; y: number; s: number};
@@ -33,6 +34,15 @@ const ASK: Pose = {left: {upper: 10, fore: 8}, right: {upper: 30, fore: 100, swi
 
 const haru = (o = {}) => drawHuman('haru', o);
 const yui = (o = {}) => drawHuman('yui', o);
+const doctor = (o = {}) => drawHuman('doctor', o);
+/** Haru with his near hand on his head (いたい) or his tummy (たべすぎ). */
+const haruHolding = (target: [number, number], o: Record<string, unknown> = {}) => {
+  const base = {turn: 15, expr: 'worried' as const, ...o};
+  return drawHuman('haru', {...base, pose: {left: {...solveReach('haru', 'left', base, target), hand: 'open'}, right: {upper: 12, fore: 6}}});
+};
+/** A red "ouch" burst. */
+const ouch = (): SvgNode => h('path', {d: 'M0,-40 L10,-12 L38,-16 L16,4 L30,30 L2,16 L-20,36 L-14,8 L-40,-4 L-12,-12 Z', fill: '#FF3B30'});
+const momoCream = (): SvgNode => drawCat({pose: 'sit', expr: 'happy', turn: 20, carry: creamOnNose()});
 const at = (a: Actor) => g([a.node], {transform: `translate(${a.x} ${a.y}) scale(${a.s})`});
 
 /** Momo asleep in Haru's upside-down umbrella (Episode 4's reveal). */
@@ -42,6 +52,21 @@ function momoInUmbrella(): SvgNode {
 }
 
 const EPISODES: Record<number, Record<string, Variant>> = {
+  5: {
+    // A: Japanese-led. Haru holding his aching head, the doctor's question the episode teaches.
+    a: {bg: ['#8FF0E2', '#159A8C'], jp: 'どこが<br>いたいですか？', en: 'Where does it hurt?', textX: 600, badge: 'BEGINNER JAPANESE',
+      actors: [{node: doctor({expr: 'happy', turn: 25, pose: ASK}), x: 140, y: 960, s: 1.25},
+               {node: haruHolding([45, -515], {mouth: 'o'}), x: 380, y: 940, s: 1.45}, {node: ouch(), x: 520, y: 150, s: 1.6}]},
+    // B: the joke. Haru holding his tummy, three cakes, Momo with cream on her nose.
+    b: {bg: ['#FFC2D4', '#E0457B'], jp: 'たべすぎ！', en: 'You ate too much!', textX: 640, badge: 'BEGINNER JAPANESE',
+      actors: [{node: haruHolding([40, -210], {mouth: 'o'}), x: 300, y: 930, s: 1.45},
+               {node: drawCake(1), x: 70, y: 700, s: 1.3}, {node: drawCake(1), x: 95, y: 595, s: 1.3}, {node: drawCake(1), x: 120, y: 490, s: 1.3},
+               {node: momoCream(), x: 520, y: 700, s: 1.25}]},
+    // C: English-led (owner rule 2026-12-09), same look: whole-video hook in English, the key word in Japanese.
+    c: {bg: ['#8FF0E2', '#159A8C'], lead: 'en', jp: 'びょういん', en: 'AT THE<br>DOCTOR!', textX: 620, badge: 'BEGINNER JAPANESE',
+      actors: [{node: doctor({expr: 'happy', turn: 25, pose: ASK}), x: 140, y: 960, s: 1.25},
+               {node: haruHolding([45, -515], {mouth: 'o'}), x: 380, y: 940, s: 1.45}, {node: ouch(), x: 520, y: 150, s: 1.6}]},
+  },
   4: {
     // A: Japanese-led. Haru shocked, Momo asleep in his umbrella, the question the episode teaches.
     a: {bg: ['#5EC8FF', '#1F6FD1'], jp: 'かさは<br>ありますか？', en: 'Do you have an umbrella?', textX: 600, badge: 'BEGINNER JAPANESE',

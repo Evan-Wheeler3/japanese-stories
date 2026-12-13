@@ -15,6 +15,9 @@ import {OUTRO, SCALE, SERIES, SHORTS, SHORT_FPS, SHORT_W, VIDEO_H, VIDEO_TOP, co
 import {SERIES2, SHORTS2, cropLeft2} from './ep2Shorts.ts';
 import {SERIES3, SHORTS3, cropLeft3} from './ep3Shorts.ts';
 import {SERIES4, SHORTS4, cropLeft4} from './ep4Shorts.ts';
+import {SERIES5, SHORTS5, cropLeft5} from './ep5Shorts.ts';
+import {CUES as CUES5} from '../episode/ep5.ts';
+import {Episode5} from '../episode/Episode5.tsx';
 import type {Voice} from '../sequence/catClue.ts';
 
 /** What a Short needs from its episode. */
@@ -25,10 +28,11 @@ const KITS: Record<number, ShortKit> = {
   2: {shorts: SHORTS2, series: SERIES2, cues: CUES2, crop: cropLeft2, Episode: Episode2 as unknown as React.FC<Episode1Props>},
   3: {shorts: SHORTS3, series: SERIES3, cues: CUES3, crop: cropLeft3, Episode: Episode3 as unknown as React.FC<Episode1Props>},
   4: {shorts: SHORTS4, series: SERIES4, cues: CUES4, crop: cropLeft4, Episode: Episode4 as unknown as React.FC<Episode1Props>},
+  5: {shorts: SHORTS5, series: SERIES5, cues: CUES5, crop: cropLeft5, Episode: Episode5 as unknown as React.FC<Episode1Props>},
 };
 
 /**
- * A vertical Short cut from an episode (Episodes 1-4): series header and hook on top, the episode scene (cropped to follow the
+ * A vertical Short cut from an episode (Episodes 1-5): series header and hook on top, the episode scene (cropped to follow the
  * characters), the episode's own bilingual captions below, then a short closing card over the frozen last frame.
  * Reuses the approved master's audio and visuals; it adds English-only text (header, hook, closing card).
  */

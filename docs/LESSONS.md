@@ -43,3 +43,11 @@ The owner asked for Episode 3 to be built start to finish without review stops, 
 
 ## Episode 4 (2026-12-10)
 Built the same way, start to finish. Staging lessons from the still sheets: plan who stands where for the whole episode before keying (Yui on the window side and Momo's corner off screen made every later move clean; a first layout had the characters walking through each other twice); keep the thing being asked about visible (Haru stood in front of the chair while Yui asked about it); a prop hanging from a hand must clear the floor; make the hidden reveal big enough to read (Momo was too small in the umbrella at first).
+
+## Episode 5 (2026-12-13)
+Built straight through with two sets (room, then a white-fade cut to a new clinic set) and a third character. Lessons:
+- **Near arm.** A character facing screen right (turn > 0) shows their *left* arm; facing left, their right. Gestures and hand-overs go on the near arm, or the hand vanishes behind the body (Haru's hand on his head was invisible at first).
+- **Spacing.** Two people talking face to face need about 380 px between them (Yui at 250 px stood inside Haru); step in only for a touch, then step back. A rolling chair stops short of the patient's face (her head hid his at 640; 710 works).
+- **White on white.** A white prop on a white part of a character disappears (cream on Momo's white muzzle). Give it a rim colour and move it onto a coloured area.
+- **Caption holds.** Plan holds with the test's own rule (`…` counts as a character); rounding to the exact minimum fails by a float, so add 0.1 s.
+- **Scenes.** With two sets, keep each scene's camera keys separate, check the camera against each set's bounds, and keep cues and Shorts off the cut.

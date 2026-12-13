@@ -8,7 +8,7 @@ import {drawHuman, type HumanOptions} from '../rig/body.ts';
 import {drawCat, type CatOptions} from '../rig/cat.ts';
 import {drawBlanket, drawChair, drawDesk, highlightFilter, outlined, CHAIR, DESK} from '../rig/props.ts';
 import {drawRoom, drawDoor, contactShadow, DOOR, SET_BOUNDS} from '../rig/set.ts';
-import {drawClinic, drawClinicDesk, drawDoctorChair, drawExamBed, drawMedicineShelf, drawStool, drawThermometer, drawPenLight, drawMedicineBag, drawCake, drawCream, CLINIC, CLINIC_BOUNDS} from '../rig/clinic.ts';
+import {drawClinic, drawClinicDesk, drawDoctorChair, drawExamBed, drawMedicineShelf, drawStool, drawThermometer, drawPenLight, drawMedicineBag, drawCake, creamOnNose, CLINIC, CLINIC_BOUNDS} from '../rig/clinic.ts';
 import {drawHaruWithBag, bagPoint, type Actor} from '../rig/haruBag.ts';
 import type {Expression, MouthShape} from '../rig/head.ts';
 import {exclaim, focusLines, questions, soundWord, sparkles, sweat, hearts, titleBanner, wordCard, backOut, type WordCard} from '../fx/manga.ts';
@@ -146,7 +146,7 @@ export function doctor(t: number, voice?: Voice): Actor {
 export const momoOut = (t: number) => k(t, [[107.2, 0], [107.8, 1]]);
 export const bagWiggle = (t: number) => osc(t, 105.6, 107.4, 3.2, 7);
 function momo(t: number): CatOptions {
-  const cream = [g([drawCream()], {transform: 'translate(0 -28) scale(1.3)'})];
+  const cream = creamOnNose();
   const lick = t > 113.8 && t < 116.4;
   return {pose: 'sit', turn: 20, headTurn: t > 109.0 && t < 113.6 ? -20 : 10, headTilt: lick ? osc(t, 113.8, 116.4, 1.2, 8) : 0,
     expr: t < 108.6 ? 'surprised' : 'happy', blink: blinkAt(t, 2.7), carry: cream};

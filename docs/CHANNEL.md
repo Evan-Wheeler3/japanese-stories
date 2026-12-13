@@ -79,8 +79,13 @@ Dated Short slots (noon Central). Nothing is scheduled on YouTube until the owne
 | Sun 2026-12-27 | Episode 4 Pt.3 |
 | Mon 2026-12-28 | Episode 4 Pt.4 |
 | Tue 2026-12-29 | Episode 4 Pt.5 |
+| Fri 2027-01-01 | Episode 5 Pt.1 (repeat of Shorts test 1: cold open) |
+| Sat 2027-01-02 | Episode 5 Pt.2 |
+| Sun 2027-01-03 | Episode 5 Pt.3 |
+| Mon 2027-01-04 | Episode 5 Pt.4 |
+| Tue 2027-01-05 | Episode 5 Pt.5 |
 
-Episodes 2 and 4 themselves: Wed 2026-12-16 and Thu 2026-12-17, both at noon. Any later episode's Shorts queue after Episode 4's block, from Fri 2027-01-01. Episode 4's release plan (`episodes/004-umbrella/RELEASE.json`) uses these dates. Draft it with `make_release.py --shorts-after <day before the block>`.
+Episodes 2 and 4 themselves: Wed 2026-12-16 and Thu 2026-12-17, both at noon. Episode 5 (draft, proposed slot, not approved): Wed 2026-12-23 at noon, its Shorts from Fri 2027-01-01 (`episodes/005-doctor/RELEASE.json`). Any later episode's Shorts queue after Episode 4's block, from Fri 2027-01-01. Episode 4's release plan (`episodes/004-umbrella/RELEASE.json`) uses these dates. Draft it with `make_release.py --shorts-after <day before the block>`.
 - First weeks: Episode 3 on Thursday 2026-12-10 at noon, Episode 2 (konbini) on Wednesday 2026-12-16. Episodes can go out of number order, so a description should only point back to episodes already public.
 - Older proposal (2026-12-09, replaced): Wednesday episode, Shorts Thursday–Monday, Tuesday teaser.
 - A second weekly long video only once an episode reliably finishes production and fluent review with time to spare. A low-cost option: a "Japanese-only challenge" re-edit of the same episode (no English, for listening practice).

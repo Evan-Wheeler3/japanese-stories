@@ -28,6 +28,8 @@ A 9% "viewed" share means about nine in ten viewers swiped away in the first mom
 |---|---|---|---|---|
 | 1 | Episode 4 Short 1 (Fri 2026-12-25) | **Cold open:** the first 1.1 s show the rain arriving (episode 15.4–16.5 s: rain on the window, rain sound, Haru's "!", ザーザー), then the clip starts as usual. Everything else is unchanged: hook, header, crop, captions and closing card. Code: `coldOpen` in engine/src/shorts/ep4Shorts.ts. | Episode 4 Shorts 2–5 (no cold open, same week) and Episode 2's Shorts (Dec 18–22) | Pending. Record viewed-vs-swiped and average % viewed once it has run 48 h. Christmas Day traffic may be unusual, so compare it with Pt.2–5 of the same week as well as with earlier Shorts. |
 
+| 1b | Episode 5 Short 1 (Fri 2027-01-01, proposed) | **The same change as test 1, repeated:** a 1.4 s cold open of Haru's bag wiggling (episode 105.6–107.0 s: ゴソゴソ, rustle sound, no line spoken), then the clip. Nothing else differs from Shorts 2–5. Code: `coldOpen` in engine/src/shorts/ep5Shorts.ts. | Episode 5 Shorts 2–5 | Pending. A second sample of one change, so test 1's result is not read from one video. If test 1 has clearly failed by then, swap Short 1 back to no cold open before scheduling. |
+
 Ideas for the next tests (one at a time, pick by what test 1 shows):
 - Caption on the first frame.
 - Hook as a question rather than a statement.
@@ -43,6 +45,8 @@ Owner, 2026-12-13: the best long video so far reached about 2% CTR, and the thum
 | Episode 2 (Wed 2026-12-16) | thumbs-v2 ep2-a (いくらですか？), ep2-c (GOING SHOPPING! + おにぎり), v1 (ep2-thumb) | Japanese-led vs English-led v2, and v2 vs v1 | Pending |
 | Episode 4 (Thu 2026-12-17) | thumbs-v2 ep4-a (かさは ありますか？), ep4-d (WHERE'S MY UMBRELLA? + かさ), v1 (ep4-thumb) | the same, on a second video | Pending |
 
+| Episode 5 (Wed 2026-12-23, proposed) | thumbs-v2 ep5-a (どこが いたいですか？), ep5-b (たべすぎ！ with cakes and Momo), ep5-c (AT THE DOCTOR! + びょういん) | Japanese question vs the joke vs English-led | Pending (draft; not approved) |
+
 Spare variants: ep4-b (かさが ありません！), ep4-c (いっしょに！), ep2-b (これは なんですか？).
 
 ## Long videos
@@ -52,3 +56,4 @@ Spare variants: ep4-b (かさが ありません！), ep4-c (いっしょに！)
 | 3 What Time Is It? | 2026-12-10 noon | PUBLISH.md | | | |
 | 2 How Much Is It? | 2026-12-16 noon (planned) | PUBLISH.md | | | |
 | 4 Do You Have an Umbrella? | 2026-12-17 noon CT (planned) | PUBLISH.md, "RAINY DAY!" thumbnail | | | |
+| 5 Where Does It Hurt? | 2026-12-23 noon CT (proposed; draft) | PUBLISH.md, v2 thumbnails a/b/c | | | |

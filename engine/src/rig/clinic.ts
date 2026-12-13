@@ -169,3 +169,5 @@ export function drawCake(scale = 1): SvgNode {
 }
 /** A dab of cream (on Momo's nose at the end). */
 export const drawCream = (): SvgNode => g([h('ellipse', {cx: 0, cy: 1, rx: 19, ry: 13, fill: '#E9DCC6'}), h('ellipse', {cx: 0, cy: 0, rx: 18, ry: 12, fill: '#FFFDF6'}), h('ellipse', {cx: 4, cy: -8, rx: 10, ry: 8, fill: '#FFFDF6'}), h('circle', {cx: 9, cy: -13, r: 5, fill: '#E8364F'})]);
+/** Cream for Momo's nose, as a cat `carry` item (carry items sit under the nose, so this lifts it onto the nose bridge). */
+export const creamOnNose = (): SvgNode[] => [g([h('ellipse', {cx: 0, cy: 3, rx: 22, ry: 15, fill: '#D9C7A8'}), drawCream()], {transform: 'translate(0 -46) scale(1.35)'})];
