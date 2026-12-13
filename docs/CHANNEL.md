@@ -39,6 +39,13 @@ The Japanese line was flagged for fluent review.
 - **Thumbnail formula (owner feedback 2026-12-09):** one character with a big emotion, nobody's head cut off; a big English hook in yellow with a dark outline; at most one small Japanese word; little other text; the story's object visible. Same layout every episode so the series is recognisable. Owner feedback 2026-12-09 (Episode 2): the big text says what the whole video is about ("GOING SHOPPING!"), not a phrase from the script; the title carries the phrase.
 - **Description template:** a 2-sentence story hook with the target words in English → how the video teaches (subtitles, pace, recap) → word list (kana, romaji, English) → 3–4 key phrases → chapters (first at 0:00) → audience line + 3 hashtags → the voice credit block (required).
 - **Tags:** start from Episode 1's list and swap in the episode's words and story.
+- **Thumbnail format v2 (2026-12-13, proposed after about 2% CTR at best; not yet owner-approved):** engine/scripts/thumbnail-v2.ts, output out/thumbs-v2/ (not in Git).
+  - Big expressive characters cut out on a bold colour with manga burst lines; faces large enough to read at feed size.
+  - A red "BEGINNER JAPANESE" badge top-left. This niche signals language and level up front. Nothing goes bottom-right (YouTube's duration stamp).
+  - Two leads, to be tested against each other with YouTube Studio's thumbnail Test & compare (up to three per video):
+    - Japanese-led: a script line as the big text, English under it.
+    - English-led: the 2026-12-09 rule in the new look, with big English text about the whole video and one Japanese word.
+  - Japanese on a thumbnail is always a line or word from the reviewed script, never new text.
 - **Every new Japanese string** (description, comments, thumbnail) gets fluent review before posting.
 
 ## Shorts format

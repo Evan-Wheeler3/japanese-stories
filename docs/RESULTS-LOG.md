@@ -35,6 +35,16 @@ Ideas for the next tests (one at a time, pick by what test 1 shows):
 - Starting on a spoken line instead of a pause.
 - No series label in the header.
 
+## Thumbnail tests (YouTube Studio "Test & compare")
+Owner, 2026-12-13: the best long video so far reached about 2% CTR, and the thumbnails are not good enough. The v1 thumbnails are scene stills in a pale room with small faces and English words. At feed size they read as a generic cartoon, with nothing saying "Japanese" or "beginner". v2 is in docs/CHANNEL.md.
+
+| Video | Variants in the test | What it compares | Result |
+|---|---|---|---|
+| Episode 2 (Wed 2026-12-16) | thumbs-v2 ep2-a (いくらですか？), ep2-c (GOING SHOPPING! + おにぎり), v1 (ep2-thumb) | Japanese-led vs English-led v2, and v2 vs v1 | Pending |
+| Episode 4 (Thu 2026-12-17) | thumbs-v2 ep4-a (かさは ありますか？), ep4-d (WHERE'S MY UMBRELLA? + かさ), v1 (ep4-thumb) | the same, on a second video | Pending |
+
+Spare variants: ep4-b (かさが ありません！), ep4-c (いっしょに！), ep2-b (これは なんですか？).
+
 ## Long videos
 | Episode | Published | Title / thumbnail | CTR | Avg. view duration | Notes |
 |---|---|---|---|---|---|
