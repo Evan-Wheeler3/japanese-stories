@@ -84,8 +84,29 @@ Dated Short slots (noon Central). Nothing is scheduled on YouTube until the owne
 | Sun 2027-01-03 | Episode 5 Pt.3 |
 | Mon 2027-01-04 | Episode 5 Pt.4 |
 | Tue 2027-01-05 | Episode 5 Pt.5 |
+| Fri 2027-01-08 | Episode 6 Pt.1 (new flash opening, RESULTS-LOG test 2) |
+| Sat 2027-01-09 | Episode 6 Pt.2 |
+| Sun 2027-01-10 | Episode 6 Pt.3 |
+| Mon 2027-01-11 | Episode 6 Pt.4 |
+| Tue 2027-01-12 | Episode 6 Pt.5 |
+| Fri 2027-01-15 | Episode 7 Pt.1 (new flash opening, RESULTS-LOG test 2) |
+| Sat 2027-01-16 | Episode 7 Pt.2 |
+| Sun 2027-01-17 | Episode 7 Pt.3 |
+| Mon 2027-01-18 | Episode 7 Pt.4 |
+| Tue 2027-01-19 | Episode 7 Pt.5 |
+| Fri 2027-01-22 | Episode 8 Pt.1 (new flash opening, RESULTS-LOG test 2) |
+| Sat 2027-01-23 | Episode 8 Pt.2 |
+| Sun 2027-01-24 | Episode 8 Pt.3 |
+| Mon 2027-01-25 | Episode 8 Pt.4 |
+| Tue 2027-01-26 | Episode 8 Pt.5 |
+| Fri 2027-01-29 | Episode 9 Pt.1 (new flash opening, RESULTS-LOG test 2) |
+| Sat 2027-01-30 | Episode 9 Pt.2 |
+| Sun 2027-01-31 | Episode 9 Pt.3 |
+| Mon 2027-02-01 | Episode 9 Pt.4 |
+| Tue 2027-02-02 | Episode 9 Pt.5 |
 
 Episodes 2 and 4 themselves: Wed 2026-12-16 and Thu 2026-12-17, both at noon. Episode 5 (owner approved the video 2026-12-13; scheduling not yet asked for): Wed 2026-12-23 at noon, its Shorts from Fri 2027-01-01 (`episodes/005-doctor/RELEASE.json`). Any later episode's Shorts queue after Episode 4's block, from Fri 2027-01-01. Episode 4's release plan (`episodes/004-umbrella/RELEASE.json`) uses these dates. Draft it with `make_release.py --shorts-after <day before the block>`.
+- Episodes 6–9 (owner's plan, 2026-12-15, built straight through; fluent review still required before each release): Episode 6 Thu 2026-12-24, Episode 7 Wed 2026-12-30, Episode 8 Thu 2026-12-31, Episode 9 Wed 2027-01-06, all at noon; their Shorts in the blocks above. Titles from Episode 6 on: "{story title} | Easy Japanese Listening Practice"; Shorts "{story title} Pt.N | Easy Japanese Listening Practice".
 - First weeks: Episode 3 on Thursday 2026-12-10 at noon, Episode 2 (konbini) on Wednesday 2026-12-16. Episodes can go out of number order, so a description should only point back to episodes already public.
 - Older proposal (2026-12-09, replaced): Wednesday episode, Shorts Thursday–Monday, Tuesday teaser.
 - A second weekly long video only once an episode reliably finishes production and fluent review with time to spare. A low-cost option: a "Japanese-only challenge" re-edit of the same episode (no English, for listening practice).

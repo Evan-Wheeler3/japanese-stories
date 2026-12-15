@@ -42,6 +42,8 @@ export type HumanOptions = {
   apron?: string;
   /** shoes follow the ankle (under the shins when seated). Off by default so published episodes re-render unchanged; Episode 5 on. */
   plantFeet?: boolean;
+  /** scarf colour (Episode 6 on): a wrapped band at the neck with one end hanging on the near side; undefined = none */
+  scarf?: string;
   /** props drawn at the hands, centred on the hand */
   held?: {left?: SvgNode[]; right?: SvgNode[]};
 };
@@ -177,6 +179,13 @@ export function drawHuman(key: HumanKey, o: HumanOptions = {}): SvgNode {
     if (Math.abs(c) > 0.4) torso.push(h('rect', {x: cx + aw * 0.06, y: y0 + 14, width: aw * 0.24, height: 15, rx: 4, fill: '#FFFDF7'}));
   }
   torso.push(h('rect', {x: -HEAD.rx * 0.18, y: T - neck - 6, width: HEAD.rx * 0.36, height: neck + 12, rx: 6, fill: pal.skin}));
+  if (o.scarf) {
+    const sw = HEAD.rx * 0.95, stripe = '#FFF3E0', end = project(f, w * 0.18, 0, depth / 2)[0] * Math.min(1, Math.abs(c) * 2 + 0.3);
+    torso.push(h('path', {d: roundedPoly([[-sw / 2, T - 26], [sw / 2, T - 26], [sw / 2 + 6, T + 16], [-sw / 2 - 6, T + 16]], 16), fill: o.scarf}));
+    torso.push(h('rect', {x: -sw / 2, y: T - 8, width: sw, height: 8, fill: stripe, opacity: 0.9}));
+    torso.push(h('path', {d: roundedPoly([[end - 20, T + 4], [end + 20, T + 4], [end + 24, T + bodyH * 0.52], [end - 16, T + bodyH * 0.52]], 6), fill: darken(o.scarf, 0.06)}));
+    for (const k of [0.22, 0.38]) torso.push(h('rect', {x: end - 19, y: T + bodyH * k, width: 41, height: 8, fill: stripe}));
+  }
 
   // arms; far arm behind the torso and slightly darker
   const shown: SvgNode[] = [];

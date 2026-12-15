@@ -11,8 +11,11 @@ export const SERIES = {label: 'JAPANESE LISTENING PRACTICE', level: 'Beginner', 
 
 /** poster: the episode moment frozen behind the closing card (a calm, well-framed frame). */
 /** coldOpen: optional teaser played before the clip (episode seconds [from, to]), e.g. the most striking moment as the first second. */
-export type Short = {id: number; from: number; to: number; poster: number; hook: string; coldOpen?: [number, number]};
-export const coldSeconds = (s: Short) => s.coldOpen ? s.coldOpen[1] - s.coldOpen[0] : 0;
+/** flash (Episodes 6 on, owner 2026-12-15): about 1 s of the clip's own payoff moment, caption on screen, played before the clip,
+ *  which then starts on its first spoken line. Rendered like coldOpen, plus the caption and a short white flash at the join. */
+export type Short = {id: number; from: number; to: number; poster: number; hook: string; coldOpen?: [number, number]; flash?: [number, number]};
+export const openOf = (s: Short): [number, number] | undefined => s.flash ?? s.coldOpen;
+export const coldSeconds = (s: Short) => { const o = openOf(s); return o ? o[1] - o[0] : 0; };
 export const SHORTS: Short[] = [
   {id: 1, from: 1.6, to: 27.0, poster: 21.0, hook: "Haru can't find his wallet!"},
   {id: 2, from: 28.5, to: 51.4, poster: 45.0, hook: 'On the desk? In the bag?'},

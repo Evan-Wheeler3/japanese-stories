@@ -1,0 +1,203 @@
+{
+  "status": "draft-needs-fluent-review",
+  "timing": "provisional windows for build_episode.py, not scene times",
+  "note": "Episode 6 kana-first draft under docs/KANJI-POLICY.md (owner's Episodes 6-9 plan, 2026-12-15). Needs native/fluent review of text and audio before publication.",
+  "targetVocabulary": [
+    "それ",
+    "プレゼント",
+    "なに",
+    "ほしい",
+    "どうぞ",
+    "ボール",
+    "すき",
+    "はこ",
+    "マフラー",
+    "ありがとう",
+    "どういたしまして",
+    "だけ"
+  ],
+  "patterns": [
+    "なにが ほしいですか？",
+    "〜が ほしいです。",
+    "〜が すきですね。"
+  ],
+  "review": [
+    "なんですか",
+    "ケーキ",
+    "だめ (Episode 5)",
+    "ひとつ (preview of Episode 7)"
+  ],
+  "lines": [
+    {
+      "id": 1,
+      "start": 0,
+      "end": 10,
+      "speaker": "Yui",
+      "ja": "ハルさん、それは なんですか？",
+      "jaRuby": "ハルさん、それは なんですか？",
+      "en": "Haru, what's that?",
+      "action": "Haru's room, a small tree in the corner. Haru holds a wrapped box; Yui at the door with a paper bag"
+    },
+    {
+      "id": 2,
+      "start": 10,
+      "end": 20,
+      "speaker": "Haru",
+      "ja": "モモちゃんの プレゼントです。",
+      "jaRuby": "モモちゃんの プレゼントです。",
+      "en": "It's a present for Momo.",
+      "action": "Haru shows the box; Momo sits on the floor"
+    },
+    {
+      "id": 3,
+      "start": 20,
+      "end": 30,
+      "speaker": "Haru",
+      "ja": "モモちゃん、なにが ほしいですか？",
+      "jaRuby": "モモちゃん、なにが ほしいですか？",
+      "en": "Momo, what do you want?",
+      "action": "Haru crouches to Momo"
+    },
+    {
+      "id": 4,
+      "start": 30,
+      "end": 40,
+      "speaker": "Haru",
+      "ja": "はい、どうぞ！",
+      "jaRuby": "はい、どうぞ！",
+      "en": "Here you go!",
+      "action": "Haru sets the box down and opens it"
+    },
+    {
+      "id": 5,
+      "start": 40,
+      "end": 50,
+      "speaker": "Haru",
+      "ja": "ボールです！",
+      "jaRuby": "ボールです！",
+      "en": "It's a ball!",
+      "action": "Haru lifts a red ball out of the box"
+    },
+    {
+      "id": 6,
+      "start": 50,
+      "end": 60,
+      "speaker": "Haru",
+      "ja": "ボールは すきですか？",
+      "jaRuby": "ボールは すきですか？",
+      "en": "Do you like the ball?",
+      "action": "Haru rolls the ball; Momo looks away"
+    },
+    {
+      "id": 7,
+      "start": 60,
+      "end": 70,
+      "speaker": "Yui",
+      "ja": "あ！ はこに はいりました！",
+      "jaRuby": "あ！ はこに はいりました！",
+      "en": "Oh! She got in the box!",
+      "action": "Momo jumps into the empty box (sound word)"
+    },
+    {
+      "id": 8,
+      "start": 70,
+      "end": 80,
+      "speaker": "Haru",
+      "ja": "え… ボールは？",
+      "jaRuby": "え… ボールは？",
+      "en": "Huh... what about the ball?",
+      "action": "Haru holds the ball, deflated"
+    },
+    {
+      "id": 9,
+      "start": 80,
+      "end": 90,
+      "speaker": "Yui",
+      "ja": "モモちゃんは はこが すきですね！",
+      "jaRuby": "モモちゃんは はこが すきですね！",
+      "en": "Momo likes the box!",
+      "action": "Momo peeks out of the box, happy"
+    },
+    {
+      "id": 10,
+      "start": 90,
+      "end": 100,
+      "speaker": "Haru",
+      "ja": "ユイさんにも プレゼントです。どうぞ。",
+      "jaRuby": "ユイさんにも プレゼントです。どうぞ。",
+      "en": "And a present for you, Yui. Here you go.",
+      "action": "Haru hands Yui a soft parcel"
+    },
+    {
+      "id": 11,
+      "start": 100,
+      "end": 110,
+      "speaker": "Yui",
+      "ja": "わあ、マフラー！ ありがとう！",
+      "jaRuby": "わあ、マフラー！ ありがとう！",
+      "en": "Wow, a scarf! Thank you!",
+      "action": "Yui holds up a striped scarf, then puts it on"
+    },
+    {
+      "id": 12,
+      "start": 110,
+      "end": 120,
+      "speaker": "Haru",
+      "ja": "どういたしまして。",
+      "jaRuby": "どういたしまして。",
+      "en": "You're welcome.",
+      "action": "Haru smiles",
+      "kana": "ドオイタシマ'シテ"
+    },
+    {
+      "id": 13,
+      "start": 120,
+      "end": 130,
+      "speaker": "Yui",
+      "ja": "ハルさんは なにが ほしいですか？",
+      "jaRuby": "ハルさんは なにが ほしいですか？",
+      "en": "Haru, what do you want?",
+      "action": "Yui with her paper bag"
+    },
+    {
+      "id": 14,
+      "start": 130,
+      "end": 140,
+      "speaker": "Haru",
+      "ja": "ケーキが ほしいです！",
+      "jaRuby": "ケーキが ほしいです！",
+      "en": "I want cake!",
+      "action": "Haru, eager"
+    },
+    {
+      "id": 15,
+      "start": 140,
+      "end": 150,
+      "speaker": "Yui",
+      "ja": "はい、どうぞ。ひとつ だけですよ。",
+      "jaRuby": "はい、どうぞ。ひとつ だけですよ。",
+      "en": "Here you go. Just one, okay?",
+      "action": "Yui gives him one small cake from her bag (callback to Episode 5)"
+    },
+    {
+      "id": 16,
+      "start": 150,
+      "end": 160,
+      "speaker": "Haru",
+      "ja": "ありがとう！",
+      "jaRuby": "ありがとう！",
+      "en": "Thank you!",
+      "action": "Haru, delighted"
+    },
+    {
+      "id": 17,
+      "start": 160,
+      "end": 170,
+      "speaker": "Yui",
+      "ja": "あ！ モモちゃんも ほしいですか？",
+      "jaRuby": "あ！ モモちゃんも ほしいですか？",
+      "en": "Oh! Momo, do you want some too?",
+      "action": "Momo's head pops out of the box, staring at the cake"
+    }
+  ]
+}

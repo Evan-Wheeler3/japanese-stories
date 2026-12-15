@@ -7,7 +7,7 @@ Binaries (audio, music, renders) are not in Git: each has a script that regenera
 ## Characters (src/rig/)
 | Asset | Where | Notes |
 |---|---|---|
-| Haru, Yui, the doctor | `drawHuman('haru' \| 'yui' \| 'doctor', HumanOptions)` in body.ts | turn, headTurn, headTilt, lean, crouch, walk, expr (`neutral`, `happy`, `surprised`, `worried`), mouth shapes, blink, bob, `pocketOut`, `apron` (shop uniform colour), `held` items per hand, `plantFeet` (seated shoes under the shins; use it in new episodes, off by default for the published ones). Arms: `arm(upper, fore, swing, foreSwing, hand)` and `POSES` in src/sequence/catClue.ts; `solveReach` aims a hand at a point; `handPosition` finds it. |
+| Haru, Yui, the doctor | `drawHuman('haru' \| 'yui' \| 'doctor', HumanOptions)` in body.ts | turn, headTurn, headTilt, lean, crouch, walk, expr (`neutral`, `happy`, `surprised`, `worried`), mouth shapes, blink, bob, `pocketOut`, `apron` (shop uniform colour), `held` items per hand, `plantFeet` (seated shoes under the shins; use it in new episodes, off by default for the published ones), `scarf` (colour; a wrapped scarf with a hanging end, Episode 6 on). Arms: `arm(upper, fore, swing, foreSwing, hand)` and `POSES` in src/sequence/catClue.ts; `solveReach` aims a hand at a point; `handPosition` finds it. |
 | The doctor (Episode 5) | `LOOK.doctor` / `PALETTE.doctor` in style.ts | Third human: `neat` hair with a bun, round glasses (`LOOK.glasses`), knee-length white coat with lapels, teal top, pocket pen and stethoscope (`detail: 'coat'`). Speaker `Doctor` in captions (teal tag). Sits in her rolling chair (`sit: 1`). |
 | Momo the cat | `drawCat(CatOptions)` in cat.ts | sit or stand, walk cycle, turn, headTurn, expr, blink, `carry`. |
 | Look rules | docs/CHARACTER-STYLE.md | Sheets: `node --experimental-strip-types scripts/character-sheets.ts`. |
@@ -17,6 +17,7 @@ Binaries (audio, music, renders) are not in Git: each has a script that regenera
 |---|---|---|
 | Haru's room (Episode 1) | src/rig/set.ts | room, door (opens), doorbell, `contactShadow`. Props in props.ts: desk, chair (back/front layers), blanket (lift, fold), wallet, keys, phone, notebook, pen, tissues, sock, bag (open, tip). |
 | Konbini, inside and street (Episode 2) | src/rig/store.ts | `drawStoreExterior(doorOpen)` (automatic doors, vending machine, bikes, pole), `drawStore(chime)`, onigiri shelf (`drawShelf(taken, from)`), drinks fridge (`drawFridge(open, teaTaken)`), counter back/front layers, register (`drawRegister(total, beep)`), onigiri, tea, price tag, coin, shop bag. Original branding only: no real chain's name, logo or stripes. Stills: `scripts/store-sheet.ts`. |
+| Presents (Episode 6) | src/rig/gifts.ts: `giftBoxParts(wrapped)` (back/front layers so Momo can sit inside), `drawGiftLid`, `drawGiftBox`, `drawBall(r, spin)`, `drawParcel`, `drawScarfHanging`, `SCARF`, `drawPaperBag`, `drawTree(twinkle)` | Original, no text. Clip Momo at the box rim like the bag. |
 | Haru's cross-body bag | `shoulderBagParts(flapOpen)` / `drawShoulderBag` in props.ts; `drawHaruWithBag(actor, held, wiggle, momo, bagHl, cat, bagScale)` and `bagPoint` in src/rig/haruBag.ts | Back layer, contents (clip them, e.g. Momo), front layer; the flap hinges open. haruBag.ts draws Haru wearing it with the strap, Momo peeking and the bag outline (Episodes 2 and 3). |
 | Clock and tickets (Episode 3) | `drawClock(hour, minute, r)`, `drawTickets()` in props.ts; `ROOM_CLOCK` in set.ts | Any time on a clock face (room clock, recap pictures, time cards, thumbnail). Tickets have no text. |
 | Umbrellas and stand (Episode 4) | `drawUmbrella('closed' \| 'open', color, openness)`, `umbrellaBowlParts(color)` (open, upside down on the floor, two layers so Momo can sit inside), `drawUmbrellaStand(umbrellas)`, `UMBRELLA` colours (Haru blue, Yui pink) in props.ts | Closed umbrellas hang from the grip (held, or in the stand); rotate 160° to hold one up. |
@@ -36,18 +37,18 @@ Binaries (audio, music, renders) are not in Git: each has a script that regenera
 ## Sound
 | Asset | Script | Notes |
 |---|---|---|
-| Voices | voices/build_episode.py + voices/cast.json | VOICEVOX (Docker, port 50021). Approved settings: Haru speaker 11 at 0.9 speed, intonation 1.6, no gaps; Yui speaker 2 with `--speed 0.85 --phrase-gap 0.25`. Doctor: speaker 16 (九州そら), a draft choice whose licence is not yet verified. A line can carry a `tts` text when the kana reading parses badly. |
-| Effects | `python3 scripts/make-sfx.py` | doorbell, door-open, store-chime, auto-door, register-beep, coins, thermometer (ピピッ, Episode 5), rustle (bag wriggle, Episode 5), rain (a 12 s loop with soft ends; Episode 4 loops it under the story with `RAIN.volume`) (public/sfx/). |
+| Voices | voices/build_episode.py + voices/cast.json | VOICEVOX (Docker, port 50021). Approved settings: Haru speaker 11 at 0.9 speed, intonation 1.6, no gaps; Yui speaker 2 with `--speed 0.85 --phrase-gap 0.25`. Doctor: speaker 16 (九州そら), a draft choice whose licence is not yet verified. A line can carry a `tts` text when the kana reading parses badly, or a `kana` text (AquesTalk notation, e.g. ドオイタシマ'シテ) to set the pitch accent exactly (Episode 6 on). `voices/review_pack.py <dir> <N> <title>` writes REVIEW-SHEET.md and out/epN/epN-voices-review.mp3. Do not run build_episode.py with `--ids` to fix one line: it rewrites timing.json with only that line. |
+| Effects | `python3 scripts/make-sfx.py` | doorbell, door-open, store-chime, auto-door, register-beep, coins, thermometer (ピピッ, Episode 5), rustle (bag wriggle, Episode 5), twinkle (a present opening, Episode 6), rain (a 12 s loop with soft ends; Episode 4 loops it under the story with `RAIN.volume`) (public/sfx/). |
 | Music | `scripts/make-music.py` (piano, Episode 1), `scripts/make-music-ep2.py` (konbini pluck tune, yo pentatonic) | Both original; ducked under speech by the `MUSIC` rule in src/episode/mix.ts. A new episode can reuse either track or add a new script. |
 | Loudness | `python3 scripts/loudness.py in.mp4 out.mp4` | Every upload file: about −16 LUFS, true peak under −1 dBTP. |
 
 ## Packaging
 | Asset | Where |
 |---|---|
-| Shorts | src/shorts/Short.tsx (shared layout) + `epNShorts.ts` (five clips, hooks, crop that follows the characters); register `EpNShort` in Root.tsx; tests in tests/shorts.test.ts. |
-| Thumbnails | v2 (2026-12-13, proposed): scripts/thumbnail-v2.ts, variants per episode (2, 4, 5) for Test & compare. v1: scripts/channel-art.ts (Episode 1, channel art), scripts/thumbnail-ep2.ts … thumbnail-ep4.ts (an episode frame plus text and one big icon). |
+| Shorts | src/shorts/Short.tsx (shared layout) + `epNShorts.ts` (five clips, hooks, crop that follows the characters); register `EpNShort` in Root.tsx; tests in tests/shorts.test.ts. From Episode 6 the flash format (owner, 2026-12-15): src/shorts/kit.ts `flashShort(cues, id, firstLine, to, payoffLine, poster, hook)` and `makeCrop`, checked by tests/shortsFlash.ts. |
+| Thumbnails | v2 (2026-12-13, proposed): scripts/thumbnail-v2.ts, variants per episode (2, 4, 5, 6 on) for Test & compare. v1: scripts/channel-art.ts (Episode 1, channel art), scripts/thumbnail-ep2.ts … thumbnail-ep4.ts (an episode frame plus text and one big icon). |
 | Publish copy | episodes/00N-*/PUBLISH.md (template: Episode 2's), formulas in docs/CHANNEL.md. |
-| CI | .github/workflows/cloud-render.yml: tests, voices, masters and Shorts as artifacts (Episode 1 in `preview`, Episodes 2–5 in `episode2` … `episode5`; Episode 5 renders as a draft). |
+| CI | .github/workflows/cloud-render.yml: tests, voices, masters and Shorts as artifacts (Episode 1 in `preview`, Episodes 2–5 in `episode2` … `episode5`; Episodes 6 on in the `episodes` matrix job: add one `include` line per episode). |
 | Check sheets | `node --experimental-strip-types scripts/stills.ts <ep3> <out.png> <t1,t2,...> [timing.json]` tiles frames straight from an episode's frameSvg, without Remotion; use it for every staging round. `scripts/recap-sheet.ts recapN <out.png>` does the same for a recap's word pictures. |
 
 ## When a shared asset changes

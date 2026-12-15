@@ -37,6 +37,9 @@ for line in lines:
     if not isinstance(speaker,int): raise ValueError('Speaker IDs must be integers')
     stem=f"line-{line['id']:03d}"
     query=json.loads(post('/audio_query',{'text':spoken(line),'speaker':speaker}))
+    # 'kana' (optional): AquesTalk-style kana with the accent marked, e.g. ドーイタシマ'シテ, when the engine's pitch accent is wrong.
+    # It must say the same words as the line; lines without it are synthesised exactly as before.
+    if 'kana' in line: query['accent_phrases']=json.loads(post('/accent_phrases',{'text':line['kana'],'speaker':speaker,'is_kana':'true'}))
     query['speedScale']=float(cfg.get('speed',a.speed))
     if 'intonation' in cfg: query['intonationScale']=float(cfg['intonation'])
     if 'pitch' in cfg: query['pitchScale']=float(cfg['pitch'])

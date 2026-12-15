@@ -30,6 +30,8 @@ A 9% "viewed" share means about nine in ten viewers swiped away in the first mom
 
 | 1b | Episode 5 Short 1 (Fri 2027-01-01, proposed slot; owner-approved 2026-12-13) | **The same change as test 1, repeated:** a 1.4 s cold open of Haru's bag wiggling (episode 105.6–107.0 s: ゴソゴソ, rustle sound, no line spoken), then the clip. Nothing else differs from Shorts 2–5. Code: `coldOpen` in engine/src/shorts/ep5Shorts.ts. | Episode 5 Shorts 2–5 | Pending. A second sample of one change, so test 1's result is not read from one video. If test 1 has clearly failed by then, swap Short 1 back to no cold open before scheduling. |
 
+| 2 | All Episode 6–9 Shorts (Fri 2027-01-08 to Tue 2027-02-02) | **New opening, owner decision 2026-12-15 (not a one-change test; a new default):** about 1 s flash of the clip's own payoff or funniest line with its caption on screen, a quick white flash, then the clip starts right on its first spoken line (no silent lead-in); the header hook is always a question. Code: `flash` in engine/src/shorts/kit.ts (`flashShort`), rendered by Short.tsx; rules in engine/tests/shortsFlash.ts. | Episodes 2, 4 and 5 Shorts (old opening: a silent lead-in of about 0.5 s before the first line, statement hooks) | Pending. Several changes at once (flash, caption on the first frame, start on the voice, question hook), so a result says whether the package works, not which part. Compare viewed-vs-swiped and average % viewed per block. |
+
 Ideas for the next tests (one at a time, pick by what test 1 shows):
 - Caption on the first frame.
 - Hook as a question rather than a statement.
@@ -46,6 +48,8 @@ Owner, 2026-12-13: the best long video so far reached about 2% CTR, and the thum
 | Episode 4 (Thu 2026-12-17) | thumbs-v2 ep4-a (かさは ありますか？), ep4-d (WHERE'S MY UMBRELLA? + かさ), v1 (ep4-thumb) | the same, on a second video | Pending |
 
 | Episode 5 (Wed 2026-12-23, proposed) | thumbs-v2 ep5-a (どこが いたいですか？), ep5-b (たべすぎ！ with cakes and Momo), ep5-c (AT THE DOCTOR! + びょういん) | Japanese question vs the joke vs English-led | Pending (all three owner-approved 2026-12-13) |
+
+| Episodes 6–9 (Dec 24 – Jan 6, planned) | thumbs-v2 epN-a (Japanese title question), epN-b (the joke line), epN-c (English-led) | the same three-way split on four more videos | Pending (built 2026-12-15; not yet owner-approved) |
 
 Spare variants: ep4-b (かさが ありません！), ep4-c (いっしょに！), ep2-b (これは なんですか？).
 

@@ -11,13 +11,16 @@ import {CUES as CUES4} from '../episode/ep4.ts';
 import type {CaptionCue as Cue} from '../sequence/Captions.tsx';
 import {Caption, JA_FONT} from '../sequence/Captions.tsx';
 import {voiceFromTiming} from '../sequence/catClue.ts';
-import {OUTRO, SCALE, SERIES, SHORTS, SHORT_FPS, SHORT_W, VIDEO_H, VIDEO_TOP, coldSeconds, cropLeft, type Short as Clip} from './ep1Shorts.ts';
+import {OUTRO, SCALE, SERIES, SHORTS, SHORT_FPS, SHORT_W, VIDEO_H, VIDEO_TOP, coldSeconds, openOf, cropLeft, type Short as Clip} from './ep1Shorts.ts';
 import {SERIES2, SHORTS2, cropLeft2} from './ep2Shorts.ts';
 import {SERIES3, SHORTS3, cropLeft3} from './ep3Shorts.ts';
 import {SERIES4, SHORTS4, cropLeft4} from './ep4Shorts.ts';
 import {SERIES5, SHORTS5, cropLeft5} from './ep5Shorts.ts';
 import {CUES as CUES5} from '../episode/ep5.ts';
 import {Episode5} from '../episode/Episode5.tsx';
+import {SERIES6, SHORTS6, cropLeft6} from './ep6Shorts.ts';
+import {CUES as CUES6} from '../episode/ep6.ts';
+import {Episode6} from '../episode/Episode6.tsx';
 import type {Voice} from '../sequence/catClue.ts';
 
 /** What a Short needs from its episode. */
@@ -29,10 +32,11 @@ const KITS: Record<number, ShortKit> = {
   3: {shorts: SHORTS3, series: SERIES3, cues: CUES3, crop: cropLeft3, Episode: Episode3 as unknown as React.FC<Episode1Props>},
   4: {shorts: SHORTS4, series: SERIES4, cues: CUES4, crop: cropLeft4, Episode: Episode4 as unknown as React.FC<Episode1Props>},
   5: {shorts: SHORTS5, series: SERIES5, cues: CUES5, crop: cropLeft5, Episode: Episode5 as unknown as React.FC<Episode1Props>},
+  6: {shorts: SHORTS6, series: SERIES6, cues: CUES6, crop: cropLeft6, Episode: Episode6 as unknown as React.FC<Episode1Props>},
 };
 
 /**
- * A vertical Short cut from an episode (Episodes 1-5): series header and hook on top, the episode scene (cropped to follow the
+ * A vertical Short cut from an episode (Episodes 1-6 and on): series header and hook on top, the episode scene (cropped to follow the
  * characters), the episode's own bilingual captions below, then a short closing card over the frozen last frame.
  * Reuses the approved master's audio and visuals; it adds English-only text (header, hook, closing card).
  */
@@ -48,7 +52,8 @@ export const Short: React.FC<ShortProps> = ({short, episode: epNo = 1, ...ep}) =
   const inCold = rawFrame < coldFrames, frame = rawFrame - coldFrames;  // the clip proper starts after the cold open
   const clipFrames = Math.round((s.to - s.from) * fps), fromFrame = Math.round(s.from * fps);
   const inClip = frame < clipFrames;
-  const t = inCold ? s.coldOpen![0] + rawFrame / fps : inClip ? s.from + frame / fps : s.poster;  // episode time (the poster frame in the outro)
+  const open = openOf(s);
+  const t = inCold ? open![0] + rawFrame / fps : inClip ? s.from + frame / fps : s.poster;  // episode time (the poster frame in the outro)
   const voice = useMemo(() => ep.timing ? voiceFromTiming(ep.timing) : undefined, [ep.timing]);
   const left = crop(t, voice);
   const cue = inClip ? cues.find(c => t >= c.start && t < c.end) : undefined;
@@ -59,8 +64,8 @@ export const Short: React.FC<ShortProps> = ({short, episode: epNo = 1, ...ep}) =
       {/* the episode, scaled to VIDEO_H and cropped to the action */}
       <div style={{position: 'absolute', left: 0, top: VIDEO_TOP, width: SHORT_W, height: VIDEO_H, overflow: 'hidden'}}>
         <div style={{position: 'absolute', left, top: 0, width: 1920, height: 1080, transform: `scale(${SCALE})`, transformOrigin: '0 0'}}>
-          {inCold && s.coldOpen ? <Sequence from={-Math.round(s.coldOpen[0] * fps)} durationInFrames={Math.round(s.coldOpen[0] * fps) + coldFrames} layout="none">
-            <Episode {...ep} captions={false} musicWindow={s.coldOpen} />
+          {inCold && open ? <Sequence from={-Math.round(open[0] * fps)} durationInFrames={Math.round(open[0] * fps) + coldFrames} layout="none">
+            <Episode {...ep} captions={false} musicWindow={open} />
           </Sequence> : null}
           {inCold ? null : <Sequence from={coldFrames - fromFrame} durationInFrames={fromFrame + clipFrames} layout="none">{episode}</Sequence>}
           {inClip ? null : <Freeze frame={Math.round(s.poster * fps)}><Episode {...ep} captions={false} silent /></Freeze>}
@@ -75,6 +80,8 @@ export const Short: React.FC<ShortProps> = ({short, episode: epNo = 1, ...ep}) =
       {cue ? <div style={{position: 'absolute', left: 0, right: 0, top: VIDEO_TOP + VIDEO_H + 44, display: 'flex', justifyContent: 'center'}}>
         <div style={{position: 'relative', width: 1070, height: 480, flex: 'none', transform: 'scale(0.95)', transformOrigin: '50% 0'}}><Caption cue={cue} t={t} top /></div>
       </div> : null}
+      {/* flash opening: a quick white flash where the payoff teaser joins the clip */}
+      {s.flash && Math.abs(frame) < 5 ? <AbsoluteFill style={{background: '#FFFFFF', opacity: (1 - Math.abs(frame + 0.5) / 5) * 0.85}} /> : null}
       {/* closing card */}
       {inClip ? null : <AbsoluteFill style={{background: `rgba(43,36,64,${0.55 * outro})`, alignItems: 'center', justifyContent: 'center'}}>
         <div style={{opacity: outro, transform: `scale(${0.9 + 0.1 * outro})`, background: CREAM, borderRadius: 48, padding: '56px 70px', textAlign: 'center', boxShadow: '0 20px 60px rgba(0,0,0,0.3)'}}>

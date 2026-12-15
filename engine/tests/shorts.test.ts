@@ -141,3 +141,9 @@ for (const s of SHORTS5) assert.ok(s.to <= CUT5 || s.from >= CUT5 + 0.8, `Episod
 for (let i = 1; i < SHORTS5.length; i++) assert.ok(SHORTS5[i].from >= SHORTS5[i - 1].to - 1e-9, 'Episode 5 Shorts do not overlap');
 for (const c of CUES5) assert.ok(SHORTS5.some(s => c.start >= s.from && c.end <= s.to), `Episode 5 line ${c.id} is in a Short`);
 console.log(`episode 5 shorts tests passed (${SHORTS5.map(s => shortSeconds5(s).toFixed(1) + ' s').join(', ')})`);
+
+// ---------- Episodes 6 on: the flash format (owner, 2026-12-15) ----------
+import {checkFlashShorts} from './shortsFlash.ts';
+import {SHORTS6, SERIES6, shortTitle6, cropLeft6} from '../src/shorts/ep6Shorts.ts';
+import {STORY_END as STORY_END6, CUES as CUES6, WIDTH as WIDTH6} from '../src/episode/ep6.ts';
+checkFlashShorts(6, SHORTS6, CUES6, STORY_END6, WIDTH6, cropLeft6, SERIES6, SHORTS6.map(shortTitle6));

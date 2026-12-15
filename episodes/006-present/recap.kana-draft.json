@@ -1,0 +1,134 @@
+{
+  "status": "draft-needs-fluent-review",
+  "timing": "one word per card; start/end are a generous window for build_episode.py, not scene times",
+  "note": "Episode 6 recap words, spoken by Yui. Needs fluent review.",
+  "onScreen": [
+    {
+      "ja": "ふくしゅう",
+      "en": "Review"
+    }
+  ],
+  "lines": [
+    {
+      "id": 601,
+      "start": 0,
+      "end": 10,
+      "speaker": "Yui",
+      "ja": "それ",
+      "jaRuby": "それ",
+      "en": "that",
+      "action": "Recap keyword card"
+    },
+    {
+      "id": 602,
+      "start": 0,
+      "end": 10,
+      "speaker": "Yui",
+      "ja": "プレゼント",
+      "jaRuby": "プレゼント",
+      "en": "present",
+      "action": "Recap keyword card"
+    },
+    {
+      "id": 603,
+      "start": 0,
+      "end": 10,
+      "speaker": "Yui",
+      "ja": "なに",
+      "jaRuby": "なに",
+      "en": "what",
+      "action": "Recap keyword card"
+    },
+    {
+      "id": 604,
+      "start": 0,
+      "end": 10,
+      "speaker": "Yui",
+      "ja": "ほしい",
+      "jaRuby": "ほしい",
+      "en": "want",
+      "action": "Recap keyword card"
+    },
+    {
+      "id": 605,
+      "start": 0,
+      "end": 10,
+      "speaker": "Yui",
+      "ja": "どうぞ",
+      "jaRuby": "どうぞ",
+      "en": "here you go",
+      "action": "Recap keyword card"
+    },
+    {
+      "id": 606,
+      "start": 0,
+      "end": 10,
+      "speaker": "Yui",
+      "ja": "ボール",
+      "jaRuby": "ボール",
+      "en": "ball",
+      "action": "Recap keyword card"
+    },
+    {
+      "id": 607,
+      "start": 0,
+      "end": 10,
+      "speaker": "Yui",
+      "ja": "すき",
+      "jaRuby": "すき",
+      "en": "like",
+      "action": "Recap keyword card"
+    },
+    {
+      "id": 608,
+      "start": 0,
+      "end": 10,
+      "speaker": "Yui",
+      "ja": "はこ",
+      "jaRuby": "はこ",
+      "en": "box",
+      "action": "Recap keyword card"
+    },
+    {
+      "id": 609,
+      "start": 0,
+      "end": 10,
+      "speaker": "Yui",
+      "ja": "マフラー",
+      "jaRuby": "マフラー",
+      "en": "scarf",
+      "action": "Recap keyword card"
+    },
+    {
+      "id": 610,
+      "start": 0,
+      "end": 10,
+      "speaker": "Yui",
+      "ja": "ありがとう",
+      "jaRuby": "ありがとう",
+      "en": "thank you",
+      "action": "Recap keyword card"
+    },
+    {
+      "id": 611,
+      "start": 0,
+      "end": 10,
+      "speaker": "Yui",
+      "ja": "どういたしまして",
+      "jaRuby": "どういたしまして",
+      "en": "you're welcome",
+      "action": "Recap keyword card",
+      "kana": "ドオイタシマ'シテ"
+    },
+    {
+      "id": 612,
+      "start": 0,
+      "end": 10,
+      "speaker": "Yui",
+      "ja": "だけ",
+      "jaRuby": "だけ",
+      "en": "only, just",
+      "action": "Recap keyword card"
+    }
+  ]
+}

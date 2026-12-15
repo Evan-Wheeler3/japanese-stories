@@ -13,6 +13,7 @@ import {drawCat} from '../src/rig/cat.ts';
 import {drawUmbrella, umbrellaBowlParts, UMBRELLA} from '../src/rig/props.ts';
 import {drawOnigiri, drawTea} from '../src/rig/store.ts';
 import {drawCake, creamOnNose} from '../src/rig/clinic.ts';
+import {giftBoxParts, drawGiftBox, drawBall, SCARF} from '../src/rig/gifts.ts';
 import {FX_FONT} from '../src/fx/manga.ts';
 
 type Actor = {node: SvgNode; x: number; y: number; s: number};
@@ -51,7 +52,26 @@ function momoInUmbrella(): SvgNode {
   return g([...bowl.back, g([drawCat({pose: 'sit', expr: 'happy', headTilt: 14})], {transform: 'translate(0 -52)'}), ...bowl.front]);
 }
 
+/** Momo in the open present box (Episode 6's joke). */
+function momoInBox(): SvgNode {
+  const p = giftBoxParts(false);
+  return g([...p.back, g([drawCat({pose: 'sit', expr: 'happy', turn: 10})], {transform: 'translate(0 -60)'}), ...p.front]);
+}
+
 const EPISODES: Record<number, Record<string, Variant>> = {
+  6: {
+    // A: Japanese-led. Haru holds out the ball, Momo happy in the box instead; the title question.
+    a: {bg: ['#FFB3B3', '#D93A48'], jp: 'なにが<br>ほしいですか？', en: 'What do you want?', textX: 600, badge: 'BEGINNER JAPANESE',
+      actors: [{node: haru({expr: 'surprised', pose: ASK, turn: 15, mouth: 'o'}), x: 230, y: 930, s: 1.45},
+               {node: momoInBox(), x: 470, y: 700, s: 1.35}, {node: drawBall(34), x: 90, y: 700, s: 1.6}]},
+    // B: the joke as a line from the script.
+    b: {bg: ['#FFE07A', '#F08A24'], jp: 'はこが<br>すきですね！', en: 'Momo likes the box!', textX: 610, badge: 'BEGINNER JAPANESE',
+      actors: [{node: momoInBox(), x: 300, y: 690, s: 2.0}, {node: drawBall(34), x: 560, y: 690, s: 1.4}]},
+    // C: English-led (owner rule 2026-12-09), same look.
+    c: {bg: ['#FFB3B3', '#D93A48'], lead: 'en', jp: 'プレゼント', en: 'THE CAT<br>WANTS...?', textX: 620, badge: 'BEGINNER JAPANESE',
+      actors: [{node: yui({expr: 'happy', turn: 20, scarf: SCARF.color, pose: CHEER}), x: 140, y: 920, s: 1.3},
+               {node: drawGiftBox(), x: 300, y: 690, s: 1.1}, {node: momoInBox(), x: 470, y: 700, s: 1.3}]},
+  },
   5: {
     // A: Japanese-led. Haru holding his aching head, the doctor's question the episode teaches.
     a: {bg: ['#8FF0E2', '#159A8C'], jp: 'どこが<br>いたいですか？', en: 'Where does it hurt?', textX: 600, badge: 'BEGINNER JAPANESE',

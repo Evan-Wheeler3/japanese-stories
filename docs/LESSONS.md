@@ -52,3 +52,10 @@ Built straight through with two sets (room, then a white-fade cut to a new clini
 - **Caption holds.** Plan holds with the test's own rule (`…` counts as a character); rounding to the exact minimum fails by a float, so add 0.1 s.
 - **Scenes.** With two sets, keep each scene's camera keys separate, check the camera against each set's bounds, and keep cues and Shorts off the cut.
 - **Owner feedback on the final (2026-12-13):** seated feet must sit under the shins (`plantFeet`), and Haru's bag looked huge and out of place at home. Only give a character a prop where the story needs it, and check its size beside the character.
+
+## Episodes 6-9 (2026-12-15)
+Owner's plan, built straight through one at a time. Lessons:
+- **Plan the cue times from the voice first** (scratch helper: cue start = previous end + action gap, end from the hold rule plus 0.1 s), then key the action to those times. It saved retiming.
+- **Floor props and the chair.** Haru's desk chair stands at x 760; a cat or box next to it reads as hidden behind its legs. Keep floor action left of about 600 in Haru's room.
+- **Things held up face the viewer.** `holdUp` on Yui's near arm (facing left) still lands behind her; reach to a point in front of her face instead.
+- **A cat in a box:** the cat's y offset must lift her head above the rim at full rise (-70 for a 120 px box); check rise values on a still before keying them.

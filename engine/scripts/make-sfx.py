@@ -107,10 +107,18 @@ def rain(seconds=12.0):
         out.append((0.55 * lp2 * swell + 0.25 * drop_env * random.uniform(-1, 1)) * edge)
     return out
 
+def twinkle():
+    # a rising sparkle of five soft bells (a present opening), C6 E6 G6 C7 E7
+    total = int(1.8 * RATE)
+    notes = [1046.5, 1318.5, 1568.0, 2093.0, 2637.0]
+    parts = [chime(f, i * 0.07, 1.2, total) for i, f in enumerate(notes)]
+    return [sum(p[i] for p in parts) * 0.6 for i in range(total)]
+
 if __name__ == '__main__':
     write('doorbell.wav', doorbell()); write('door-open.wav', door_open())
     write('store-chime.wav', store_chime()); write('auto-door.wav', auto_door())
     write('register-beep.wav', register_beep()); write('coins.wav', coins())
     write('rain.wav', rain())
     write('thermometer.wav', thermometer()); write('rustle.wav', rustle())
-    print(f'wrote doorbell.wav, door-open.wav, store-chime.wav, auto-door.wav, register-beep.wav, coins.wav, rain.wav, thermometer.wav and rustle.wav to {OUT}')
+    write('twinkle.wav', twinkle())
+    print(f'wrote doorbell.wav, door-open.wav, store-chime.wav, auto-door.wav, register-beep.wav, coins.wav, rain.wav, thermometer.wav, rustle.wav and twinkle.wav to {OUT}')

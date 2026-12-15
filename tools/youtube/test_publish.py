@@ -197,7 +197,13 @@ class TestMakeRelease(unittest.TestCase):
             if not os.path.exists(md):
                 continue
             p = m.parse_publish(open(md, encoding='utf-8').read())
-            self.assertTrue(p['title'].startswith('Japanese Listening Practice'), ep)
+            # owner's formats: "Japanese Listening Practice ... | story" (Episodes 1-5), "story | Easy Japanese Listening Practice" (6 on)
+            new = p['title'].endswith('| Easy Japanese Listening Practice')
+            self.assertTrue(p['title'].startswith('Japanese Listening Practice') or new, ep)
+            if new:
+                for s in p['shorts']:
+                    self.assertTrue(s['title'].endswith(f"Pt.{s['n']} | Easy Japanese Listening Practice") and len(s['title']) <= 100, s['title'])
+                    self.assertTrue(s['hook'].endswith('?'), s['hook'])
             self.assertEqual(len(p['shorts']), 5, ep)
             self.assertTrue(p['tags'] and p['description'], ep)
 
