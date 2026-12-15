@@ -436,6 +436,7 @@ jobs:
       matrix:
         include:
           - {n: 6, dir: 006-present, seconds: 187}
+          - {n: 7, dir: 007-ramen, seconds: 182}
     defaults:
       run:
         working-directory: engine

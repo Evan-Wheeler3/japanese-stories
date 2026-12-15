@@ -59,3 +59,7 @@ Owner's plan, built straight through one at a time. Lessons:
 - **Floor props and the chair.** Haru's desk chair stands at x 760; a cat or box next to it reads as hidden behind its legs. Keep floor action left of about 600 in Haru's room.
 - **Things held up face the viewer.** `holdUp` on Yui's near arm (facing left) still lands behind her; reach to a point in front of her face instead.
 - **A cat in a box:** the cat's y offset must lift her head above the rim at full rise (-70 for a 120 px box); check rise values on a still before keying them.
+- **Size a new set to the characters first.** Episode 7's first counter top was too high and hid Yui; at about 537 px tall, hips sit near y −118 and shoulders near −298, so a counter top near −180 works. Hang menus and shelves low enough to stay in the camera at the usual zoom.
+- **Hand-to-mouth targets are in body space.** Point chopsticks at the mouth (about [x + 80, −395] for Haru facing right), not at the head's centre, or they land on top of his head.
+- **Head turns toward Momo:** check the sign on a still; a turn that looks right for one facing can turn the face away for the other.
+- **Flash Shorts:** when a clip's payoff is its first line, delay the flash into the line (`flashDelay`) so the flash and the opening are not the same second twice.

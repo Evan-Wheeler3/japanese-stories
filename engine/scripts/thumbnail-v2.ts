@@ -14,6 +14,7 @@ import {drawUmbrella, umbrellaBowlParts, UMBRELLA} from '../src/rig/props.ts';
 import {drawOnigiri, drawTea} from '../src/rig/store.ts';
 import {drawCake, creamOnNose} from '../src/rig/clinic.ts';
 import {giftBoxParts, drawGiftBox, drawBall, SCARF} from '../src/rig/gifts.ts';
+import {drawRamenBowl, drawFishPlate} from '../src/rig/ramen.ts';
 import {FX_FONT} from '../src/fx/manga.ts';
 
 type Actor = {node: SvgNode; x: number; y: number; s: number};
@@ -59,6 +60,23 @@ function momoInBox(): SvgNode {
 }
 
 const EPISODES: Record<number, Record<string, Variant>> = {
+  7: {
+    // A: Japanese-led. Haru orders, a steaming bowl, Yui in her apron; the episode's pattern.
+    a: {bg: ['#FFD27A', '#E0612B'], jp: 'ラーメンを<br>ください！', en: 'Ramen, please!', textX: 610, badge: 'BEGINNER JAPANESE',
+      actors: [{node: yui({expr: 'happy', turn: 20, apron: '#2E3E6B', pose: CHEER, mouth: 'a'}), x: 120, y: 930, s: 1.3},
+               {node: haru({expr: 'happy', pose: POINT_R, turn: 15, mouth: 'a'}), x: 330, y: 940, s: 1.45},
+               {node: drawRamenBowl(0, 1, 0.4), x: 520, y: 700, s: 1.8}]},
+    // B: the joke. Haru burns his tongue; the script line.
+    b: {bg: ['#FFB3B3', '#D93A48'], jp: 'あつい！', en: "It's hot!", textX: 660, badge: 'BEGINNER JAPANESE',
+      actors: [{node: haru({expr: 'surprised', pose: SHOCK, turn: 15, mouth: 'o'}), x: 300, y: 930, s: 1.45},
+               {node: drawRamenBowl(0, 1, 0.4), x: 520, y: 700, s: 1.8}]},
+    // C: English-led (owner rule 2026-12-09), same look; Momo and her fish.
+    c: {bg: ['#FFD27A', '#E0612B'], lead: 'en', jp: 'ラーメン', en: 'ONE RAMEN,<br>PLEASE!', textX: 620, badge: 'BEGINNER JAPANESE',
+      actors: [{node: haru({expr: 'happy', pose: ASK, turn: 15, mouth: 'a'}), x: 230, y: 930, s: 1.45},
+               {node: drawRamenBowl(0, 1, 0.4), x: 90, y: 700, s: 1.6},
+               {node: drawCat({pose: 'sit', expr: 'happy', turn: 20}), x: 500, y: 700, s: 1.25},
+               {node: drawFishPlate(0), x: 450, y: 705, s: 1.5}]},
+  },
   6: {
     // A: Japanese-led. Haru holds out the ball, Momo happy in the box instead; the title question.
     a: {bg: ['#FFB3B3', '#D93A48'], jp: 'なにが<br>ほしいですか？', en: 'What do you want?', textX: 600, badge: 'BEGINNER JAPANESE',
