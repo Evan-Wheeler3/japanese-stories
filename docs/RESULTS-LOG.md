@@ -60,4 +60,5 @@ Spare variants: ep4-b (かさが ありません！), ep4-c (いっしょに！)
 | 3 What Time Is It? | 2026-12-10 noon | PUBLISH.md | | | |
 | 2 How Much Is It? | 2026-12-16 noon (planned) | PUBLISH.md | | | |
 | 4 Do You Have an Umbrella? | 2026-12-17 noon CT (planned) | PUBLISH.md, "RAINY DAY!" thumbnail | | | |
+| 6 What Do You Want? | 2026-12-24 noon CT (planned; fluent review pending) | PUBLISH.md, v2 thumbnails a/b/c | | | |
 | 5 Where Does It Hurt? | 2026-12-23 noon CT (proposed slot; video owner-approved 2026-12-13) | PUBLISH.md, v2 thumbnails a/b/c | | | |

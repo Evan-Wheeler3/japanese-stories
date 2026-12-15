@@ -1,0 +1,134 @@
+{
+  "status": "draft-needs-fluent-review",
+  "timing": "one word per card; start/end are a generous window for build_episode.py, not scene times",
+  "note": "Episode 7 recap words, spoken by Yui. Needs fluent review.",
+  "onScreen": [
+    {
+      "ja": "ふくしゅう",
+      "en": "Review"
+    }
+  ],
+  "lines": [
+    {
+      "id": 701,
+      "start": 0,
+      "end": 10,
+      "speaker": "Yui",
+      "ja": "いらっしゃいませ",
+      "jaRuby": "いらっしゃいませ",
+      "en": "welcome (in a shop)",
+      "action": "Recap keyword card"
+    },
+    {
+      "id": 702,
+      "start": 0,
+      "end": 10,
+      "speaker": "Yui",
+      "ja": "なにに しますか",
+      "jaRuby": "なにに しますか",
+      "en": "what would you like?",
+      "action": "Recap keyword card"
+    },
+    {
+      "id": 703,
+      "start": 0,
+      "end": 10,
+      "speaker": "Yui",
+      "ja": "ラーメン",
+      "jaRuby": "ラーメン",
+      "en": "ramen",
+      "action": "Recap keyword card"
+    },
+    {
+      "id": 704,
+      "start": 0,
+      "end": 10,
+      "speaker": "Yui",
+      "ja": "ください",
+      "jaRuby": "ください",
+      "en": "please (give me)",
+      "action": "Recap keyword card"
+    },
+    {
+      "id": 705,
+      "start": 0,
+      "end": 10,
+      "speaker": "Yui",
+      "ja": "ひとつ",
+      "jaRuby": "ひとつ",
+      "en": "one (thing)",
+      "action": "Recap keyword card"
+    },
+    {
+      "id": 706,
+      "start": 0,
+      "end": 10,
+      "speaker": "Yui",
+      "ja": "おみず",
+      "jaRuby": "おみず",
+      "en": "water",
+      "action": "Recap keyword card",
+      "kana": "オミズ'"
+    },
+    {
+      "id": 707,
+      "start": 0,
+      "end": 10,
+      "speaker": "Yui",
+      "ja": "あつい",
+      "jaRuby": "あつい",
+      "en": "hot",
+      "action": "Recap keyword card"
+    },
+    {
+      "id": 708,
+      "start": 0,
+      "end": 10,
+      "speaker": "Yui",
+      "ja": "いただきます",
+      "jaRuby": "いただきます",
+      "en": "(said before eating)",
+      "action": "Recap keyword card"
+    },
+    {
+      "id": 709,
+      "start": 0,
+      "end": 10,
+      "speaker": "Yui",
+      "ja": "おいしい",
+      "jaRuby": "おいしい",
+      "en": "delicious",
+      "action": "Recap keyword card"
+    },
+    {
+      "id": 710,
+      "start": 0,
+      "end": 10,
+      "speaker": "Yui",
+      "ja": "さかな",
+      "jaRuby": "さかな",
+      "en": "fish",
+      "action": "Recap keyword card"
+    },
+    {
+      "id": 711,
+      "start": 0,
+      "end": 10,
+      "speaker": "Yui",
+      "ja": "ごちそうさまでした",
+      "jaRuby": "ごちそうさまでした",
+      "en": "(said after eating)",
+      "action": "Recap keyword card"
+    },
+    {
+      "id": 712,
+      "start": 0,
+      "end": 10,
+      "speaker": "Yui",
+      "ja": "ありがとうございました",
+      "jaRuby": "ありがとうございました",
+      "en": "thank you very much",
+      "action": "Recap keyword card"
+    }
+  ]
+}

@@ -1,0 +1,213 @@
+{
+  "status": "draft-needs-fluent-review",
+  "timing": "provisional windows for build_episode.py, not scene times",
+  "note": "Episode 7 kana-first draft under docs/KANJI-POLICY.md (owner's Episodes 6-9 plan, 2026-12-15). Needs native/fluent review of text and audio before publication.",
+  "targetVocabulary": [
+    "いらっしゃいませ",
+    "なにに しますか",
+    "ラーメン",
+    "ください",
+    "ひとつ",
+    "おみず",
+    "あつい",
+    "いただきます",
+    "おいしい",
+    "さかな",
+    "ごちそうさまでした",
+    "ありがとうございました"
+  ],
+  "patterns": [
+    "〜を ください。",
+    "〜を ひとつ ください。",
+    "なにに しますか？"
+  ],
+  "review": [
+    "どうぞ (Episode 6)",
+    "ひとつ (Episode 6)",
+    "よかった (Episode 5)",
+    "おなか (Episode 5)"
+  ],
+  "lines": [
+    {
+      "id": 1,
+      "start": 0,
+      "end": 10,
+      "speaker": "Yui",
+      "ja": "いらっしゃいませ！",
+      "jaRuby": "いらっしゃいませ！",
+      "en": "Welcome!",
+      "action": "A small ramen shop (original, no signs with words). Yui behind the counter in an apron; Haru comes in through the shop curtain, his bag on"
+    },
+    {
+      "id": 2,
+      "start": 10,
+      "end": 20,
+      "speaker": "Haru",
+      "ja": "あ、ユイさん！",
+      "jaRuby": "あ、ユイさん！",
+      "en": "Oh, Yui!",
+      "action": "Haru surprised; he sits on a stool at the counter"
+    },
+    {
+      "id": 3,
+      "start": 20,
+      "end": 30,
+      "speaker": "Yui",
+      "ja": "ハルさん！ なにに しますか？",
+      "jaRuby": "ハルさん！ なにに しますか？",
+      "en": "Haru! What would you like?",
+      "action": "Yui smiles, points at the picture menu"
+    },
+    {
+      "id": 4,
+      "start": 30,
+      "end": 40,
+      "speaker": "Haru",
+      "ja": "ラーメンを ください。",
+      "jaRuby": "ラーメンを ください。",
+      "en": "Ramen, please.",
+      "action": "Haru points at the ramen picture"
+    },
+    {
+      "id": 5,
+      "start": 40,
+      "end": 50,
+      "speaker": "Yui",
+      "ja": "ひとつですか？",
+      "jaRuby": "ひとつですか？",
+      "en": "Just one?",
+      "action": "Yui holds up one finger"
+    },
+    {
+      "id": 6,
+      "start": 50,
+      "end": 60,
+      "speaker": "Haru",
+      "ja": "はい、ひとつ ください。",
+      "jaRuby": "はい、ひとつ ください。",
+      "en": "Yes, one, please.",
+      "action": "Haru nods, one finger up"
+    },
+    {
+      "id": 7,
+      "start": 60,
+      "end": 70,
+      "speaker": "Haru",
+      "ja": "あと、おみずを ください。",
+      "jaRuby": "あと、おみずを ください。",
+      "en": "And some water, please.",
+      "action": "Haru, thirsty",
+      "kana": "ア'ト、オミズオ'/クダサ'イ"
+    },
+    {
+      "id": 8,
+      "start": 70,
+      "end": 80,
+      "speaker": "Yui",
+      "ja": "はい、どうぞ。",
+      "jaRuby": "はい、どうぞ。",
+      "en": "Here you go.",
+      "action": "Yui puts a glass of water on the counter; she cooks (steam)"
+    },
+    {
+      "id": 9,
+      "start": 80,
+      "end": 90,
+      "speaker": "Yui",
+      "ja": "ラーメンです。あついですよ。",
+      "jaRuby": "ラーメンです。あついですよ。",
+      "en": "Here's your ramen. It's hot.",
+      "action": "Yui sets down a steaming bowl"
+    },
+    {
+      "id": 10,
+      "start": 90,
+      "end": 100,
+      "speaker": "Haru",
+      "ja": "いただきます！",
+      "jaRuby": "いただきます！",
+      "en": "Itadakimasu! (Let's eat!)",
+      "action": "Haru claps his hands together, picks up chopsticks"
+    },
+    {
+      "id": 11,
+      "start": 100,
+      "end": 110,
+      "speaker": "Haru",
+      "ja": "あつい！",
+      "jaRuby": "あつい！",
+      "en": "Hot!",
+      "action": "Haru slurps, fans his mouth"
+    },
+    {
+      "id": 12,
+      "start": 110,
+      "end": 120,
+      "speaker": "Haru",
+      "ja": "…おいしい！",
+      "jaRuby": "…おいしい！",
+      "en": "...Delicious!",
+      "action": "Haru beams; sparkles"
+    },
+    {
+      "id": 13,
+      "start": 120,
+      "end": 130,
+      "speaker": "Yui",
+      "ja": "よかった！",
+      "jaRuby": "よかった！",
+      "en": "I'm glad!",
+      "action": "Yui happy"
+    },
+    {
+      "id": 14,
+      "start": 130,
+      "end": 140,
+      "speaker": "Yui",
+      "ja": "あ、モモちゃん！",
+      "jaRuby": "あ、モモちゃん！",
+      "en": "Oh, Momo!",
+      "action": "Haru's bag wiggles; Momo peeks out, sniffing the air"
+    },
+    {
+      "id": 15,
+      "start": 140,
+      "end": 150,
+      "speaker": "Haru",
+      "ja": "モモちゃんも おなかが すきましたか？",
+      "jaRuby": "モモちゃんも おなかが すきましたか？",
+      "en": "Momo, are you hungry too?",
+      "action": "Haru looks at Momo"
+    },
+    {
+      "id": 16,
+      "start": 150,
+      "end": 160,
+      "speaker": "Yui",
+      "ja": "モモちゃんには、さかなを どうぞ。",
+      "jaRuby": "モモちゃんには、さかなを どうぞ。",
+      "en": "Here's some fish for Momo.",
+      "action": "Yui puts a small plate of fish on the counter; Momo eats happily"
+    },
+    {
+      "id": 17,
+      "start": 160,
+      "end": 170,
+      "speaker": "Haru",
+      "ja": "ごちそうさまでした！",
+      "jaRuby": "ごちそうさまでした！",
+      "en": "Gochisousama deshita! (Thank you for the meal!)",
+      "action": "Haru's bowl is empty; he puts his hands together"
+    },
+    {
+      "id": 18,
+      "start": 170,
+      "end": 180,
+      "speaker": "Yui",
+      "ja": "ありがとうございました！",
+      "jaRuby": "ありがとうございました！",
+      "en": "Thank you very much!",
+      "action": "Yui bows; Momo licks her lips"
+    }
+  ]
+}

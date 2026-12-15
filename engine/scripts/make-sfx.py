@@ -114,11 +114,24 @@ def twinkle():
     parts = [chime(f, i * 0.07, 1.2, total) for i, f in enumerate(notes)]
     return [sum(p[i] for p in parts) * 0.6 for i in range(total)]
 
+def simmer(seconds=3.2):
+    # a pot simmering: soft low noise with random bubble pops (seeded, so it is the same every run)
+    rnd = random.Random(11); n = int(seconds * RATE); out = [0.0] * n; lp = 0.0
+    for i in range(n):
+        lp += 0.04 * (rnd.uniform(-1, 1) - lp); out[i] = 0.25 * lp
+    for _ in range(int(seconds * 9)):
+        at, f, ln = rnd.uniform(0, seconds - 0.1), rnd.uniform(180, 420), 0.05
+        for j in range(int(ln * RATE)):
+            k = int(at * RATE) + j
+            if k < n: out[k] += math.sin(2 * math.pi * f * (1 + j / RATE * 6) * j / RATE) * math.exp(-j / RATE * 60) * 0.6
+    edge = int(0.3 * RATE)
+    return [v * min(1.0, i / edge, (n - i) / edge) for i, v in enumerate(out)]
+
 if __name__ == '__main__':
     write('doorbell.wav', doorbell()); write('door-open.wav', door_open())
     write('store-chime.wav', store_chime()); write('auto-door.wav', auto_door())
     write('register-beep.wav', register_beep()); write('coins.wav', coins())
     write('rain.wav', rain())
     write('thermometer.wav', thermometer()); write('rustle.wav', rustle())
-    write('twinkle.wav', twinkle())
-    print(f'wrote doorbell.wav, door-open.wav, store-chime.wav, auto-door.wav, register-beep.wav, coins.wav, rain.wav, thermometer.wav, rustle.wav and twinkle.wav to {OUT}')
+    write('twinkle.wav', twinkle()); write('simmer.wav', simmer())
+    print(f'wrote doorbell.wav, door-open.wav, store-chime.wav, auto-door.wav, register-beep.wav, coins.wav, rain.wav, thermometer.wav, rustle.wav, twinkle.wav and simmer.wav to {OUT}')
