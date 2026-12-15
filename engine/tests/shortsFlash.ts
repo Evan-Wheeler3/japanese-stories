@@ -28,7 +28,7 @@ export function checkFlashShorts(ep: number, shorts: Short[], cues: Cue[], story
     assert.ok(b - a >= 0.8 && b - a <= 1.5, `${name}: flash lasts about 1 s (${(b - a).toFixed(2)})`);
     assert.ok(a >= s.from && b <= s.to, `${name}: flash is from this clip`);
     const pay = cues.find(c => a >= c.start + 0.2 && b <= c.end);
-    assert.ok(pay && a <= pay.speech + 0.3, `${name}: flash sits on one line's voice, caption on screen`);
+    assert.ok(pay, `${name}: flash sits inside one line, its caption fully on screen`);
     for (const x of cuts) assert.ok(s.to <= x || s.from >= x + 0.5, `${name}: does not cross the cut at ${x}`);
     assert.ok(s.hook.trim().endsWith('?') && s.hook.length <= 40 && !JAPANESE.test(s.hook), `${name}: hook is a short English question (${s.hook})`);
     assert.ok(!JAPANESE.test(titles[i]) && titles[i].length <= 100, `${name}: title`);

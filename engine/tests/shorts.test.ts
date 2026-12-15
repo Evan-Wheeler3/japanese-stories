@@ -147,3 +147,6 @@ import {checkFlashShorts} from './shortsFlash.ts';
 import {SHORTS6, SERIES6, shortTitle6, cropLeft6} from '../src/shorts/ep6Shorts.ts';
 import {STORY_END as STORY_END6, CUES as CUES6, WIDTH as WIDTH6} from '../src/episode/ep6.ts';
 checkFlashShorts(6, SHORTS6, CUES6, STORY_END6, WIDTH6, cropLeft6, SERIES6, SHORTS6.map(shortTitle6));
+import {SHORTS7, SERIES7, shortTitle7, cropLeft7} from '../src/shorts/ep7Shorts.ts';
+import {STORY_END as STORY_END7, CUES as CUES7, WIDTH as WIDTH7} from '../src/episode/ep7.ts';
+checkFlashShorts(7, SHORTS7, CUES7, STORY_END7, WIDTH7, cropLeft7, SERIES7, SHORTS7.map(shortTitle7));
