@@ -17,6 +17,7 @@ import {giftBoxParts, drawGiftBox, drawBall, SCARF} from '../src/rig/gifts.ts';
 import {drawRamenBowl, drawFishPlate} from '../src/rig/ramen.ts';
 import {drawFirework, FIREWORK_COLORS} from '../src/rig/newyear.ts';
 import {drawClock} from '../src/rig/props.ts';
+import {drawCocoa, drawCatScarf, drawSnowCap} from '../src/rig/winter.ts';
 import {FX_FONT} from '../src/fx/manga.ts';
 
 type Actor = {node: SvgNode; x: number; y: number; s: number};
@@ -63,7 +64,22 @@ function momoInBox(): SvgNode {
 
 const fw = (c: number, r = 120) => drawFirework(0.5, FIREWORK_COLORS[c], r);
 const sleepyMomo = () => drawCat({pose: 'sit', turn: 20, headTilt: 18, expr: 'neutral', blink: 1});
+const SNOW = (): SvgNode => g(Array.from({length: 26}, (_, i) => h('circle', {cx: (i * 157) % 1260, cy: (i * 89) % 700, r: 8 + (i % 3) * 4, fill: '#FFFFFF', opacity: 0.9})));
+const HUG: Pose = {left: {upper: 30, fore: 120, swing: 60, hand: 'fist'}, right: {upper: 30, fore: 120, swing: 60, hand: 'fist'}};
 const EPISODES: Record<number, Record<string, Variant>> = {
+  9: {
+    // A: Japanese-led. Haru shivering in the snow; the title line.
+    a: {bg: ['#BFE3FF', '#3F7BEA'], jp: 'さむい<br>ですね！', en: "It's cold!", textX: 640, badge: 'BEGINNER JAPANESE',
+      actors: [{node: SNOW(), x: 0, y: 0, s: 1}, {node: haru({expr: 'worried', turn: 15, mouth: 'o', pose: HUG}), x: 300, y: 940, s: 1.45}]},
+    // B: the joke. Momo snug in Yui's scarf, Yui shivering; the line.
+    b: {bg: ['#FFD1D6', '#D93A48'], jp: 'わたしは<br>さむいです！', en: "But now I'm cold!", textX: 640, badge: 'BEGINNER JAPANESE',
+      actors: [{node: SNOW(), x: 0, y: 0, s: 1}, {node: yui({expr: 'worried', turn: 20, mouth: 'o', pose: HUG}), x: 200, y: 930, s: 1.35},
+               {node: g([drawCat({pose: 'sit', expr: 'happy', turn: 20}), drawCatScarf(0)]), x: 470, y: 700, s: 1.5}]},
+    // C: English-led (owner rule 2026-12-09), same look: warm cocoa.
+    c: {bg: ['#BFE3FF', '#3F7BEA'], lead: 'en', jp: 'あたたかい', en: 'COLD DAY,<br>WARM DRINK!', textX: 620, badge: 'BEGINNER JAPANESE',
+      actors: [{node: SNOW(), x: 0, y: 0, s: 1}, {node: haru({expr: 'happy', turn: 15, mouth: 'a', pose: CHEER}), x: 280, y: 940, s: 1.45},
+               {node: drawCocoa(0.4), x: 500, y: 560, s: 2.6}]},
+  },
   8: {
     // A: Japanese-led. Haru and Yui cheering under fireworks; the title greeting.
     a: {bg: ['#7A8CFF', '#2B2F8C'], jp: 'あけまして<br>おめでとう！', en: 'Happy New Year!', textX: 600, badge: 'BEGINNER JAPANESE',

@@ -63,3 +63,6 @@ Owner's plan, built straight through one at a time. Lessons:
 - **Hand-to-mouth targets are in body space.** Point chopsticks at the mouth (about [x + 80, −395] for Haru facing right), not at the head's centre, or they land on top of his head.
 - **Head turns toward Momo:** check the sign on a still; a turn that looks right for one facing can turn the face away for the other.
 - **Flash Shorts:** when a clip's payoff is its first line, delay the flash into the line (`flashDelay`) so the flash and the opening are not the same second twice.
+- **Counting in one line.** The caption hold rule (speech end + 1.2 s, next voice 0.6 s after its cue starts) leaves about 2 s between two speakers' lines, so a countdown split between Haru and Yui stalls halfway. Give the whole count to one speaker.
+- **VOICEVOX misreads は in number lists** (はち came out as the particle わ + ち): check every list of numbers with the accent endpoint and use the `kana` field.
+- **Long keyword runs don't wrap.** A highlighted keyword is one unbreakable unit in the caption; in the 1080-wide Shorts caption a long one (あけまして おめでとうございます) overflowed. Keep highlighted phrases short and use kana-first word spaces.

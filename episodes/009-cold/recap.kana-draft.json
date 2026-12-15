@@ -1,0 +1,134 @@
+{
+  "status": "draft-needs-fluent-review",
+  "timing": "one word per card; start/end are a generous window for build_episode.py, not scene times",
+  "note": "Episode 9 recap words, spoken by Yui. Needs fluent review.",
+  "onScreen": [
+    {
+      "ja": "ふくしゅう",
+      "en": "Review"
+    }
+  ],
+  "lines": [
+    {
+      "id": 901,
+      "start": 0,
+      "end": 10,
+      "speaker": "Yui",
+      "ja": "さむい",
+      "jaRuby": "さむい",
+      "en": "cold",
+      "action": "Recap keyword card"
+    },
+    {
+      "id": 902,
+      "start": 0,
+      "end": 10,
+      "speaker": "Yui",
+      "ja": "とても",
+      "jaRuby": "とても",
+      "en": "very",
+      "action": "Recap keyword card"
+    },
+    {
+      "id": 903,
+      "start": 0,
+      "end": 10,
+      "speaker": "Yui",
+      "ja": "ゆき",
+      "jaRuby": "ゆき",
+      "en": "snow",
+      "action": "Recap keyword card"
+    },
+    {
+      "id": 904,
+      "start": 0,
+      "end": 10,
+      "speaker": "Yui",
+      "ja": "でも",
+      "jaRuby": "でも",
+      "en": "but",
+      "action": "Recap keyword card"
+    },
+    {
+      "id": 905,
+      "start": 0,
+      "end": 10,
+      "speaker": "Yui",
+      "ja": "あたたかい",
+      "jaRuby": "あたたかい",
+      "en": "warm",
+      "action": "Recap keyword card"
+    },
+    {
+      "id": 906,
+      "start": 0,
+      "end": 10,
+      "speaker": "Yui",
+      "ja": "のみもの",
+      "jaRuby": "のみもの",
+      "en": "drink",
+      "action": "Recap keyword card"
+    },
+    {
+      "id": 907,
+      "start": 0,
+      "end": 10,
+      "speaker": "Yui",
+      "ja": "かいましょう",
+      "jaRuby": "かいましょう",
+      "en": "let's buy",
+      "action": "Recap keyword card"
+    },
+    {
+      "id": 908,
+      "start": 0,
+      "end": 10,
+      "speaker": "Yui",
+      "ja": "ココア",
+      "jaRuby": "ココア",
+      "en": "cocoa",
+      "action": "Recap keyword card"
+    },
+    {
+      "id": 909,
+      "start": 0,
+      "end": 10,
+      "speaker": "Yui",
+      "ja": "うしろ",
+      "jaRuby": "うしろ",
+      "en": "behind",
+      "action": "Recap keyword card"
+    },
+    {
+      "id": 910,
+      "start": 0,
+      "end": 10,
+      "speaker": "Yui",
+      "ja": "わたし",
+      "jaRuby": "わたし",
+      "en": "I, me",
+      "action": "Recap keyword card"
+    },
+    {
+      "id": 911,
+      "start": 0,
+      "end": 10,
+      "speaker": "Yui",
+      "ja": "いえ",
+      "jaRuby": "いえ",
+      "en": "home",
+      "action": "Recap keyword card",
+      "kana": "イエ'"
+    },
+    {
+      "id": 912,
+      "start": 0,
+      "end": 10,
+      "speaker": "Yui",
+      "ja": "かえりましょう",
+      "jaRuby": "かえりましょう",
+      "en": "let's go back",
+      "action": "Recap keyword card"
+    }
+  ]
+}

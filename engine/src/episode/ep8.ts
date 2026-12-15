@@ -260,7 +260,7 @@ export function frameSvg(t: number, voice?: Voice, width = WIDTH, height = HEIGH
 /** Sound effects (original, engine/scripts/make-sfx.py), each about 6 dB under the dialogue. */
 export const SFX = [
   {file: 'sfx/door-open.wav', at: 1.4, volume: 0.14},
-  {file: 'sfx/firework.wav', at: MIDNIGHT + 0.2, volume: 0.16}, {file: 'sfx/firework.wav', at: BURSTS[2].at, volume: 0.07},
-  {file: 'sfx/firework.wav', at: BURSTS[5].at, volume: 0.06}, {file: 'sfx/firework.wav', at: BURSTS[9].at, volume: 0.05},
+  {file: 'sfx/firework.wav', at: MIDNIGHT + 0.2, volume: 0.07}, {file: 'sfx/firework.wav', at: BURSTS[2].at, volume: 0.035},
+  {file: 'sfx/firework.wav', at: BURSTS[5].at, volume: 0.03}, {file: 'sfx/firework.wav', at: BURSTS[9].at, volume: 0.025},
 ];
 export {wordTime};

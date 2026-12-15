@@ -1,0 +1,194 @@
+{
+  "status": "draft-needs-fluent-review",
+  "timing": "provisional windows for build_episode.py, not scene times",
+  "note": "Episode 9 kana-first draft under docs/KANJI-POLICY.md (owner's Episodes 6-9 plan, 2026-12-15). Needs native/fluent review of text and audio before publication.",
+  "targetVocabulary": [
+    "さむい",
+    "とても",
+    "ゆき",
+    "でも",
+    "あたたかい",
+    "のみもの",
+    "かいましょう",
+    "ココア",
+    "うしろ",
+    "わたし",
+    "いえ",
+    "かえりましょう"
+  ],
+  "patterns": [
+    "さむいですね。",
+    "あたたかい 〜",
+    "〜を かいましょう。"
+  ],
+  "review": [
+    "きれい (Episode 8)",
+    "どうぞ (Episode 6)",
+    "ありがとう (Episode 6)",
+    "マフラー (Episode 6)",
+    "コンビニ (Episode 2)"
+  ],
+  "lines": [
+    {
+      "id": 1,
+      "start": 0,
+      "end": 15,
+      "speaker": "Haru",
+      "ja": "さむいですね！",
+      "jaRuby": "さむいですね！",
+      "en": "It's cold, isn't it!",
+      "action": "Winter, Episode 2's street outside the konbini. Haru and Yui walk in from the left; Haru shivers, no scarf; Yui wears her red scarf"
+    },
+    {
+      "id": 2,
+      "start": 15,
+      "end": 30,
+      "speaker": "Yui",
+      "ja": "はい、とても さむいですね。",
+      "jaRuby": "はい、とても さむいですね。",
+      "en": "Yes, it's very cold.",
+      "action": "Yui nods, hands in her scarf"
+    },
+    {
+      "id": 3,
+      "start": 30,
+      "end": 45,
+      "speaker": "Haru",
+      "ja": "あ、ゆきです！",
+      "jaRuby": "あ、ゆきです！",
+      "en": "Oh, it's snowing!",
+      "action": "Snowflakes start to fall; Haru looks up"
+    },
+    {
+      "id": 4,
+      "start": 45,
+      "end": 60,
+      "speaker": "Yui",
+      "ja": "わあ、きれい！",
+      "jaRuby": "わあ、きれい！",
+      "en": "Wow, how pretty!",
+      "action": "Yui holds out her hand to catch a flake"
+    },
+    {
+      "id": 5,
+      "start": 60,
+      "end": 75,
+      "speaker": "Haru",
+      "ja": "でも… さむい！",
+      "jaRuby": "でも… さむい！",
+      "en": "But... it's cold!",
+      "action": "Haru shivers hard (ブルブル)"
+    },
+    {
+      "id": 6,
+      "start": 75,
+      "end": 90,
+      "speaker": "Yui",
+      "ja": "コンビニで あたたかい のみものを かいましょう。",
+      "jaRuby": "コンビニで あたたかい のみものを かいましょう。",
+      "en": "Let's buy a warm drink at the konbini.",
+      "action": "Yui points at the konbini"
+    },
+    {
+      "id": 7,
+      "start": 90,
+      "end": 105,
+      "speaker": "Haru",
+      "ja": "いいですね！",
+      "jaRuby": "いいですね！",
+      "en": "Good idea!",
+      "action": "They go in through the sliding doors"
+    },
+    {
+      "id": 8,
+      "start": 105,
+      "end": 120,
+      "speaker": "Yui",
+      "ja": "はい、あたたかい ココアです。",
+      "jaRuby": "はい、あたたかい ココアです。",
+      "en": "Here, a warm cocoa.",
+      "action": "They come back out; Yui gives Haru a steaming can"
+    },
+    {
+      "id": 9,
+      "start": 120,
+      "end": 135,
+      "speaker": "Haru",
+      "ja": "ありがとう！ あたたかい！",
+      "jaRuby": "ありがとう！ あたたかい！",
+      "en": "Thanks! It's warm!",
+      "action": "Haru holds the can to his cheek, happy"
+    },
+    {
+      "id": 10,
+      "start": 135,
+      "end": 150,
+      "speaker": "Yui",
+      "ja": "あ… ハルさん、うしろ！",
+      "jaRuby": "あ… ハルさん、うしろ！",
+      "en": "Oh... Haru, behind you!",
+      "action": "Little paw prints in the snow lead up behind Haru"
+    },
+    {
+      "id": 11,
+      "start": 150,
+      "end": 165,
+      "speaker": "Haru",
+      "ja": "モモちゃん！？",
+      "jaRuby": "モモちゃん！？",
+      "en": "Momo!?",
+      "action": "Haru turns: Momo, snow on her head, shivering"
+    },
+    {
+      "id": 12,
+      "start": 165,
+      "end": 180,
+      "speaker": "Yui",
+      "ja": "モモちゃんも さむいですね。",
+      "jaRuby": "モモちゃんも さむいですね。",
+      "en": "Momo's cold too.",
+      "action": "Yui crouches to Momo"
+    },
+    {
+      "id": 13,
+      "start": 180,
+      "end": 195,
+      "speaker": "Yui",
+      "ja": "はい、どうぞ。",
+      "jaRuby": "はい、どうぞ。",
+      "en": "Here you go.",
+      "action": "Yui takes off her scarf and wraps it around Momo"
+    },
+    {
+      "id": 14,
+      "start": 195,
+      "end": 210,
+      "speaker": "Haru",
+      "ja": "モモちゃん、あたたかいですか？",
+      "jaRuby": "モモちゃん、あたたかいですか？",
+      "en": "Momo, are you warm?",
+      "action": "Momo snug in the scarf, purring"
+    },
+    {
+      "id": 15,
+      "start": 210,
+      "end": 225,
+      "speaker": "Yui",
+      "ja": "…でも、わたしは さむいです！",
+      "jaRuby": "…でも、わたしは さむいです！",
+      "en": "...But now I'm cold!",
+      "action": "Yui shivers without her scarf"
+    },
+    {
+      "id": 16,
+      "start": 225,
+      "end": 240,
+      "speaker": "Haru",
+      "ja": "ははは。いえに かえりましょう！",
+      "jaRuby": "ははは。いえに かえりましょう！",
+      "en": "Ha ha. Let's go home!",
+      "action": "Haru laughs; they set off, Momo in her scarf",
+      "kana": "ハ'ハハ、イエニ'、カエリマショ'オ"
+    }
+  ]
+}
