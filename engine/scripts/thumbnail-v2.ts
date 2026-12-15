@@ -15,6 +15,8 @@ import {drawOnigiri, drawTea} from '../src/rig/store.ts';
 import {drawCake, creamOnNose} from '../src/rig/clinic.ts';
 import {giftBoxParts, drawGiftBox, drawBall, SCARF} from '../src/rig/gifts.ts';
 import {drawRamenBowl, drawFishPlate} from '../src/rig/ramen.ts';
+import {drawFirework, FIREWORK_COLORS} from '../src/rig/newyear.ts';
+import {drawClock} from '../src/rig/props.ts';
 import {FX_FONT} from '../src/fx/manga.ts';
 
 type Actor = {node: SvgNode; x: number; y: number; s: number};
@@ -59,7 +61,23 @@ function momoInBox(): SvgNode {
   return g([...p.back, g([drawCat({pose: 'sit', expr: 'happy', turn: 10})], {transform: 'translate(0 -60)'}), ...p.front]);
 }
 
+const fw = (c: number, r = 120) => drawFirework(0.5, FIREWORK_COLORS[c], r);
+const sleepyMomo = () => drawCat({pose: 'sit', turn: 20, headTilt: 18, expr: 'neutral', blink: 1});
 const EPISODES: Record<number, Record<string, Variant>> = {
+  8: {
+    // A: Japanese-led. Haru and Yui cheering under fireworks; the title greeting.
+    a: {bg: ['#7A8CFF', '#2B2F8C'], jp: 'あけまして<br>おめでとう！', en: 'Happy New Year!', textX: 600, badge: 'BEGINNER JAPANESE',
+      actors: [{node: fw(0, 130), x: 140, y: 200, s: 1}, {node: fw(1, 110), x: 470, y: 150, s: 1},
+               {node: yui({expr: 'happy', turn: 20, scarf: SCARF.color, pose: CHEER, mouth: 'a'}), x: 130, y: 930, s: 1.3},
+               {node: haru({expr: 'happy', turn: 15, mouth: 'a', pose: CHEER}), x: 380, y: 940, s: 1.45}]},
+    // B: the joke. Momo asleep through the fireworks; the last line of the story.
+    b: {bg: ['#B9A6FF', '#4A3A9C'], jp: 'また<br>ねました…', en: "She's asleep again...", textX: 620, badge: 'BEGINNER JAPANESE',
+      actors: [{node: fw(2, 130), x: 160, y: 190, s: 1}, {node: fw(4, 100), x: 460, y: 140, s: 1}, {node: sleepyMomo(), x: 300, y: 690, s: 2.0}]},
+    // C: English-led (owner rule 2026-12-09), same look; the countdown clock.
+    c: {bg: ['#7A8CFF', '#2B2F8C'], lead: 'en', jp: 'じゅうにじ', en: 'ALMOST<br>MIDNIGHT!', textX: 620, badge: 'BEGINNER JAPANESE',
+      actors: [{node: drawClock(11, 59.8, 150, 52), x: 200, y: 250, s: 1}, {node: fw(0, 110), x: 480, y: 170, s: 1},
+               {node: haru({expr: 'surprised', pose: SHOCK, turn: 15, mouth: 'o'}), x: 330, y: 950, s: 1.4}]},
+  },
   7: {
     // A: Japanese-led. Haru orders, a steaming bowl, Yui in her apron; the episode's pattern.
     a: {bg: ['#FFD27A', '#E0612B'], jp: 'ラーメンを<br>ください！', en: 'Ramen, please!', textX: 610, badge: 'BEGINNER JAPANESE',

@@ -1,0 +1,137 @@
+{
+  "status": "draft-needs-fluent-review",
+  "timing": "one word per card; start/end are a generous window for build_episode.py, not scene times",
+  "note": "Episode 8 recap words, spoken by Yui. Needs fluent review.",
+  "onScreen": [
+    {
+      "ja": "ふくしゅう",
+      "en": "Review"
+    }
+  ],
+  "lines": [
+    {
+      "id": 801,
+      "start": 0,
+      "end": 10,
+      "speaker": "Yui",
+      "ja": "こんばんは",
+      "jaRuby": "こんばんは",
+      "en": "good evening",
+      "action": "Recap keyword card"
+    },
+    {
+      "id": 802,
+      "start": 0,
+      "end": 10,
+      "speaker": "Yui",
+      "ja": "もうすぐ",
+      "jaRuby": "もうすぐ",
+      "en": "soon, almost",
+      "action": "Recap keyword card"
+    },
+    {
+      "id": 803,
+      "start": 0,
+      "end": 10,
+      "speaker": "Yui",
+      "ja": "じゅうにじ",
+      "jaRuby": "じゅうにじ",
+      "en": "twelve o'clock",
+      "action": "Recap keyword card",
+      "kana": "ジュウニ'ジ"
+    },
+    {
+      "id": 804,
+      "start": 0,
+      "end": 10,
+      "speaker": "Yui",
+      "ja": "ことし",
+      "jaRuby": "ことし",
+      "en": "this year",
+      "action": "Recap keyword card"
+    },
+    {
+      "id": 805,
+      "start": 0,
+      "end": 10,
+      "speaker": "Yui",
+      "ja": "おわり",
+      "jaRuby": "おわり",
+      "en": "the end",
+      "action": "Recap keyword card"
+    },
+    {
+      "id": 806,
+      "start": 0,
+      "end": 10,
+      "speaker": "Yui",
+      "ja": "よいおとしを",
+      "jaRuby": "よいおとしを",
+      "en": "have a good New Year!",
+      "action": "Recap keyword card",
+      "kana": "ヨ'イ/オトシオ'"
+    },
+    {
+      "id": 807,
+      "start": 0,
+      "end": 10,
+      "speaker": "Yui",
+      "ja": "ねています",
+      "jaRuby": "ねています",
+      "en": "is sleeping",
+      "action": "Recap keyword card",
+      "kana": "ネ'テイマス"
+    },
+    {
+      "id": 808,
+      "start": 0,
+      "end": 10,
+      "speaker": "Yui",
+      "ja": "あけまして おめでとう",
+      "jaRuby": "あけまして おめでとう",
+      "en": "Happy New Year!",
+      "action": "Recap keyword card"
+    },
+    {
+      "id": 809,
+      "start": 0,
+      "end": 10,
+      "speaker": "Yui",
+      "ja": "はなび",
+      "jaRuby": "はなび",
+      "en": "fireworks",
+      "action": "Recap keyword card"
+    },
+    {
+      "id": 810,
+      "start": 0,
+      "end": 10,
+      "speaker": "Yui",
+      "ja": "きれい",
+      "jaRuby": "きれい",
+      "en": "pretty",
+      "action": "Recap keyword card"
+    },
+    {
+      "id": 811,
+      "start": 0,
+      "end": 10,
+      "speaker": "Yui",
+      "ja": "よろしく おねがいします",
+      "jaRuby": "よろしく おねがいします",
+      "en": "let's have a good year",
+      "action": "Recap keyword card",
+      "kana": "ヨロシク'/オネガイシマ'ス"
+    },
+    {
+      "id": 812,
+      "start": 0,
+      "end": 10,
+      "speaker": "Yui",
+      "ja": "こちらこそ",
+      "jaRuby": "こちらこそ",
+      "en": "same here",
+      "action": "Recap keyword card"
+    }
+  ]
+}

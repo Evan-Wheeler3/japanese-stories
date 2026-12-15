@@ -24,6 +24,9 @@ import {Episode6} from '../episode/Episode6.tsx';
 import {SERIES7, SHORTS7, cropLeft7} from './ep7Shorts.ts';
 import {CUES as CUES7} from '../episode/ep7.ts';
 import {Episode7} from '../episode/Episode7.tsx';
+import {SERIES8, SHORTS8, cropLeft8} from './ep8Shorts.ts';
+import {CUES as CUES8} from '../episode/ep8.ts';
+import {Episode8} from '../episode/Episode8.tsx';
 import type {Voice} from '../sequence/catClue.ts';
 
 /** What a Short needs from its episode. */
@@ -37,6 +40,7 @@ const KITS: Record<number, ShortKit> = {
   5: {shorts: SHORTS5, series: SERIES5, cues: CUES5, crop: cropLeft5, Episode: Episode5 as unknown as React.FC<Episode1Props>},
   6: {shorts: SHORTS6, series: SERIES6, cues: CUES6, crop: cropLeft6, Episode: Episode6 as unknown as React.FC<Episode1Props>},
   7: {shorts: SHORTS7, series: SERIES7, cues: CUES7, crop: cropLeft7, Episode: Episode7 as unknown as React.FC<Episode1Props>},
+  8: {shorts: SHORTS8, series: SERIES8, cues: CUES8, crop: cropLeft8, Episode: Episode8 as unknown as React.FC<Episode1Props>},
 };
 
 /**

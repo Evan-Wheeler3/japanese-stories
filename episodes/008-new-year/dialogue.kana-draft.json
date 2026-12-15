@@ -1,0 +1,210 @@
+{
+  "status": "draft-needs-fluent-review",
+  "timing": "provisional windows for build_episode.py, not scene times",
+  "note": "Episode 8 kana-first draft under docs/KANJI-POLICY.md (owner's Episodes 6-9 plan, 2026-12-15). Needs native/fluent review of text and audio before publication.",
+  "targetVocabulary": [
+    "こんばんは",
+    "もうすぐ",
+    "じゅうにじ",
+    "ことし",
+    "おわり",
+    "よいおとしを",
+    "ねています",
+    "あけまして おめでとう",
+    "はなび",
+    "きれい",
+    "よろしく おねがいします",
+    "こちらこそ"
+  ],
+  "patterns": [
+    "よいおとしを！",
+    "あけまして おめでとう（ございます）！",
+    "ことしも よろしく おねがいします。"
+  ],
+  "review": [
+    "モモちゃん",
+    "ハルさん / ユイさん",
+    "きれい",
+    "numbers 1-10 (じゅう … いち)"
+  ],
+  "lines": [
+    {
+      "id": 1,
+      "start": 0,
+      "end": 15,
+      "speaker": "Yui",
+      "ja": "こんばんは！",
+      "jaRuby": "こんばんは！",
+      "en": "Good evening!",
+      "action": "New Year's Eve, night. Haru's room, the window dark; Yui comes in the door with a small paper bag"
+    },
+    {
+      "id": 2,
+      "start": 15,
+      "end": 30,
+      "speaker": "Haru",
+      "ja": "あ、ユイさん！ こんばんは。",
+      "jaRuby": "あ、ユイさん！ こんばんは。",
+      "en": "Oh, Yui! Good evening.",
+      "action": "Haru turns from the window, happy"
+    },
+    {
+      "id": 3,
+      "start": 30,
+      "end": 45,
+      "speaker": "Yui",
+      "ja": "もうすぐ じゅうにじですね。",
+      "jaRuby": "もうすぐ じゅうにじですね。",
+      "en": "It's almost twelve o'clock.",
+      "action": "Yui points at the clock on the shelf: 11:58",
+      "kana": "モオス'グ/ジュウニ'ジデスネ"
+    },
+    {
+      "id": 4,
+      "start": 45,
+      "end": 60,
+      "speaker": "Haru",
+      "ja": "はい。ことしも もう おわりですね。",
+      "jaRuby": "はい。ことしも もう おわりですね。",
+      "en": "Yes. This year is almost over.",
+      "action": "Haru nods, looking out at the night"
+    },
+    {
+      "id": 5,
+      "start": 60,
+      "end": 75,
+      "speaker": "Yui",
+      "ja": "ハルさん、よいおとしを！",
+      "jaRuby": "ハルさん、よいおとしを！",
+      "en": "Haru, have a good New Year!",
+      "action": "Yui bows a little, smiling",
+      "kana": "ハ'ルサン、ヨ'イ/オトシオ'"
+    },
+    {
+      "id": 6,
+      "start": 75,
+      "end": 90,
+      "speaker": "Haru",
+      "ja": "ユイさんも、よいおとしを！",
+      "jaRuby": "ユイさんも、よいおとしを！",
+      "en": "You too, Yui!",
+      "action": "Haru bows back",
+      "kana": "ユ'イサンモ、ヨ'イ/オトシオ'"
+    },
+    {
+      "id": 7,
+      "start": 90,
+      "end": 105,
+      "speaker": "Yui",
+      "ja": "モモちゃんは？",
+      "jaRuby": "モモちゃんは？",
+      "en": "Where's Momo?",
+      "action": "Yui looks around"
+    },
+    {
+      "id": 8,
+      "start": 105,
+      "end": 120,
+      "speaker": "Haru",
+      "ja": "ねています。",
+      "jaRuby": "ねています。",
+      "en": "She's sleeping.",
+      "action": "Momo asleep on her cushion; Zzz",
+      "kana": "ネ'テイマス"
+    },
+    {
+      "id": 9,
+      "start": 120,
+      "end": 135,
+      "speaker": "Yui",
+      "ja": "あ！ カウントダウンです！",
+      "jaRuby": "あ！ カウントダウンです！",
+      "en": "Oh! It's the countdown!",
+      "action": "The clock: 11:59, the second hand near the top"
+    },
+    {
+      "id": 10,
+      "start": 135,
+      "end": 150,
+      "speaker": "Yui",
+      "ja": "じゅう、きゅう、はち、なな、ろく、ご、よん、さん、に、いち！",
+      "jaRuby": "じゅう、きゅう、はち、なな、ろく、ご、よん、さん、に、いち！",
+      "en": "Ten, nine, eight, seven, six, five, four, three, two, one!",
+      "action": "Yui counts down, Haru nodding along; each number pops up big; the clock hands meet at 12",
+      "kana": "ジュ'ウ、キュ'ウ、ハ'チ、ナ'ナ、ロク'、ゴ'、ヨ'ン、サ'ン、ニ'、イ'チ"
+    },
+    {
+      "id": 11,
+      "start": 150,
+      "end": 165,
+      "speaker": "Haru",
+      "ja": "あけまして おめでとう！",
+      "jaRuby": "あけまして おめでとう！",
+      "en": "Happy New Year!",
+      "action": "Fireworks in the window, ドーン; Momo wakes with a jump"
+    },
+    {
+      "id": 12,
+      "start": 165,
+      "end": 180,
+      "speaker": "Yui",
+      "ja": "あけまして おめでとう ございます！",
+      "jaRuby": "あけまして おめでとう ございます！",
+      "en": "Happy New Year!",
+      "action": "Yui cheers"
+    },
+    {
+      "id": 13,
+      "start": 180,
+      "end": 195,
+      "speaker": "Haru",
+      "ja": "わあ、はなび！ きれいですね！",
+      "jaRuby": "わあ、はなび！ きれいですね！",
+      "en": "Wow, fireworks! They're pretty!",
+      "action": "Both look out of the window at the fireworks"
+    },
+    {
+      "id": 14,
+      "start": 195,
+      "end": 210,
+      "speaker": "Haru",
+      "ja": "ユイさん、ことしも よろしく おねがいします。",
+      "jaRuby": "ユイさん、ことしも よろしく おねがいします。",
+      "en": "Yui, let's have a good year together.",
+      "action": "Haru turns to Yui and bows",
+      "kana": "ユ'イサン、コトシモ'/ヨロシク'/オネガイシマ'ス"
+    },
+    {
+      "id": 15,
+      "start": 210,
+      "end": 225,
+      "speaker": "Yui",
+      "ja": "こちらこそ、よろしく おねがいします。",
+      "jaRuby": "こちらこそ、よろしく おねがいします。",
+      "en": "Same here!",
+      "action": "Yui bows back",
+      "kana": "コチラコ'ソ、ヨロシク'/オネガイシマ'ス"
+    },
+    {
+      "id": 16,
+      "start": 225,
+      "end": 240,
+      "speaker": "Haru",
+      "ja": "モモちゃんも、ことしも よろしく！",
+      "jaRuby": "モモちゃんも、ことしも よろしく！",
+      "en": "You too, Momo. Here's to a good year!",
+      "action": "Momo walks up to them; Haru crouches to her",
+      "kana": "モモチャン'モ、コトシモ'/ヨロシク'"
+    },
+    {
+      "id": 17,
+      "start": 240,
+      "end": 255,
+      "speaker": "Yui",
+      "ja": "あ… また ねました。",
+      "jaRuby": "あ… また ねました。",
+      "en": "Oh... she's asleep again.",
+      "action": "Momo curls up and falls asleep at Haru's feet; Yui laughs"
+    }
+  ]
+}

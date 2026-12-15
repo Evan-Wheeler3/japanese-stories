@@ -127,11 +127,26 @@ def simmer(seconds=3.2):
     edge = int(0.3 * RATE)
     return [v * min(1.0, i / edge, (n - i) / edge) for i, v in enumerate(out)]
 
+def firework(seconds=2.4):
+    # a soft distant firework: a low muffled boom, then a sparse crackle (seeded); kept gentle for a learning video
+    rnd = random.Random(23); n = int(seconds * RATE); out = [0.0] * n; lp = 0.0
+    for i in range(int(0.9 * RATE)):
+        tt = i / RATE; lp += 0.02 * (rnd.uniform(-1, 1) - lp)
+        out[i] += (0.9 * math.sin(2 * math.pi * 55 * tt) + 2.5 * lp) * math.exp(-tt * 5.5) * min(1.0, tt / 0.01)
+    for _ in range(40):
+        at, ln = rnd.uniform(0.35, seconds - 0.2), 0.012
+        amp = 0.35 * math.exp(-(at - 0.35) * 1.6)
+        for j in range(int(ln * RATE)):
+            k = int(at * RATE) + j
+            if k < n: out[k] += rnd.uniform(-1, 1) * amp * math.exp(-j / RATE * 300)
+    edge = int(0.2 * RATE)
+    return [v * min(1.0, (n - i) / edge) for i, v in enumerate(out)]
+
 if __name__ == '__main__':
     write('doorbell.wav', doorbell()); write('door-open.wav', door_open())
     write('store-chime.wav', store_chime()); write('auto-door.wav', auto_door())
     write('register-beep.wav', register_beep()); write('coins.wav', coins())
     write('rain.wav', rain())
     write('thermometer.wav', thermometer()); write('rustle.wav', rustle())
-    write('twinkle.wav', twinkle()); write('simmer.wav', simmer())
-    print(f'wrote doorbell.wav, door-open.wav, store-chime.wav, auto-door.wav, register-beep.wav, coins.wav, rain.wav, thermometer.wav, rustle.wav, twinkle.wav and simmer.wav to {OUT}')
+    write('twinkle.wav', twinkle()); write('simmer.wav', simmer()); write('firework.wav', firework())
+    print(f'wrote doorbell.wav, door-open.wav, store-chime.wav, auto-door.wav, register-beep.wav, coins.wav, rain.wav, thermometer.wav, rustle.wav, twinkle.wav, simmer.wav and firework.wav to {OUT}')

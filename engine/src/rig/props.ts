@@ -169,7 +169,8 @@ export function drawShoulderBag(flapOpen = 0): SvgNode {
 }
 
 /** Round wall clock (Episode 3 on), centred on the origin, radius 52 like the clock on the room's shelf. h 0-12, m 0-59. */
-export function drawClock(hour: number, minute: number, r = 52): SvgNode {
+/** second: optional thin red second hand (Episode 8's countdown); left out, the clock is drawn as before. */
+export function drawClock(hour: number, minute: number, r = 52, second?: number): SvgNode {
   const ang = (deg: number, len: number) => [Math.sin(deg * Math.PI / 180) * len, -Math.cos(deg * Math.PI / 180) * len];
   const [hx, hy] = ang(((hour % 12) + minute / 60) * 30, r * 0.5), [mx, my] = ang(minute * 6, r * 0.74);
   const ticks: SvgNode[] = [];
@@ -179,6 +180,8 @@ export function drawClock(hour: number, minute: number, r = 52): SvgNode {
     h('circle', {r, fill: '#FFFFFF'}), h('circle', {r: r * 0.81, fill: '#FFF7EA'}), ...ticks,
     h('path', {d: `M0,0 L${hx.toFixed(1)},${hy.toFixed(1)}`, stroke: '#3A3532', 'stroke-width': r * 0.14, 'stroke-linecap': 'round'}),
     h('path', {d: `M0,0 L${mx.toFixed(1)},${my.toFixed(1)}`, stroke: '#3A3532', 'stroke-width': r * 0.09, 'stroke-linecap': 'round'}),
+    ...(second === undefined ? [] : [(() => { const [sx, sy] = ang(second * 6, r * 0.78), [bx, by] = ang(second * 6 + 180, r * 0.16);
+      return h('path', {d: `M${bx.toFixed(1)},${by.toFixed(1)} L${sx.toFixed(1)},${sy.toFixed(1)}`, stroke: '#E26D5C', 'stroke-width': r * 0.04, 'stroke-linecap': 'round'}); })()]),
     h('circle', {r: r * 0.08, fill: '#E26D5C'}),
   ]);
 }
