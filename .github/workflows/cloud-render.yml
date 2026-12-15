@@ -438,6 +438,7 @@ jobs:
           - {n: 6, dir: 006-present, seconds: 187}
           - {n: 7, dir: 007-ramen, seconds: 182}
           - {n: 8, dir: 008-new-year, seconds: 187}
+          - {n: 9, dir: 009-cold, seconds: 178}
     defaults:
       run:
         working-directory: engine

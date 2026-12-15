@@ -12,7 +12,7 @@ const s = (id: number, first: number, last: number, payoff: number, poster: numb
 };
 export const SHORTS9: Short[] = [
   s(1, 1, 4, 3, 16.0, 'What is falling from the sky?'),
-  s(2, 5, 7, 5, 24.0, 'How do you say "cold"?', 0.6),
+  s(2, 5, 7, 5, 24.0, 'How do you say "cold"?', 1.2),  // the flash: Haru's big shiver (ブルブル), not the clip's first second
   s(3, 8, 10, 9, 51.0, 'What did Yui buy?'),
   s(4, 11, 13, 13, 71.4, "Who followed them?", 0.5),
   s(5, 14, 16, 15, 81.0, 'Who is cold now?'),

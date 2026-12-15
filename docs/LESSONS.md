@@ -66,3 +66,5 @@ Owner's plan, built straight through one at a time. Lessons:
 - **Counting in one line.** The caption hold rule (speech end + 1.2 s, next voice 0.6 s after its cue starts) leaves about 2 s between two speakers' lines, so a countdown split between Haru and Yui stalls halfway. Give the whole count to one speaker.
 - **VOICEVOX misreads は in number lists** (はち came out as the particle わ + ち): check every list of numbers with the accent endpoint and use the `kana` field.
 - **Long keyword runs don't wrap.** A highlighted keyword is one unbreakable unit in the caption; in the 1080-wide Shorts caption a long one (あけまして おめでとうございます) overflowed. Keep highlighted phrases short and use kana-first word spaces.
+- **Episode 2's street:** the left half (x −1000..−200) is bicycles and the vending machine; characters standing there read as tangled in the bikes. Stage on the right of the door.
+- **True peak after AAC:** at large make-up gains (+13 dB) the limiter's -1.4 dBFS ceiling can still come out near -0.3 dBTP after encoding. scripts/loudness.py now lowers the ceiling and redoes the file when the result is above -1 dBTP.
